@@ -1,5 +1,6 @@
 # TallerDeVideojuegos_Proyecto
 Repositorio para el proyecto de videojuego del ramo Taller de Videojuegos INF334
+
 Para trabajar en simultáneo sin problemas, deben seguir este flujo de trabajo cada vez que se sienten a programar. La regla de oro en Godot para evitar conflictos es: nunca editen el mismo archivo de escena (.tscn) al mismo tiempo. Si dos personas editan la misma escena, el código interno se enredará y el archivo se corromperá. Asignen áreas de trabajo diferentes.
 
 1.Obtener los últimos cambios:Fetch / Pull origin. Antes de abrir Godot, abre GitHub Desktop y haz clic en "Fetch origin" en la barra superior. Si hay cambios de tus compañeros, el botón cambiará a "Pull origin". Haz clic en él para descargar las actualizaciones a tu PC.Para verificar que estás sincronizado, el botón debe volver a decir "Fetch origin" sin mostrar números de descargas pendientes.
