@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ccef7mi05ao6w"]
 
+[ext_resource type="Texture2D" uid="uid://ol7pdwenwucc" path="res://assets/sprites/prototype character melee/Animations/Enchanced_Impact_1.png" id="1_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://c25d1uw66fumb" path="res://assets/sprites/prototype character base/Animations/Double_Jump.png" id="4_a8ls1"]
 [ext_resource type="Script" uid="uid://da2g5qba2aj6p" path="res://scripts/light_attack_1.gd" id="8_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://dkdcibr5vf6n0" path="res://assets/sprites/prototype character base/Animations/Upward Jump.png" id="8_60mlk"]
@@ -377,25 +378,55 @@ step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:frame")
+tracks/0/path = NodePath(".:texture")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_4r5pv")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [7]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6]
 }
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("../CharacterStateMachine/HeavyGapCloser")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(),
-"transitions": PackedFloat32Array(),
-"values": []
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../CharacterStateMachine/HeavyGapCloser")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"advance"
+}, {
+"args": [],
+"method": &"brake"
+}]
 }
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jej6c"]
@@ -858,7 +889,7 @@ metadata/_custom_type_script = "uid://ctixbtdqifutm"
 [node name="HeavyGapCloser" type="Node" parent="CharacterStateMachine" unique_id=1538175350 node_paths=PackedStringArray("return_state")]
 script = ExtResource("12_qfm1y")
 return_state = NodePath("../Ground")
-advancing_velocity = 150.0
+advancing_velocity = 1000.0
 can_move = false
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
 
