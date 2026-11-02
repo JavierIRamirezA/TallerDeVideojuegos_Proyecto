@@ -2,12 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://chudrg42x4a2p" path="res://scenes/enemy_base.tscn" id="1_3nisa"]
 [ext_resource type="Script" uid="uid://8fhybsnu4b4c" path="res://scripts/enemy_common_yellow.gd" id="2_vnnso"]
-[ext_resource type="Texture2D" uid="uid://cp303xx4vkgw0" path="res://assets/YellowNinja/yellowNinja - attack.png" id="3_mnwwc"]
-[ext_resource type="Texture2D" uid="uid://cp5g6bsu5j7u0" path="res://assets/YellowNinja/yellowNinja - Death.png" id="4_kags7"]
-[ext_resource type="Texture2D" uid="uid://b08kr1jho6fll" path="res://assets/YellowNinja/yellowNinja - hit.png" id="5_lshrq"]
-[ext_resource type="Texture2D" uid="uid://chasuw017wdqj" path="res://assets/YellowNinja/yellowNinja - idle.png" id="6_v1w1g"]
-[ext_resource type="Texture2D" uid="uid://dwrt4waqm2x0v" path="res://assets/YellowNinja/yellowNinja - walk.png" id="7_d3imj"]
-[ext_resource type="Texture2D" uid="uid://drvb4hi0e77v0" path="res://assets/YellowNinja/yellowNinja - Whitehit.png" id="8_ks4m3"]
+[ext_resource type="Texture2D" uid="uid://cp303xx4vkgw0" path="res://assets/sprites/enemy common/yellowNinja - attack.png" id="3_mnwwc"]
+[ext_resource type="Texture2D" uid="uid://cp5g6bsu5j7u0" path="res://assets/sprites/enemy common/yellowNinja - Death.png" id="4_kags7"]
+[ext_resource type="Texture2D" uid="uid://b08kr1jho6fll" path="res://assets/sprites/enemy common/yellowNinja - hit.png" id="5_lshrq"]
+[ext_resource type="Texture2D" uid="uid://chasuw017wdqj" path="res://assets/sprites/enemy common/yellowNinja - idle.png" id="6_v1w1g"]
+[ext_resource type="Texture2D" uid="uid://dwrt4waqm2x0v" path="res://assets/sprites/enemy common/yellowNinja - walk.png" id="7_d3imj"]
+[ext_resource type="Texture2D" uid="uid://drvb4hi0e77v0" path="res://assets/sprites/enemy common/yellowNinja - Whitehit.png" id="8_ks4m3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vnnso"]
 atlas = ExtResource("3_mnwwc")

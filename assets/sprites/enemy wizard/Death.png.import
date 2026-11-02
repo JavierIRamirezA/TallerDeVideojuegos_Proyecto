@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chasuw017wdqj"
-path="res://.godot/imported/yellowNinja - idle.png-e53a08f7fe3630da7c833da5e43774cc.ctex"
+uid="uid://bc046rrx33hbu"
+path="res://.godot/imported/Death.png-f5d66abb5c5f4d0aa9010fef9cf6857f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/YellowNinja/yellowNinja - idle.png"
-dest_files=["res://.godot/imported/yellowNinja - idle.png-e53a08f7fe3630da7c833da5e43774cc.ctex"]
+source_file="res://assets/sprites/enemy wizard/Death.png"
+dest_files=["res://.godot/imported/Death.png-f5d66abb5c5f4d0aa9010fef9cf6857f.ctex"]
 
 [params]
 

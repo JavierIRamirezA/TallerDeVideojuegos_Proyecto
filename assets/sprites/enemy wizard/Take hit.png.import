@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drvb4hi0e77v0"
-path="res://.godot/imported/yellowNinja - Whitehit.png-afeb1c5945833d84790e458627f490ae.ctex"
+uid="uid://p0qua0177vo1"
+path="res://.godot/imported/Take hit.png-5fb61ba70a7d8892ce2e3effc91f383a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/YellowNinja/yellowNinja - Whitehit.png"
-dest_files=["res://.godot/imported/yellowNinja - Whitehit.png-afeb1c5945833d84790e458627f490ae.ctex"]
+source_file="res://assets/sprites/enemy wizard/Take hit.png"
+dest_files=["res://.godot/imported/Take hit.png-5fb61ba70a7d8892ce2e3effc91f383a.ctex"]
 
 [params]
 

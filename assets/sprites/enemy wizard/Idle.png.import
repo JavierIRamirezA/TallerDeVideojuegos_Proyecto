@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cp303xx4vkgw0"
-path="res://.godot/imported/yellowNinja - attack.png-4c2de4798f9231346d29f0dd05435fe1.ctex"
+uid="uid://r7jcsaubmh8j"
+path="res://.godot/imported/Idle.png-96863b4f393c7c1d21ffc0a09da48acc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/YellowNinja/yellowNinja - attack.png"
-dest_files=["res://.godot/imported/yellowNinja - attack.png-4c2de4798f9231346d29f0dd05435fe1.ctex"]
+source_file="res://assets/sprites/enemy wizard/Idle.png"
+dest_files=["res://.godot/imported/Idle.png-96863b4f393c7c1d21ffc0a09da48acc.ctex"]
 
 [params]
 
