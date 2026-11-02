@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://cv7ax0mutmylx" path="res://Backgrounds/layer_3_hills.png" id="1_7h616"]
 [ext_resource type="Script" uid="uid://bwvi1bvvx3ijm" path="res://scripts/LevelGenerator.gd" id="2_d7wnr"]
 [ext_resource type="PackedScene" uid="uid://ccef7mi05ao6w" path="res://scenes/player.tscn" id="3_d7wnr"]
+[ext_resource type="PackedScene" uid="uid://dmgukvm2jm6qo" path="res://scenes/enemy_flying_necro.tscn" id="4_7hpti"]
 
 [node name="Node2D" type="Node2D" unique_id=1489848565]
 
@@ -33,6 +34,12 @@ zoom = Vector2(2, 2)
 [node name="LevelGenerator" type="Node2D" parent="." unique_id=1877511402]
 script = ExtResource("2_d7wnr")
 
-[node name="Player" parent="." unique_id=1100625667 instance=ExtResource("3_d7wnr")]
+[node name="Player" parent="." unique_id=1100625667 groups=["player"] instance=ExtResource("3_d7wnr")]
 position = Vector2(180, 173)
 scale = Vector2(0.5, 0.5)
+collision_layer = 2
+
+[node name="CharacterBody2D" parent="." unique_id=218780950 groups=["enemigos"] instance=ExtResource("4_7hpti")]
+position = Vector2(97, 172)
+scale = Vector2(0.7, 0.7)
+collision_layer = 4
