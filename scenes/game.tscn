@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cmyficw5iltoa" path="res://assets/Foozle_2DT0001_Science_Fiction_Labs_Tileset/Tileset/level_tileset.png" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://x1sm0u6u5vr" path="res://assets/ForProto_Simple_32x32/Spritesheet/ForProto_simple_32x32_Cyan.png" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://1qm1telnrq1a" path="res://scenes/killzone.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://b8ciwuvetc30r" path="res://scenes/enemy_common_yellow.tscn" id="5_iywne"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lnu2h"]
 texture = ExtResource("2_yqjtg")
@@ -1178,7 +1179,7 @@ sources/0 = SubResource("TileSetAtlasSource_p57ef")
 [node name="Game" type="Node2D" unique_id=1399216354]
 position = Vector2(-3217, 463)
 
-[node name="player" parent="." unique_id=687038546 instance=ExtResource("1_uwrxv")]
+[node name="player" parent="." unique_id=687038546 groups=["player"] instance=ExtResource("1_uwrxv")]
 position = Vector2(4, -7)
 
 [node name="Camera2D" type="Camera2D" parent="player" unique_id=1971457097]
@@ -1200,3 +1201,7 @@ shape = SubResource("WorldBoundaryShape2D_iywne")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1914142222]
 tile_set = SubResource("TileSet_hgk2n")
+
+[node name="enemy_common" parent="." unique_id=218780950 instance=ExtResource("5_iywne")]
+position = Vector2(167, -37)
+scale = Vector2(2, 2)
