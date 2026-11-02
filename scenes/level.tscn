@@ -372,6 +372,7 @@ collision_layer = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=978335914]
 position = Vector2(656, 449)
+zoom = Vector2(2, 2)
 
 [node name="CharacterBody2D" parent="." unique_id=248540108 instance=ExtResource("3_w8frs")]
 position = Vector2(687, 657)
