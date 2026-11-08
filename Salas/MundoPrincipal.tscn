@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://c6l2u03m0idse"]
+
+[ext_resource type="Texture2D" uid="uid://cv7ax0mutmylx" path="res://Backgrounds/layer_3_hills.png" id="1_7h616"]
+[ext_resource type="Script" uid="uid://bwvi1bvvx3ijm" path="res://scripts/LevelGenerator.gd" id="2_d7wnr"]
+[ext_resource type="PackedScene" uid="uid://ccef7mi05ao6w" path="res://scenes/player.tscn" id="3_d7wnr"]
+[ext_resource type="PackedScene" uid="uid://dmgukvm2jm6qo" path="res://scenes/enemy_flying_necro.tscn" id="4_7hpti"]
+
+[node name="Node2D" type="Node2D" unique_id=1489848565]
+
+[node name="FondoEstatico" type="CanvasLayer" parent="." unique_id=801965547]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="FondoEstatico" unique_id=1680253473]
+self_modulate = Color(0.6832188, 0.6832188, 0.6832188, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -632.0
+offset_top = -254.0
+offset_right = 572.0
+offset_bottom = 434.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7h616")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=178328856]
+offset = Vector2(256, 144)
+zoom = Vector2(2, 2)
+
+[node name="LevelGenerator" type="Node2D" parent="." unique_id=1877511402]
+script = ExtResource("2_d7wnr")
+
+[node name="Player" parent="." unique_id=1100625667 groups=["player"] instance=ExtResource("3_d7wnr")]
+position = Vector2(180, 173)
+scale = Vector2(0.5, 0.5)
+collision_layer = 2
+
+[node name="CharacterBody2D" parent="." unique_id=218780950 groups=["enemigos"] instance=ExtResource("4_7hpti")]
+position = Vector2(97, 172)
+scale = Vector2(0.7, 0.7)
+collision_layer = 4
