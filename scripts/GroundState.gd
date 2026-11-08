@@ -2,48 +2,40 @@ extends State
 
 class_name GroundState
 
-@export var air_state: State
+@export var jump_state: State       # <-- Cambiamos air_state por jump_state para ir directo al salto
+@export var ground_dash: State
 @export var light_attack1: State
 @export var heavy_finisher: State
 @export var heavy_launcher: State
 @export var heavy_gapcloser: State
-@export var jump_velocity: float = -450.0
-
-
 var vertical_input: float
 var horizontal_input: float
 
 func on_enter():
+	character.gravity_mult = 1
 	playback.travel("move")
 
 func state_process(delta):
+	# Si por alguna razón el personaje cae de un borde sin saltar, pasa a la caída (AirFall)
 	if(!character.is_on_floor()):
-		next_state = air_state
+		# Aquí puedes apuntar directamente a tu estado de caída si lo deseas
+		pass
 
 func state_input(event: InputEvent):
 	if (event.is_action_pressed("jump")):
-		jump()
+		# Transición directa al JumpState (que se encarga de la velocidad y animación de salto)
+		next_state = jump_state
+	elif (event.is_action_pressed("dash")):
+		next_state = ground_dash
 	elif (event.is_action_pressed("light_attack")):
-		attack()
+		next_state = light_attack1
 	elif event.is_action_pressed("heavy_attack"):
 		vertical_input = Input.get_axis("up", "down")
 		horizontal_input = Input.get_axis("left", "right")
 	
 		if vertical_input < 0:
-			#state_machine.change_state(up_heavy_launcher)
 			next_state = heavy_launcher
 		elif horizontal_input != 0 and horizontal_input == character.facing_direction:
-			#state_machine.change_state(forward_heavy_gap_closer)
 			next_state = heavy_gapcloser
 		else:
-			#state_machine.change_state(heavy_finisher)
 			next_state = heavy_finisher
-	pass
-	
-func jump():
-	character.velocity.y = jump_velocity
-	next_state = air_state
-
-func attack():
-	next_state = light_attack1
-	
