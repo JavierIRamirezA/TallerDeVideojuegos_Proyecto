@@ -874,14 +874,14 @@ offset_right = 3584.0
 offset_bottom = 288.0
 
 [node name="LimiteIzq" type="StaticBody2D" parent="." unique_id=1184439738]
-collision_layer = 16
+collision_layer = 512
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LimiteIzq" unique_id=1531421197]
 shape = SubResource("WorldBoundaryShape2D_i4s4l")
 
 [node name="LimiteDer" type="StaticBody2D" parent="." unique_id=824934595]
 position = Vector2(3584, 288)
-collision_layer = 16
+collision_layer = 512
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LimiteDer" unique_id=1361820772]
 shape = SubResource("WorldBoundaryShape2D_x0qqd")
