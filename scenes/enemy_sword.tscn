@@ -300,7 +300,7 @@ size = Vector2(30, 29)
 size = Vector2(20, 31)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b0xbo"]
-size = Vector2(43, 80)
+size = Vector2(34, 41)
 
 [node name="CharacterBody2D" unique_id=218780950 groups=["enemigos"] instance=ExtResource("1_tisrw")]
 collision_layer = 4
@@ -340,7 +340,7 @@ script = ExtResource("7_vhle0")
 enemy = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" index="0" unique_id=1356073787]
-position = Vector2(0.5, -20)
+position = Vector2(-3, -0.5)
 shape = SubResource("RectangleShape2D_b0xbo")
 
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]

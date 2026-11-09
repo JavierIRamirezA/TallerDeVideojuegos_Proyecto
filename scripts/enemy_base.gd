@@ -2,8 +2,16 @@
 class_name EnemyBase
 extends CharacterBody2D
 
-enum State { IDLE, CHASE, ATTACK, HIT, DEAD, SPECIAL }
+enum State { 
+	IDLE, CHASE, ATTACK, HIT, DEAD, SPECIAL,
+	APPROACH, RETREAT, COMBO, PUNISHABLE,
+	TELEPORT_OUT, TELEPORT_IN, JUMP_ATTACK, 
+	DASH_WINDUP, DASH_ATTACK, PROJECTILE_ATTACK, 
+	DESPERATION, HURT 
+}
 var current_state = State.IDLE
+
+# ... (el resto de tu código de EnemyBase se mantiene igual)
 
 @export var speed: float = 100.0
 @export var max_health: int = 100
