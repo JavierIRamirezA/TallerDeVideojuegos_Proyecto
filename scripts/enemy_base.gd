@@ -20,7 +20,7 @@ var current_health: int
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 var player_ref: Node2D = null
 
-@onready var anim = $AnimatedSprite2D
+@onready var anim: AnimatedSprite2D = get_node_or_null("AnimatedSprite2D") if has_node("AnimatedSprite2D") else get_node_or_null("Pivot/AnimatedSprite2D")
 
 # --- NUEVAS VARIABLES DE FÍSICAS Y COMBATE (Sistema Dummy) ---
 var gravity_multiplier: float = 1.0

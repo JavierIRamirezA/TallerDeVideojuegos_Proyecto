@@ -1191,7 +1191,6 @@ collision_layer = 4
 script = ExtResource("1_o1453")
 slash_scene = ExtResource("2_so3jl")
 screen_cut_scene = ExtResource("3_3b2hj")
-activo = true
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1923390414]
 tree_root = SubResource("AnimationNodeStateMachine_41rer")

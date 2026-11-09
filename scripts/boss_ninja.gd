@@ -1,14 +1,4 @@
-extends CharacterBody2D
-
-# --- ESTADOS DEL JEFE ---
-enum State {
-	IDLE, APPROACH, RETREAT,
-	COMBO, PUNISHABLE,
-	TELEPORT_OUT, TELEPORT_IN,
-	JUMP_ATTACK, DASH_WINDUP, DASH_ATTACK, PROJECTILE_ATTACK,
-	DESPERATION, HURT, DEAD
-}
-var current_state = State.IDLE
+extends EnemyBase
 
 # --- CONFIGURACIÓN ---
 @export var dash_speed: float = 600.0
@@ -41,10 +31,13 @@ var next_state_after_teleport = State.IDLE
 @onready var hitbox_col = $Pivot/BossHitbox/CollisionShape2D
 
 func _ready():
-	max_health = boss_max_health # Asignamos la vida del jefe a la variable base de EnemyBase[cite: 7]
-	super._ready() # Inicializa la vida y el float_timer heredados[cite: 7]
+	max_health = boss_max_health # Asignamos la vida del jefe a la variable base de EnemyBase
+	super._ready() # Inicializa la vida y el float_timer heredados
 	
 	add_to_group("boss")
+	# Si el nivel tiene un TriggerBoss para iniciar la pelea, empezamos inactivos hasta cruzarlo
+	if get_tree().current_scene:
+		activo = get_tree().current_scene.find_child("TriggerBoss", true, false) == null
 	if arena_max_x <= 1000.0:
 		arena_min_x = 3104.0
 		arena_max_x = 3552.0
@@ -55,7 +48,7 @@ func _ready():
 	$Pivot/BossHitbox.body_entered.connect(_on_sword_hit)
 
 func _physics_process(delta):
-	# Reducir el tiempo de gracia aéreo si está activo (sistema heredado de EnemyBase)[cite: 7]
+	# Reducir el tiempo de gracia aéreo si está activo (sistema heredado de EnemyBase)
 	if air_grace_period > 0:
 		air_grace_period -= delta
 
@@ -73,7 +66,7 @@ func _physics_process(delta):
 		move_and_slide()
 		return
 		
-	# Aplicar gravedad con soporte para gravedad variable y launchers[cite: 7]
+	# Aplicar gravedad con soporte para gravedad variable y launchers
 	if (not is_on_floor() or air_grace_period > 0) and current_state != State.TELEPORT_OUT:
 		velocity.y += gravity * gravity_multiplier * delta
 	else:
@@ -87,10 +80,7 @@ func _physics_process(delta):
 
 	match current_state:
 		State.IDLE:
-			if current_state == State.HURT and is_on_floor():
-				velocity.x = move_toward(velocity.x, 0, 600 * delta)
-			else:
-				velocity.x = move_toward(velocity.x, 0, speed)
+			velocity.x = move_toward(velocity.x, 0, speed)
 				
 			if not is_on_floor():
 				if velocity.y < 0:
@@ -99,8 +89,7 @@ func _physics_process(delta):
 					playback.travel("falling")
 			else:
 				playback.travel("idle")
-				if is_on_floor():
-					decide_next_action()
+				decide_next_action()
 			
 		State.APPROACH:
 			if not is_on_floor():
@@ -139,8 +128,10 @@ func _physics_process(delta):
 				end_action()
 
 		State.HURT:
-			if is_on_floor():
+			if is_on_floor() and air_grace_period <= 0:
 				velocity.x = move_toward(velocity.x, 0, 600 * delta)
+			else:
+				velocity.x = move_toward(velocity.x, 0, 200 * delta)
 
 	move_and_slide()
 
@@ -309,7 +300,7 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 		
 	current_health -= int(amount)
 	
-	# Aplicamos los vectores de knockback y gravedad modificada del sistema de combate[cite: 7]
+	# Aplicamos los vectores de knockback y gravedad modificada del sistema de combate
 	if knockback != Vector2.ZERO:
 		velocity = knockback
 	gravity_multiplier = gravity_mult
@@ -338,10 +329,10 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 		if ResourceLoader.exists(escena_victoria):
 			get_tree().change_scene_to_file(escena_victoria)
 	else:
-		var interruptible = current_state in [State.IDLE, State.APPROACH, State.PUNISHABLE, State.RETREAT]
+		var interruptible = current_state in [State.IDLE, State.APPROACH, State.PUNISHABLE, State.RETREAT, State.HURT] or knockback.y < 0
 		if interruptible:
 			current_state = State.HURT
-			velocity.x = 0
+			hitbox_col.set_deferred("disabled", true)
 			playback.travel("hurt")
 
 # --- DETECCIÓN DEL JUGADOR ---
@@ -394,7 +385,7 @@ func animation_event_finished():
 		end_action()
 
 func _on_player_detector_body_exited(body):
-	if body.is_in_group("player"):
+	if body.is_in_group("player") and not activo:
 		player_ref = null
 		if current_state in [State.APPROACH, State.IDLE]:
 			end_action()
