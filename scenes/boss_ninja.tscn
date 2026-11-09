@@ -98,6 +98,7 @@
 [ext_resource type="Texture2D" uid="uid://1yvawkgr34ra" path="res://assets/sprites/boss ninja/Teleport2/12.png" id="95_2botf"]
 [ext_resource type="Texture2D" uid="uid://dtfvkt5hcarm3" path="res://assets/sprites/boss ninja/Teleport2/13.png" id="96_peugy"]
 [ext_resource type="Texture2D" uid="uid://c8hueavw6byfu" path="res://assets/sprites/boss ninja/Teleport2/14.png" id="97_n8mpa"]
+[ext_resource type="Script" uid="uid://cj7j5q86dvp1y" path="res://scripts/enemy_hurtbox.gd" id="99_3b2hj"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_so3jl"]
 animation = &"attack1"
@@ -821,7 +822,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_j5c2p"]
-radius = 527.07684
+radius = 300.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j5c2p"]
 animations = [{
@@ -1182,11 +1183,15 @@ size = Vector2(26, 44)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rul56"]
 size = Vector2(46, 40.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y6dwd"]
+size = Vector2(43, 80)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1513030454]
 collision_layer = 4
 script = ExtResource("1_o1453")
 slash_scene = ExtResource("2_so3jl")
 screen_cut_scene = ExtResource("3_3b2hj")
+activo = true
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1923390414]
 tree_root = SubResource("AnimationNodeStateMachine_41rer")
@@ -1216,7 +1221,9 @@ one_shot = true
 sprite_frames = SubResource("SpriteFrames_j5c2p")
 animation = &"attack1"
 
-[node name="BossHitbox" type="Area2D" parent="Pivot" unique_id=695538839]
+[node name="BossHitbox" type="Area2D" parent="Pivot" unique_id=695538839 groups=["hitbox"]]
+collision_layer = 32
+collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/BossHitbox" unique_id=1700931705]
 position = Vector2(13, -1)
@@ -1226,5 +1233,16 @@ shape = SubResource("RectangleShape2D_41rer")
 position = Vector2(-1, 2)
 shape = SubResource("RectangleShape2D_rul56")
 
+[node name="Hurtbox" type="Area2D" parent="." unique_id=293324971 node_paths=PackedStringArray("enemy") groups=["enemigos"]]
+collision_layer = 64
+collision_mask = 8
+script = ExtResource("99_3b2hj")
+enemy = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=733792686]
+position = Vector2(0.5, -20)
+shape = SubResource("RectangleShape2D_y6dwd")
+
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
 [connection signal="body_exited" from="PlayerDetector" to="." method="_on_player_detector_body_exited"]
+[connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]
