@@ -74,26 +74,27 @@ func on_exit():
 	character.lock_movement = false
 	dash_timer = 0.0
 
-# --- LÓGICA AUTO-CONTAINED DE LA ESTELA ---
+# --- logica de la estela ---
 func _spawn_ghost():
 	if not character or not character.sprite:
 		return
 
-	# Crear la sombra copiando el sprite del personaje
+	# crear la sombra copiando el sprite del personaje
 	var ghost = Sprite2D.new()
 	ghost.texture = character.sprite.texture
 	ghost.hframes = character.sprite.hframes
 	ghost.vframes = character.sprite.vframes
 	ghost.frame = character.sprite.frame
 	ghost.flip_h = character.sprite.flip_h
-	ghost.global_position = character.global_position
-	ghost.scale = character.sprite.scale
+	ghost.global_position = character.sprite.global_position
+	# usamos global_scale para que herede la escala del player aunque la cambies a 0.5
+	ghost.global_scale = character.sprite.global_scale
 	ghost.modulate = ghost_color
 	
-	# Añadir al árbol de escenas principal
+	# anadir al arbol de escenas principal
 	character.get_tree().current_scene.add_child(ghost)
 	
-	# Animación de desvanecimiento (Fade Out) con Tween
+	# animacion de desvanecimiento con tween
 	var tween = ghost.create_tween()
 	tween.tween_property(ghost, "modulate:a", 0.0, ghost_fade_time)\
 		.set_trans(Tween.TRANS_QUAD)\

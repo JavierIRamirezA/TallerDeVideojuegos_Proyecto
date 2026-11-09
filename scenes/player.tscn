@@ -1626,6 +1626,7 @@ size = Vector2(51.5, 44)
 [node name="Player" type="CharacterBody2D" unique_id=1100625667]
 collision_layer = 4
 collision_mask = 5
+floor_snap_length = 8.0
 script = ExtResource("1_pf23h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1383368533]
@@ -1706,7 +1707,7 @@ jump_state = NodePath("../Jump")
 fall_state = NodePath("../Fall")
 ground_state = NodePath("../Ground")
 slide_gravity = 500.0
-wall_jump_velocity_x = 400.0
+wall_jump_velocity_x = 300.0
 wall_jump_velocity_y = -300.0
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
 
