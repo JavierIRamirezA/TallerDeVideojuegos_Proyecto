@@ -34,7 +34,7 @@ func on_enter():
 			
 			# Subimos la velocidad mínima de cierre a 75 para que nunca se quede corto en corto
 			if distance < 15.0:
-				target_vel_x = 75.0
+				target_vel_x = 0
 			else:
 				target_vel_x = clamp(distance * 5.0, 110.0, base_velocity)
 			

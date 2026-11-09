@@ -66,8 +66,8 @@ func alter_velocity(new_velocity_x: float, new_velocity_y: float):
 			var distance = abs(collision_point - origin)
 			
 			# Incrementamos el impulso mínimo aéreo a 65 y la aceleración adaptativa a 100+
-			if distance < 15.0:
-				final_velocity_x = 65.0
+			if distance < 10.0:
+				final_velocity_x = 0.0
 			else:
 				final_velocity_x = clamp(distance * 4.0, 100.0, max(new_velocity_x, 180.0))
 			

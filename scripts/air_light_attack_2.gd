@@ -70,7 +70,7 @@ func alter_velocity(new_velocity_x: float, new_velocity_y: float):
 			
 			# Si el enemigo está pegado (< 15px), recortamos el avance aéreo a un valor mínimo seguro
 			if distance < 15.0:
-				final_velocity_x = 20.0
+				final_velocity_x = 50.0
 			else:
 				# Si hay espacio, permitimos un deslízate progresivo adaptado a la distancia disponible
 				final_velocity_x = clamp(distance * 3.0, 60.0, new_velocity_x)

@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody2D
 
 @export var speed: float = 300.0
@@ -5,16 +6,37 @@ extends CharacterBody2D
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var state_machine: CharacterStateMachine = $CharacterStateMachine
-
+@onready var health: HealthManager = $HealthManager
 @onready var wall_ray_left: RayCast2D = $WallRayLeft
 @onready var wall_ray_right: RayCast2D = $WallRayRight
 @onready var attack_hitbox: Area2D = $AttackHitbox
-@onready var front_ray_cast: RayCast2D = $FrontRayCast # <-- Referencia al RayCast frontal
+@onready var front_ray_cast: RayCast2D = $FrontRayCast
+@onready var player_hurtbox: Hurtbox = $PlayerHurtbox
 
 var direction: Vector2 = Vector2.ZERO
 var gravity_mult: float = 1.0
 var lock_movement: bool = false
 var direction_locked: bool = false
+
+# --- CONTADOR DE COMBO Y TEMPORIZADOR ---
+var combo_count: int = 0
+@export var combo_timeout: float = 2.5   
+var combo_timer: float = 0.0
+
+signal combo_updated(count: int, time_left: float)
+
+func add_combo():
+	combo_count += 1
+	combo_timer = combo_timeout  
+	emit_signal("combo_updated", combo_count, combo_timer)
+	print("Combo actual: ", combo_count)
+
+func reset_combo():
+	combo_count = 0
+	combo_timer = 0.0
+	emit_signal("combo_updated", combo_count, combo_timer)
+	print("¡Combo expirado o finalizado!")
+# -----------------------------------------
 
 var facing_direction: float:
 	get:
@@ -22,6 +44,16 @@ var facing_direction: float:
 
 func _ready():
 	animation_tree.active = true
+	health.died.connect(_on_player_died)
+	health.health_changed.connect(_on_health_changed)
+	
+	# --- CONEXIÓN DE LA SEÑAL DE DAÑO ACEPTADO ---
+	if health.has_signal("damage_accepted"):
+		health.damage_accepted.connect(_on_damage_accepted)
+	
+	if health.has_signal("invulnerability_started"):
+		health.invulnerability_started.connect(_on_invulnerability_started)
+		health.invulnerability_ended.connect(_on_invulnerability_ended)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("light_attack"):
@@ -30,6 +62,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		InputBuffer.buffer_action("heavy_attack")
 
 func _physics_process(delta: float) -> void:
+	if combo_count > 0:
+		combo_timer -= delta
+		if combo_timer <= 0:
+			reset_combo()
+		else:
+			emit_signal("combo_updated", combo_count, combo_timer)
+
 	if not is_on_floor():
 		velocity += get_gravity() * gravity_mult * delta
 		
@@ -65,7 +104,6 @@ func update_facing():
 	if attack_hitbox:
 		attack_hitbox.scale.x = facing_direction
 		
-	# Sincronizar la dirección del RayCast frontal con hacia dónde mira el personaje
 	if front_ray_cast:
 		front_ray_cast.target_position.x = abs(front_ray_cast.target_position.x) * facing_direction
 
@@ -75,3 +113,35 @@ func is_touching_wall() -> float:
 	elif wall_ray_left and wall_ray_left.is_colliding():
 		return -1.0
 	return 0.0
+	
+# --- GESTIÓN DE DAÑO, IFRAMES Y MUERTE ---
+
+func _on_damage_accepted() -> void:
+	if (state_machine and state_machine.current_state.name == "Dead") or (health and health.current_health <= 0):
+		return
+
+	# Apagamos la hitbox de ataque para cancelar el combo ofensivo al recibir daño
+	if attack_hitbox:
+		attack_hitbox.monitoring = false
+		
+	# Forzamos la interrupción al estado Hurt de manera limpia
+	if state_machine:
+		state_machine.force_interrupt("Hurt")
+		print("¡Entrando al estado Hurt con éxito!")
+
+func _on_health_changed(current: int, max_h: int) -> void:
+	pass
+
+func _on_invulnerability_started() -> void:
+	if sprite:
+		sprite.modulate = Color(5, 5, 5, 1)
+
+func _on_invulnerability_ended() -> void:
+	if sprite:
+		sprite.modulate = Color(1, 1, 1, 1)
+
+func _on_player_died() -> void:
+	if state_machine:
+		state_machine.force_interrupt("Dead")
+	set_physics_process(false)
+	set_process_input(false)

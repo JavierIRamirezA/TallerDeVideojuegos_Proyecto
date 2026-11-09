@@ -126,8 +126,9 @@ func _spawn_ghost():
 	ghost.vframes = character.sprite.vframes
 	ghost.frame = character.sprite.frame
 	ghost.flip_h = character.sprite.flip_h
-	ghost.global_position = character.global_position
-	ghost.scale = character.sprite.scale
+	ghost.global_position = character.sprite.global_position
+	# usamos global_scale para que respete la escala del personaje si la cambias
+	ghost.global_scale = character.sprite.global_scale
 	ghost.modulate = ghost_color
 	
 	character.get_tree().current_scene.add_child(ghost)
