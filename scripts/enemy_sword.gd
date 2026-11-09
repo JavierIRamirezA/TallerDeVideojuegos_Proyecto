@@ -4,10 +4,12 @@ extends EnemyBase
 @export var run_speed: float = 150.0 # Más rápido que el ninja para aprovechar la animación RUN[cite: 23]
 
 func _ready():
-	super._ready() # Llama al _ready de EnemyBase
+	super._ready() # llama al _ready de enemybase
 	attack_hitbox.disabled = true
-	anim.frame_changed.connect(_on_frame_changed)
-	anim.animation_finished.connect(_on_anim_finished)
+	if not anim.frame_changed.is_connected(_on_frame_changed):
+		anim.frame_changed.connect(_on_frame_changed)
+	if not anim.animation_finished.is_connected(_on_anim_finished):
+		anim.animation_finished.connect(_on_anim_finished)
 
 func process_state_machine(_delta):
 	match current_state:

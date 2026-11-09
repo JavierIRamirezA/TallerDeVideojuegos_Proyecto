@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cy8efpidhjtap"]
+
+[ext_resource type="Script" uid="uid://c4n275fksrj75" path="res://scripts/projectile_slash.gd" id="1_8obsd"]
+[ext_resource type="Texture2D" uid="uid://c2txgwmkch82s" path="res://assets/sprites/boss ninja/proyectile/makebead-32x128.png" id="1_qqpdh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8obsd"]
+atlas = ExtResource("1_qqpdh")
+region = Rect2(8, 0, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5o8si"]
+atlas = ExtResource("1_qqpdh")
+region = Rect2(8, 18, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wm5wy"]
+atlas = ExtResource("1_qqpdh")
+region = Rect2(8, 36, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2yi70"]
+atlas = ExtResource("1_qqpdh")
+region = Rect2(8, 54, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvi6u"]
+atlas = ExtResource("1_qqpdh")
+region = Rect2(8, 72, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqlf2"]
+atlas = ExtResource("1_qqpdh")
+region = Rect2(8, 90, 24, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2g1n"]
+atlas = ExtResource("1_qqpdh")
+region = Rect2(8, 108, 24, 18)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j5c2p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8obsd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5o8si")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wm5wy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2yi70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvi6u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqlf2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2g1n")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j5c2p"]
+radius = 8.0
+
+[node name="Area2D" type="Area2D" unique_id=760179375]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_8obsd")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=324324963]
+sprite_frames = SubResource("SpriteFrames_j5c2p")
+frame_progress = 0.090388246
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=8797696]
+shape = SubResource("CircleShape2D_j5c2p")

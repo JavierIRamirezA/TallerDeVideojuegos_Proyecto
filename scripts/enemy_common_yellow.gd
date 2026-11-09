@@ -8,10 +8,12 @@ var can_jump_over: bool = true
 @onready var attack_hitbox = $AttackHitbox/CollisionShape2D
 
 func _ready():
-	super._ready() # Llama al _ready de la clase padre
+	super._ready() # llama al _ready de la clase padre
 	attack_hitbox.disabled = true
-	anim.frame_changed.connect(_on_frame_changed)
-	anim.animation_finished.connect(_on_anim_finished)
+	if not anim.frame_changed.is_connected(_on_frame_changed):
+		anim.frame_changed.connect(_on_frame_changed)
+	if not anim.animation_finished.is_connected(_on_anim_finished):
+		anim.animation_finished.connect(_on_anim_finished)
 
 func process_state_machine(_delta):
 	match current_state:

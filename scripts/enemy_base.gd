@@ -31,10 +31,14 @@ func _physics_process(delta):
 func process_state_machine(_delta):
 	pass
 
-func take_damage(amount: int):
-	if current_state == State.DEAD: return
+func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, _gravity_mult: float = 1.0) -> void:
+	if current_state == State.DEAD:
+		return
 	
-	current_health -= amount
+	current_health -= int(amount)
+	if knockback != Vector2.ZERO:
+		velocity = knockback
+		
 	if current_health <= 0:
 		current_state = State.DEAD
 		anim.play("death")

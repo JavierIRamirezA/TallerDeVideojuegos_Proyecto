@@ -1,0 +1,161 @@
+[gd_scene format=3 uid="uid://cp63ve0p66kha"]
+
+[ext_resource type="Texture2D" uid="uid://cx4wai6eg62as" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_1_sky.png" id="1_l72w3"]
+[ext_resource type="Script" uid="uid://de0tb71l1rhc5" path="res://scripts/main_menu.gd" id="1_ucygd"]
+[ext_resource type="Texture2D" uid="uid://rksg7p7byssm" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_2_mountains.png" id="2_826wr"]
+[ext_resource type="Texture2D" uid="uid://c1dlqt6uekseh" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_3_hills.png" id="3_ucygd"]
+[ext_resource type="Texture2D" uid="uid://0fa1b7qxa5ox" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_4_forest.png" id="4_mipys"]
+[ext_resource type="Texture2D" uid="uid://dmdggbq16hmff" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_5_foreground.png" id="5_8a8k8"]
+[ext_resource type="FontFile" uid="uid://dl21udygjbjqb" path="res://Fuentes/PressStart2P-Regular.ttf" id="7_mipys"]
+
+[node name="MainMenu" type="Control" unique_id=880891408]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 64.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ucygd")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1361760932]
+repeat_size = Vector2(1226, 0)
+autoscroll = Vector2(2, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1344791311]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_l72w3")
+centered = false
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1126383414]
+repeat_size = Vector2(1266, 0)
+autoscroll = Vector2(4, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1346481940]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_826wr")
+centered = false
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=374833648]
+repeat_size = Vector2(758, 0)
+autoscroll = Vector2(8, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=2002363084]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("3_ucygd")
+centered = false
+
+[node name="Parallax2D4" type="Parallax2D" parent="." unique_id=330841942]
+repeat_size = Vector2(830, 0)
+autoscroll = Vector2(16, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=2045450335]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_mipys")
+centered = false
+
+[node name="Parallax2D5" type="Parallax2D" parent="." unique_id=795772002]
+repeat_size = Vector2(1354, 0)
+autoscroll = Vector2(32, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D5" unique_id=475717093]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_8a8k8")
+centered = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=242123491]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=47144626]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1675524875]
+modulate = Color(0, 0, 0, 0.43137255)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 64.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=2036703770]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Titulo" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=323454063]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("7_mipys")
+theme_override_font_sizes/font_size = 42
+text = "Way of the Fist"
+horizontal_alignment = 1
+
+[node name="Autores" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1663015076]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position_ratio = Vector2(0.35, 0)
+theme_override_fonts/font = ExtResource("7_mipys")
+theme_override_font_sizes/font_size = 20
+text = "Creado por:
+Cristóbal Labra
+Javier Ramírez
+Amaro Vergara
+
+Paralelo: 
+Casa Central"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=347314216]
+layout_mode = 2
+theme_override_constants/margin_left = 727
+
+[node name="BtnJugar" type="Button" parent="CanvasLayer/VBoxContainer/MarginContainer" unique_id=1323231000]
+layout_mode = 2
+size_flags_horizontal = 8
+offset_transform_enabled = true
+theme_override_fonts/font = ExtResource("7_mipys")
+theme_override_font_sizes/font_size = 33
+text = "JUGAR"
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=1100113313]
+layout_mode = 2
+theme_override_constants/margin_left = 727
+
+[node name="SelectorResolucion" type="OptionButton" parent="CanvasLayer/VBoxContainer/MarginContainer2" unique_id=1018714352]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_mipys")
+theme_override_font_sizes/font_size = 33
+
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=486102619]
+layout_mode = 2
+theme_override_constants/margin_left = 727
+
+[node name="BtnSalir" type="Button" parent="CanvasLayer/VBoxContainer/MarginContainer3" unique_id=1877019002]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("7_mipys")
+theme_override_font_sizes/font_size = 33
+text = "SALIR"
+
+[node name="CreditosBase" type="Label" parent="CanvasLayer" unique_id=214805117]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 40.0
+grow_vertical = 0
+text = "Creditos de contenido base:"

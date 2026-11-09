@@ -5,7 +5,10 @@ extends CharacterBody2D
 @export var float_amplitude: float = 25.0
 @export var attack_distance: float = 150.0 # Mantiene esta distancia con el jugador
 @export var skull_scene: PackedScene # Te pedirá la escena en el Inspector
+@export var max_health: int = 50
 
+var current_health: int = 50
+var is_dead: bool = false
 var player_ref: Node2D = null
 var is_attacking: bool = false
 var time_passed: float = 0.0
@@ -15,11 +18,16 @@ var time_passed: float = 0.0
 @onready var shoot_pos = $ShootPosition
 
 func _ready():
+	current_health = max_health
 	anim.animation_finished.connect(_on_anim_finished)
 	anim.frame_changed.connect(_on_frame_changed) # Detectará los frames del ataque
 	attack_timer.timeout.connect(_on_attack_timer_timeout)
 
 func _physics_process(delta):
+	if is_dead:
+		move_and_slide()
+		return
+		
 	time_passed += delta
 
 	if player_ref:
@@ -78,6 +86,28 @@ func shoot():
 		# Se añade como hijo del Nivel, NO del enemigo, para que vuele independiente
 		get_tree().current_scene.add_child(skull)
 
+func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, _gravity_mult: float = 1.0) -> void:
+	if is_dead:
+		return
+	current_health -= int(amount)
+	if knockback != Vector2.ZERO:
+		velocity = knockback
+	if current_health <= 0:
+		is_dead = true
+		anim.play("death")
+		attack_timer.stop()
+		if has_node("CollisionShape2D"):
+			$CollisionShape2D.set_deferred("disabled", true)
+		await anim.animation_finished
+		queue_free()
+	else:
+		anim.play("hit")
+
 func _on_anim_finished():
-	if anim.animation.begins_with("attack"):
+	if anim.animation == "hit" and not is_dead:
+		if player_ref:
+			anim.play("fly")
+		else:
+			anim.play("idle")
+	elif anim.animation.begins_with("attack"):
 		is_attacking = false
