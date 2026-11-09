@@ -16,7 +16,7 @@ func _ready() -> void:
 	
 	float_timer = Timer.new()
 	float_timer.one_shot = true
-	float_timer.wait_time = 0.1
+	float_timer.wait_time = 0.125
 	float_timer.timeout.connect(_on_float_timer_timeout)
 	add_child(float_timer)
 

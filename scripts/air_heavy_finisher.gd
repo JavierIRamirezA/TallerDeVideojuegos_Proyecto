@@ -7,6 +7,10 @@ class_name AirHeavyFinisher
 @export var modifier: float
 
 @export var attack_data: AttackData
+@export var base_damage: float = 12.0
+@export var damage_per_combo: float = 6.0
+
+var active_attack_data: AttackData
 
 func on_enter():
 	character.direction_locked = true
@@ -14,9 +18,19 @@ func on_enter():
 	character.velocity.y = 10
 	character.gravity_mult = modifier
 	
+	if attack_data:
+		active_attack_data = attack_data.duplicate()
+		
+		var current_combo = 0
+		if character and "combo_count" in character:
+			current_combo = character.combo_count
+			
+		active_attack_data.damage = base_damage + (current_combo * damage_per_combo)
+		print("¡Finisher Aéreo! Daño escalado a: ", active_attack_data.damage)
+	
 	if character and character.has_node("AttackHitbox"):
 		var hitbox = character.get_node("AttackHitbox")
-		hitbox.current_attack = attack_data
+		hitbox.current_attack = active_attack_data
 	
 func _on_animation_tree_animation_finished(anim_name: StringName):
 	if(anim_name == "attack_finisher"):
@@ -34,3 +48,6 @@ func alter_velocity(new_velocity_x: float, new_velocity_y: float):
 func on_exit():
 	set_cancel_window("all", false)
 	character.direction_locked = false
+	
+	if character and character.has_method("reset_combo"):
+		character.reset_combo()

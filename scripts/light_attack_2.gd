@@ -37,7 +37,7 @@ func on_enter():
 			# Si está extremadamente pegado (< 15px), usamos baja velocidad. 
 			# Si hay espacio libre, aumentamos la velocidad proporcionalmente.
 			if distance < 15.0:
-				target_vel_x = 30.0
+				target_vel_x = 5
 			else:
 				target_vel_x = clamp(distance * 4.0, 75.0, base_velocity)
 			

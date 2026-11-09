@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://ci4f878rixrlp" path="res://assets/tileset/prototype-2d-platformer-32x32-pixel-tileset/1 Tiles/Tileset1.png" id="1_w7c3h"]
 [ext_resource type="PackedScene" uid="uid://ccef7mi05ao6w" path="res://scenes/player.tscn" id="2_w8frs"]
 [ext_resource type="PackedScene" uid="uid://btxpgf47fsmti" path="res://scenes/enemy_dummy.tscn" id="3_w8frs"]
+[ext_resource type="Script" uid="uid://cfyiqjijpinq5" path="res://scripts/combo_ui.gd" id="4_mx8sn"]
+[ext_resource type="Script" uid="uid://c27wnc700v50f" path="res://scripts/health_bar.gd" id="4_ppgk2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mx8sn"]
 texture = ExtResource("1_w7c3h")
@@ -372,6 +374,38 @@ position = Vector2(687, 657)
 collision_mask = 1
 
 [node name="Player" parent="." unique_id=1100625667 instance=ExtResource("2_w8frs")]
-position = Vector2(312, 515)
+position = Vector2(342, 606)
 collision_layer = 2
 collision_mask = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1184308539]
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=1823429788 node_paths=PackedStringArray("player")]
+offset_left = 227.0
+offset_top = 335.0
+offset_right = 370.0
+offset_bottom = 362.0
+script = ExtResource("4_ppgk2")
+player = NodePath("../../Player")
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=916948485 node_paths=PackedStringArray("player")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_mx8sn")
+player = NodePath("../../Player")
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/Control" unique_id=251482483]
+layout_mode = 0
+offset_left = 230.0
+offset_top = 440.0
+offset_right = 335.0
+offset_bottom = 467.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control" unique_id=399467432]
+layout_mode = 0
+offset_left = 258.0
+offset_top = 408.0
+offset_right = 298.0
+offset_bottom = 431.0
