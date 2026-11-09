@@ -15,6 +15,10 @@ run/main_scene="uid://3l3gakjwbv07"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+InputBuffer="*uid://b5km568jbwl3j"
+
 [display]
 
 window/size/viewport_width=1024
@@ -78,7 +82,13 @@ block={
 
 2d_physics/layer_1="World"
 2d_physics/layer_2="Player"
-2d_physics/layer_5="BordeNivel"
+2d_physics/layer_3="Enemies"
+2d_physics/layer_4="PlayerHitboxes"
+2d_physics/layer_5="PlayerHurtboxes"
+2d_physics/layer_6="EnemyHitboxes"
+2d_physics/layer_7="EnemyHurtboxes"
+2d_physics/layer_8="Items"
+2d_physics/layer_9="Hazards"
 
 [physics]
 

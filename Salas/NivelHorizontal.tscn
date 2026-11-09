@@ -818,7 +818,7 @@ collision_visibility_mode = 1
 position = Vector2(50, 481)
 scale = Vector2(0.5, 0.5)
 collision_layer = 2
-collision_mask = 17
+collision_mask = 513
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1446224384]
 zoom = Vector2(2.2, 2.2)

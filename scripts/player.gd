@@ -1,28 +1,147 @@
+class_name Player
 extends CharacterBody2D
 
+@export var speed: float = 300.0
 
-const JUMP_VELOCITY = -400.0
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var animation_tree: AnimationTree = $AnimationTree
+@onready var state_machine: CharacterStateMachine = $CharacterStateMachine
+@onready var health: HealthManager = $HealthManager
+@onready var wall_ray_left: RayCast2D = $WallRayLeft
+@onready var wall_ray_right: RayCast2D = $WallRayRight
+@onready var attack_hitbox: Area2D = $AttackHitbox
+@onready var front_ray_cast: RayCast2D = $FrontRayCast
+@onready var player_hurtbox: Hurtbox = $PlayerHurtbox
 
-var speed: float = 300.0
-var acceleration: float = 50.0
-var friction: float = 10.0
+var direction: Vector2 = Vector2.ZERO
+var gravity_mult: float = 1.0
+var lock_movement: bool = false
+var direction_locked: bool = false
 
+# --- CONTADOR DE COMBO Y TEMPORIZADOR ---
+var combo_count: int = 0
+@export var combo_timeout: float = 2.5   
+var combo_timer: float = 0.0
+
+signal combo_updated(count: int, time_left: float)
+
+func add_combo():
+	combo_count += 1
+	combo_timer = combo_timeout  
+	emit_signal("combo_updated", combo_count, combo_timer)
+	print("Combo actual: ", combo_count)
+
+func reset_combo():
+	combo_count = 0
+	combo_timer = 0.0
+	emit_signal("combo_updated", combo_count, combo_timer)
+	print("¡Combo expirado o finalizado!")
+# -----------------------------------------
+
+var facing_direction: float:
+	get:
+		return -1.0 if sprite.flip_h else 1.0
+
+func _ready():
+	animation_tree.active = true
+	health.died.connect(_on_player_died)
+	health.health_changed.connect(_on_health_changed)
+	
+	# --- CONEXIÓN DE LA SEÑAL DE DAÑO ACEPTADO ---
+	if health.has_signal("damage_accepted"):
+		health.damage_accepted.connect(_on_damage_accepted)
+	
+	if health.has_signal("invulnerability_started"):
+		health.invulnerability_started.connect(_on_invulnerability_started)
+		health.invulnerability_ended.connect(_on_invulnerability_ended)
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("light_attack"):
+		InputBuffer.buffer_action("light_attack")
+	elif event.is_action_pressed("heavy_attack"):
+		InputBuffer.buffer_action("heavy_attack")
 
 func _physics_process(delta: float) -> void:
-	# Add the gravity.
+	if combo_count > 0:
+		combo_timer -= delta
+		if combo_timer <= 0:
+			reset_combo()
+		else:
+			emit_signal("combo_updated", combo_count, combo_timer)
+
 	if not is_on_floor():
-		velocity += get_gravity() * delta
-
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
-		velocity.x = direction * speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-
+		velocity += get_gravity() * gravity_mult * delta
+		
+	direction = Input.get_vector("left", "right", "up", "down")
+	
+	if not lock_movement:
+		var input_axis = Input.get_axis("left", "right")
+		if input_axis != 0 && state_machine.check_if_can_move():
+			if is_on_floor():
+				velocity.x = input_axis * speed
+			else:
+				velocity.x = move_toward(velocity.x, input_axis * speed, speed * 0.12)
+		else:
+			if is_on_floor():
+				velocity.x = move_toward(velocity.x, 0, speed * 0.5)
+			else:
+				velocity.x = move_toward(velocity.x, 0, speed * 0.04)
+	
 	move_and_slide()
+	update_animation_parameters()
+	update_facing()
+
+func update_animation_parameters():
+	animation_tree.set("parameters/move/blend_position", direction.x)
+
+func update_facing():
+	if not direction_locked:
+		if direction.x > 0:
+			sprite.flip_h = false
+		elif direction.x < 0:
+			sprite.flip_h = true
+
+	if attack_hitbox:
+		attack_hitbox.scale.x = facing_direction
+		
+	if front_ray_cast:
+		front_ray_cast.target_position.x = abs(front_ray_cast.target_position.x) * facing_direction
+
+func is_touching_wall() -> float:
+	if wall_ray_right and wall_ray_right.is_colliding():
+		return 1.0
+	elif wall_ray_left and wall_ray_left.is_colliding():
+		return -1.0
+	return 0.0
+	
+# --- GESTIÓN DE DAÑO, IFRAMES Y MUERTE ---
+
+func _on_damage_accepted() -> void:
+	if (state_machine and state_machine.current_state.name == "Dead") or (health and health.current_health <= 0):
+		return
+
+	# Apagamos la hitbox de ataque para cancelar el combo ofensivo al recibir daño
+	if attack_hitbox:
+		attack_hitbox.monitoring = false
+		
+	# Forzamos la interrupción al estado Hurt de manera limpia
+	if state_machine:
+		state_machine.force_interrupt("Hurt")
+		print("¡Entrando al estado Hurt con éxito!")
+
+func _on_health_changed(current: int, max_h: int) -> void:
+	pass
+
+func _on_invulnerability_started() -> void:
+	if sprite:
+		sprite.modulate = Color(5, 5, 5, 1)
+
+func _on_invulnerability_ended() -> void:
+	if sprite:
+		sprite.modulate = Color(1, 1, 1, 1)
+
+func _on_player_died() -> void:
+	if state_machine:
+		state_machine.force_interrupt("Dead")
+	set_physics_process(false)
+	set_process_input(false)
