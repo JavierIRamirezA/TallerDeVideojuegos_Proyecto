@@ -63,8 +63,12 @@ func iniciar_sala_boss(player: Node2D) -> void:
 	# 4. devolvemos el control al jugador y activamos al boss
 	congelar_player(player, false)
 	
+	# si no se asigno en el inspector, buscamos al boss por grupo
+	if not boss_node:
+		boss_node = get_tree().get_first_node_in_group("boss")
+	
 	if boss_node and boss_node.has_method("activar_boss"):
-		boss_node.activar_boss()
+		boss_node.activar_boss(player, float(x_inicio), float(x_inicio + 512))
 
 func congelar_player(player: Node2D, congelar: bool) -> void:
 	if not player:

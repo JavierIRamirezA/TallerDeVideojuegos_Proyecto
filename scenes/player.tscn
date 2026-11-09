@@ -1628,6 +1628,7 @@ collision_layer = 4
 collision_mask = 5
 floor_snap_length = 8.0
 script = ExtResource("1_pf23h")
+speed = 140.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1383368533]
 position = Vector2(-1, 31)
@@ -1682,6 +1683,8 @@ script = ExtResource("10_ke2ow")
 fall_state = NodePath("../Fall")
 ground_state = NodePath("../Ground")
 wall_slide_state = NodePath("../WallSlide")
+jump_velocity = -330.0
+double_jump_velocity = -270.0
 air_light_attack1 = NodePath("../AirLightAttack1")
 air_heavy_finisher = NodePath("../AirHeavyFinisher")
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
@@ -1690,6 +1693,7 @@ metadata/_custom_type_script = "uid://ctixbtdqifutm"
 script = ExtResource("15_a8ls1")
 ground_state = NodePath("../Ground")
 wall_slide_state = NodePath("../WallSlide")
+double_jump_velocity = -270.0
 air_light_attack1 = NodePath("../AirLightAttack1")
 air_heavy_finisher = NodePath("../AirHeavyFinisher")
 
@@ -1698,7 +1702,7 @@ script = ExtResource("10_4ni07")
 ground_state = NodePath("../Ground")
 air_state = NodePath("../Fall")
 jump_state = NodePath("../Jump")
-dash_speed = 400.0
+dash_speed = 350.0
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
 
 [node name="WallSlide" type="Node" parent="CharacterStateMachine" unique_id=1687976161 node_paths=PackedStringArray("jump_state", "fall_state", "ground_state")]
@@ -1707,7 +1711,7 @@ jump_state = NodePath("../Jump")
 fall_state = NodePath("../Fall")
 ground_state = NodePath("../Ground")
 slide_gravity = 500.0
-wall_jump_velocity_x = 300.0
+wall_jump_velocity_x = 100.0
 wall_jump_velocity_y = -300.0
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
 
