@@ -276,7 +276,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [100.0, 0.0],
+"args": [30.0, 0.0],
 "method": &"alter_velocity"
 }]
 }
@@ -374,7 +374,7 @@ tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
-"args": [220.0, 0.0],
+"args": [40.0, 0.0],
 "method": &"alter_velocity"
 }]
 }
@@ -1667,62 +1667,62 @@ graph_offset = Vector2(101.52366, -452.63736)
 
 [sub_resource type="Resource" id="Resource_4n1va"]
 script = ExtResource("30_wqfne")
+knockback_force_x = 100.0
 knockback_force_y = 0.0
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_wnwbv"]
 script = ExtResource("30_wqfne")
+knockback_force_x = 100.0
 knockback_force_y = 0.0
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_gl8cc"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 100.0
-knockback_force_y = -200.0
+knockback_force_x = 50.0
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_487ah"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 300.0
+knockback_force_x = 150.0
+knockback_force_y = -50.0
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_wqfne"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 50.0
-knockback_force_y = -600.0
+knockback_force_x = 40.0
+knockback_force_y = -400.0
 enemy_gravity_multiplier = 0.15
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_jc3p3"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 400.0
-knockback_force_y = -200.0
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_hax0n"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 100.0
-knockback_force_y = -75.0
+knockback_force_x = 50.0
+knockback_force_y = -30.0
 enemy_gravity_multiplier = 0.0
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_t4otl"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 100.0
+knockback_force_x = 50.0
+knockback_force_y = -50.0
 enemy_gravity_multiplier = 0.0
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_j2b1d"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 100.0
-knockback_force_y = -90.0
+knockback_force_x = 50.0
+knockback_force_y = -45.0
 enemy_gravity_multiplier = 0.0
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_cs1tg"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 300.0
-knockback_force_y = -200.0
+knockback_force_x = 150.0
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mwghr"]
@@ -1863,15 +1863,15 @@ metadata/_custom_type_script = "uid://ctixbtdqifutm"
 [node name="HeavyLauncher" type="Node" parent="CharacterStateMachine" unique_id=1113642895 node_paths=PackedStringArray("return_state")]
 script = ExtResource("11_a8ls1")
 return_state = NodePath("../Fall")
-x_launching_velocity = 85.0
-y_launching_velocity = -300.0
+x_launching_velocity = 20.0
+y_launching_velocity = -150.0
 attack_data = SubResource("Resource_wqfne")
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
 
 [node name="HeavyGapCloser" type="Node" parent="CharacterStateMachine" unique_id=1538175350 node_paths=PackedStringArray("return_state")]
 script = ExtResource("12_qfm1y")
 return_state = NodePath("../Ground")
-advancing_velocity = 700.0
+advancing_velocity = 300.0
 attack_data = SubResource("Resource_jc3p3")
 can_move = false
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
@@ -1921,7 +1921,7 @@ metadata/_custom_type_script = "uid://ctixbtdqifutm"
 script = ExtResource("29_md1ol")
 ground_state = NodePath("../Ground")
 fall_state = NodePath("../Fall")
-knockback_force = 500.0
+knockback_force = 300.0
 can_move = false
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
 

@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://chasuw017wdqj" path="res://assets/sprites/enemy common/yellowNinja - idle.png" id="6_v1w1g"]
 [ext_resource type="Texture2D" uid="uid://dwrt4waqm2x0v" path="res://assets/sprites/enemy common/yellowNinja - walk.png" id="7_d3imj"]
 [ext_resource type="Texture2D" uid="uid://drvb4hi0e77v0" path="res://assets/sprites/enemy common/yellowNinja - Whitehit.png" id="8_ks4m3"]
+[ext_resource type="Script" uid="uid://cj7j5q86dvp1y" path="res://scripts/enemy_hurtbox.gd" id="9_mnwwc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vnnso"]
 atlas = ExtResource("3_mnwwc")
@@ -462,11 +463,17 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_vnnso"]
+radius = 100.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j5c2p"]
-size = Vector2(7, 7)
+size = Vector2(53.5, 13)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rul56"]
 size = Vector2(22, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kags7"]
+size = Vector2(43, 80)
 
 [node name="CharacterBody2D" unique_id=218780950 instance=ExtResource("1_3nisa")]
 collision_layer = 2
@@ -477,29 +484,43 @@ jump_forward_boost = 180.0
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=968568129]
 position = Vector2(1, -13)
 sprite_frames = SubResource("SpriteFrames_gv7vc")
-animation = &"white_hit"
+animation = &"attack"
+frame = 9
+frame_progress = 0.74397916
 
 [node name="PlayerDetector" parent="." index="1" unique_id=477951783]
 collision_mask = 2
 
 [node name="CollisionShape2D" parent="PlayerDetector" index="0" unique_id=116937761]
 scale = Vector2(1.4, 1.4)
+shape = SubResource("CircleShape2D_vnnso")
 
 [node name="JumpCooldown" type="Timer" parent="." index="2" unique_id=1659020125]
 wait_time = 2.0
 one_shot = true
 
-[node name="AttackHitbox" type="Area2D" parent="." index="3" unique_id=1943355993]
+[node name="AttackHitbox" type="Area2D" parent="." index="3" unique_id=1943355993 groups=["hitbox"]]
 collision_layer = 32
 collision_mask = 17
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" index="0" unique_id=1526170683]
-position = Vector2(14, 0)
+position = Vector2(31.25, -2.5)
 shape = SubResource("RectangleShape2D_j5c2p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." index="4" unique_id=15566796]
 position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_rul56")
 
+[node name="Hurtbox" type="Area2D" parent="." index="5" unique_id=1850074254 node_paths=PackedStringArray("enemy")]
+collision_layer = 64
+collision_mask = 8
+script = ExtResource("9_mnwwc")
+enemy = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" index="0" unique_id=1293223089]
+position = Vector2(0.5, -20)
+shape = SubResource("RectangleShape2D_kags7")
+
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_anim_finished"]
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
+[connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]

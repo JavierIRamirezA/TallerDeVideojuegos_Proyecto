@@ -7,6 +7,7 @@ class_name LightAttack3
 @export var heavy_gapcloser: State
 @export var heavy_finisher: State
 @export var return_animation_node: String = "move"
+@export var target_vel: float
 
 @export var attack_data: AttackData
 
@@ -19,7 +20,7 @@ func on_enter():
 	var dir = -1 if character.sprite.flip_h else 1
 	
 	# --- IMPULSO INCREMENTADO PARA FINALIZADOR ---
-	var base_velocity = 220.0 # Subido de 185 a 220 para mayor alcance
+	var base_velocity = 50.0 # Subido de 185 a 220 para mayor alcance
 	var target_vel_x = base_velocity
 	
 	if character and character.has_node("FrontRayCast"):
@@ -34,7 +35,7 @@ func on_enter():
 			
 			# Subimos la velocidad mínima de cierre a 75 para que nunca se quede corto en corto
 			if distance < 15.0:
-				target_vel_x = 0
+				target_vel_x = target_vel
 			else:
 				target_vel_x = clamp(distance * 5.0, 110.0, base_velocity)
 			

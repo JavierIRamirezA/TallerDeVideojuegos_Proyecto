@@ -189,16 +189,4 @@ script = ExtResource("6_pjrus")
 position = Vector2(-47, -24.5)
 shape = SubResource("RectangleShape2D_mwghr")
 
-[node name="AttackTimer" type="Timer" parent="." unique_id=1153938276]
-wait_time = 2.0
-autostart = true
-
-[node name="EnemyStateMachine" type="Node" parent="." unique_id=1788286252]
-
-[node name="Ground" type="Node" parent="EnemyStateMachine" unique_id=867428471]
-
-[node name="Air" type="Node" parent="EnemyStateMachine" unique_id=1280607655]
-
-[node name="Hit" type="Node" parent="EnemyStateMachine" unique_id=353220878]
-
 [connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]

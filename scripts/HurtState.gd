@@ -10,6 +10,8 @@ var timer: float = 0.0
 
 func on_enter() -> void:
 	super.on_enter()
+	character.gravity_mult = 1
+	character.velocity.x = 0
 	can_move = false
 	timer = hurt_duration
 	
@@ -17,15 +19,28 @@ func on_enter() -> void:
 		playback.travel("hurt")
 	
 	if character:
-		# Empujar al jugador hacia atrás según la dirección en la que esté mirando
-		# (Si mira a la derecha, el golpe lo empuja a la izquierda, y viceversa)
-		var knockback_dir = -character.facing_direction if "facing_direction" in character else -1.0
-		if knockback_dir == 0: knockback_dir = -1.0 # Por si acaso
+		var knockback_dir = 1.0
 		
+		# Verificamos si el jugador registró la posición del atacante
+		if "last_attacker_position" in character and character.last_attacker_position != Vector2.ZERO:
+			# Si el jugador está a la izquierda del atacante, el golpe lo empuja a la IZQUIERDA (-1)
+			# Si el jugador está a la derecha del atacante, el golpe lo empuja a la DERECHA (1)
+			if character.global_position.x < character.last_attacker_position.x:
+				knockback_dir = -1.0
+			else:
+				knockback_dir = 1.0
+			
+			# Reiniciamos la posición para que el siguiente golpe se calcule limpio
+			character.last_attacker_position = Vector2.ZERO
+		else:
+			# Respaldo si no hay atacante registrado: usa hacia dónde mira el sprite
+			knockback_dir = -character.facing_direction if "facing_direction" in character else -1.0
+		
+		# Aplicamos el knockback físico
 		character.velocity.x = knockback_dir * knockback_force
 		
-		# Opcional: un pequeño salto vertical al recibir el golpe
-		character.velocity.y = -100.0 
+		# Pequeño salto vertical al recibir el impacto
+		character.velocity.y = -100.0
 
 func state_process(delta: float) -> void:
 	timer -= delta
@@ -42,4 +57,6 @@ func state_process(delta: float) -> void:
 
 func on_exit() -> void:
 	super.on_exit()
+	character.gravity_mult = 1
+	character.velocity.x = 0
 	can_move = true

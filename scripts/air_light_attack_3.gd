@@ -7,6 +7,7 @@ class_name AirLightAttack3
 @export var air_heavy_finisher: State
 @export var return_animation_node: String = "fall"
 @export var modifier: float
+@export var target_vel: float
 
 @export var attack_data: AttackData
 
@@ -67,7 +68,7 @@ func alter_velocity(new_velocity_x: float, new_velocity_y: float):
 			
 			# Incrementamos el impulso mínimo aéreo a 65 y la aceleración adaptativa a 100+
 			if distance < 10.0:
-				final_velocity_x = 0.0
+				final_velocity_x = target_vel
 			else:
 				final_velocity_x = clamp(distance * 4.0, 100.0, max(new_velocity_x, 180.0))
 			

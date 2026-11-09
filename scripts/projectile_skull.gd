@@ -1,6 +1,6 @@
 extends Area2D
 
-var speed: float = 250.0
+var speed: float = 500.0
 var direction: Vector2 = Vector2.RIGHT
 
 func _physics_process(delta):

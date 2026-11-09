@@ -8,6 +8,8 @@ class_name LightAttack2
 @export var heavy_gapcloser: State
 @export var heavy_finisher: State
 @export var return_animation_node: String = "move"
+@export var target_vel: float
+
 
 @export var attack_data: AttackData
 
@@ -20,7 +22,7 @@ func on_enter():
 	var dir = -1 if character.sprite.flip_h else 1
 	
 	# Impulse por defecto
-	var base_velocity = 150.0
+	var base_velocity = 50.0
 	var target_vel_x = base_velocity
 	
 	if character and character.has_node("FrontRayCast"):
@@ -37,7 +39,7 @@ func on_enter():
 			# Si está extremadamente pegado (< 15px), usamos baja velocidad. 
 			# Si hay espacio libre, aumentamos la velocidad proporcionalmente.
 			if distance < 15.0:
-				target_vel_x = 5
+				target_vel_x = target_vel
 			else:
 				target_vel_x = clamp(distance * 4.0, 75.0, base_velocity)
 			

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://c88pak6ucmf4w" path="res://assets/sprites/enemy sword/HURT.png" id="4_b0xbo"]
 [ext_resource type="Texture2D" uid="uid://b2on7k7vrciab" path="res://assets/sprites/enemy sword/IDLE.png" id="5_wegy3"]
 [ext_resource type="Texture2D" uid="uid://b06uvycpc28ok" path="res://assets/sprites/enemy sword/RUN.png" id="6_q5lj0"]
+[ext_resource type="Script" uid="uid://cj7j5q86dvp1y" path="res://scripts/enemy_hurtbox.gd" id="7_vhle0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g4vdj"]
 atlas = ExtResource("3_vhle0")
@@ -289,13 +290,20 @@ animations = [{
 "speed": 20.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_vhle0"]
+radius = 100.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j5c2p"]
-size = Vector2(20, 29)
+size = Vector2(30, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rul56"]
 size = Vector2(20, 31)
 
-[node name="CharacterBody2D" unique_id=218780950 instance=ExtResource("1_tisrw")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b0xbo"]
+size = Vector2(43, 80)
+
+[node name="CharacterBody2D" unique_id=218780950 groups=["enemigos"] instance=ExtResource("1_tisrw")]
+collision_layer = 4
 script = ExtResource("2_xrjai")
 run_speed = 150.0
 
@@ -303,8 +311,6 @@ run_speed = 150.0
 position = Vector2(-10, -18)
 sprite_frames = SubResource("SpriteFrames_u72n8")
 animation = &"attack"
-frame = 6
-frame_progress = 1.0
 
 [node name="PlayerDetector" parent="." index="1" unique_id=477951783]
 collision_mask = 2
@@ -312,11 +318,14 @@ collision_mask = 2
 [node name="CollisionShape2D" parent="PlayerDetector" index="0" unique_id=116937761]
 position = Vector2(-1, -5)
 scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_vhle0")
 
-[node name="AttackHitbox" type="Area2D" parent="." index="2" unique_id=847680297]
+[node name="AttackHitbox" type="Area2D" parent="." index="2" unique_id=847680297 groups=["hitbox"]]
+collision_layer = 32
+collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" index="0" unique_id=894387986]
-position = Vector2(19, 1)
+position = Vector2(24, 1)
 shape = SubResource("RectangleShape2D_j5c2p")
 disabled = true
 
@@ -324,4 +333,16 @@ disabled = true
 position = Vector2(-3, -0.5)
 shape = SubResource("RectangleShape2D_rul56")
 
+[node name="Hurtbox" type="Area2D" parent="." index="4" unique_id=1962086051 node_paths=PackedStringArray("enemy")]
+collision_layer = 64
+collision_mask = 8
+script = ExtResource("7_vhle0")
+enemy = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" index="0" unique_id=1356073787]
+position = Vector2(0.5, -20)
+shape = SubResource("RectangleShape2D_b0xbo")
+
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
+[connection signal="area_entered" from="AttackHitbox" to="." method="_on_attack_hitbox_area_entered"]
+[connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]

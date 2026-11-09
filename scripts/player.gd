@@ -17,6 +17,7 @@ var direction: Vector2 = Vector2.ZERO
 var gravity_mult: float = 1.0
 var lock_movement: bool = false
 var direction_locked: bool = false
+var last_attacker_position: Vector2 = Vector2.ZERO
 
 # --- CONTADOR DE COMBO Y TEMPORIZADOR ---
 var combo_count: int = 0

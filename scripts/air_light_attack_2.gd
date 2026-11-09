@@ -8,6 +8,7 @@ class_name AirLightAttack2
 @export var air_heavy_finisher: State
 @export var return_animation_node: String = "fall"
 @export var modifier: float
+@export var target_vel: float
 
 @export var attack_data: AttackData
 
@@ -70,7 +71,7 @@ func alter_velocity(new_velocity_x: float, new_velocity_y: float):
 			
 			# Si el enemigo está pegado (< 15px), recortamos el avance aéreo a un valor mínimo seguro
 			if distance < 15.0:
-				final_velocity_x = 50.0
+				final_velocity_x = target_vel
 			else:
 				# Si hay espacio, permitimos un deslízate progresivo adaptado a la distancia disponible
 				final_velocity_x = clamp(distance * 3.0, 60.0, new_velocity_x)

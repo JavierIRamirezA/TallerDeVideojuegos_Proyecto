@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://cqr6bnrncvm24" path="res://scripts/enemy_flying_necro.gd" id="2_pmbrp"]
 [ext_resource type="Texture2D" uid="uid://3o78ekt6t7iq" path="res://assets/sprites/enemy flying necro/Necromancer_creativekind-Sheet.png" id="2_r6cdw"]
 [ext_resource type="PackedScene" uid="uid://bhti2v2qhuxit" path="res://scenes/projectile_skull.tscn" id="3_dg6xc"]
+[ext_resource type="Script" uid="uid://cj7j5q86dvp1y" path="res://scripts/enemy_hurtbox.gd" id="5_q6ang"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pmbrp"]
 atlas = ExtResource("2_r6cdw")
@@ -561,8 +562,14 @@ animations = [{
 "speed": 8.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_dg6xc"]
+radius = 30.0
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rul56"]
 size = Vector2(24, 46)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vky71"]
+size = Vector2(43, 80)
 
 [node name="CharacterBody2D" unique_id=218780950 instance=ExtResource("1_klvxl")]
 script = ExtResource("2_pmbrp")
@@ -584,6 +591,7 @@ collision_mask = 2
 [node name="CollisionShape2D" parent="PlayerDetector" index="0" unique_id=116937761]
 position = Vector2(0, 3.8146973e-06)
 scale = Vector2(7, 7)
+shape = SubResource("CircleShape2D_dg6xc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." index="2" unique_id=1158380264]
 shape = SubResource("RectangleShape2D_rul56")
@@ -594,4 +602,15 @@ wait_time = 2.5
 [node name="ShootPosition" type="Marker2D" parent="." index="4" unique_id=942265745]
 position = Vector2(-15, -11)
 
+[node name="Hurtbox" type="Area2D" parent="." index="5" unique_id=1966929687 node_paths=PackedStringArray("enemy")]
+collision_layer = 64
+collision_mask = 8
+script = ExtResource("5_q6ang")
+enemy = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" index="0" unique_id=1834904590]
+position = Vector2(0.5, -20)
+shape = SubResource("RectangleShape2D_vky71")
+
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
+[connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]

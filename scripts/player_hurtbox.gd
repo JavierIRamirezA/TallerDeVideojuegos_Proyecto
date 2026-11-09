@@ -16,8 +16,12 @@ func _on_area_entered(area: Area2D) -> void:
 		if "damage" in area:
 			damage_to_deal = area.damage
 			
+		# NUEVO: Guardamos la posición del atacante en el jugador (owner)
+		var player = owner
+		if player and "last_attacker_position" in player:
+			player.last_attacker_position = area.global_position
+			
 		if health_component:
-			# CORRECCIÓN: Llamamos a 'damage' que es el método real de tu HealthManager
 			health_component.damage(damage_to_deal)
 			
 		damaged.emit(damage_to_deal)
