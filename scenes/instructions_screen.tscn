@@ -1,0 +1,399 @@
+[gd_scene format=3 uid="uid://djyx3potrek2q"]
+
+[ext_resource type="Texture2D" uid="uid://cx4wai6eg62as" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_1_sky.png" id="2_qawo7"]
+[ext_resource type="Texture2D" uid="uid://rksg7p7byssm" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_2_mountains.png" id="3_l3p5k"]
+[ext_resource type="Texture2D" uid="uid://c1dlqt6uekseh" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_3_hills.png" id="4_igh1k"]
+[ext_resource type="Texture2D" uid="uid://0fa1b7qxa5ox" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_4_forest.png" id="5_tpres"]
+[ext_resource type="Texture2D" uid="uid://dmdggbq16hmff" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_5_foreground.png" id="6_jfwp2"]
+[ext_resource type="Texture2D" uid="uid://c0gnn8th4hg1w" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0086.png" id="7_cm4e7"]
+[ext_resource type="FontFile" uid="uid://dl21udygjbjqb" path="res://Fuentes/PressStart2P-Regular.ttf" id="7_yc8uw"]
+[ext_resource type="Texture2D" uid="uid://brhdu73v0c7ms" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0062.png" id="8_3ij3f"]
+[ext_resource type="Texture2D" uid="uid://78yc4k1qy826" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0120.png" id="8_toeg4"]
+[ext_resource type="Texture2D" uid="uid://be8nsp8s4ci5n" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0092.png" id="9_s56is"]
+[ext_resource type="Texture2D" uid="uid://c2x038xcijsrs" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0121.png" id="9_ujsbc"]
+[ext_resource type="Texture2D" uid="uid://c58m4xrermvhp" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0122.png" id="10_nan8s"]
+[ext_resource type="Texture2D" uid="uid://bw1wwk3lb1vkm" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0235.png" id="11_yepaf"]
+[ext_resource type="Texture2D" uid="uid://dki7yonbe6prh" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0236.png" id="12_piw6s"]
+[ext_resource type="Texture2D" uid="uid://dl7hmp5xuepk4" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0237.png" id="13_il080"]
+[ext_resource type="Texture2D" uid="uid://bkve8n26x3p6f" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0091.png" id="16_xedx3"]
+[ext_resource type="Texture2D" uid="uid://n8ptgo2pxvxl" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0093.png" id="17_kj0f6"]
+[ext_resource type="Texture2D" uid="uid://b1rgptuagclyk" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0255.png" id="18_upaor"]
+[ext_resource type="Texture2D" uid="uid://ipquy8lyoj7p" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0256.png" id="19_kq85f"]
+[ext_resource type="Texture2D" uid="uid://bwqjqsuiajrxl" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0017.png" id="20_7dwkm"]
+[ext_resource type="Texture2D" uid="uid://dufpvn1fep3g0" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0094.png" id="21_j3nn1"]
+
+[sub_resource type="GDScript" id="GDScript_0oj3s"]
+script/source = "extends Node
+
+# ruta al nivel principal y al menu por si quiere volver atras
+@export_file(\"*.tscn\") var escena_nivel: String = \"res://scenes/level.tscn\"
+@export_file(\"*.tscn\") var escena_menu: String = \"res://scenes/main_menu.tscn\"
+
+@export var btn_comenzar: Button
+@export var btn_volver: Button
+
+func _ready() -> void:
+	if not btn_comenzar:
+		btn_comenzar = find_child(\"BtnComenzar\", true, false) as Button
+	if not btn_volver:
+		btn_volver = find_child(\"BtnVolver\", true, false) as Button
+	
+	if btn_comenzar and not btn_comenzar.pressed.is_connected(_on_btn_comenzar_pressed):
+		btn_comenzar.pressed.connect(_on_btn_comenzar_pressed)
+	
+	if btn_volver and not btn_volver.pressed.is_connected(_on_btn_volver_pressed):
+		btn_volver.pressed.connect(_on_btn_volver_pressed)
+
+func _on_btn_comenzar_pressed() -> void:
+	if ResourceLoader.exists(escena_nivel):
+		get_tree().change_scene_to_file(escena_nivel)
+
+func _on_btn_volver_pressed() -> void:
+	if ResourceLoader.exists(escena_menu):
+		get_tree().change_scene_to_file(escena_menu)
+"
+
+[node name="MainMenu" type="Control" unique_id=880891408]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 64.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_0oj3s")
+escena_nivel = "uid://4e81udlpl8n3"
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1361760932]
+repeat_size = Vector2(1226, 0)
+autoscroll = Vector2(2, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1344791311]
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("2_qawo7")
+centered = false
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1126383414]
+repeat_size = Vector2(1266, 0)
+autoscroll = Vector2(4, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1346481940]
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("3_l3p5k")
+centered = false
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=374833648]
+repeat_size = Vector2(758, 0)
+autoscroll = Vector2(8, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=2002363084]
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("4_igh1k")
+centered = false
+
+[node name="Parallax2D4" type="Parallax2D" parent="." unique_id=330841942]
+repeat_size = Vector2(830, 0)
+autoscroll = Vector2(16, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=2045450335]
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("5_tpres")
+centered = false
+
+[node name="Parallax2D5" type="Parallax2D" parent="." unique_id=795772002]
+repeat_size = Vector2(1354, 0)
+autoscroll = Vector2(32, 0)
+repeat_times = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D5" unique_id=475717093]
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("6_jfwp2")
+centered = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=242123491]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=47144626]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1675524875]
+modulate = Color(0, 0, 0, 0.43137255)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 64.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=2036703770]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -421.5
+offset_top = -255.5
+offset_right = 421.5
+offset_bottom = 255.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1734263519]
+custom_maximum_size = Vector2(900, 500)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_yc8uw")
+text = "META DEL JUEGO:
+
+Avanza a través de los jardines hasta llegar a la sala del maestro corrupto para liberar el santuario.
+
+DESAFÍO Y MECÁNICA PRINCIPAL:
+
+Guardias, espadachines y magos bloquean tu camino. Usa tu movilidad para esquivar sus ataques y encadenar combos terrestres y aéreos."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=803533506]
+layout_mode = 2
+theme_override_constants/margin_top = 33
+
+[node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=171252035]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_yc8uw")
+text = "Controles:"
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=345437506]
+layout_mode = 2
+theme_override_constants/margin_top = 7
+
+[node name="BoxContainer" type="BoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=821648567]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer" unique_id=1378364871]
+layout_mode = 2
+
+[node name="MarginContainer5" type="MarginContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=789082175]
+layout_mode = 2
+theme_override_constants/margin_left = 68
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=1066406711]
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1957455379]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1301011465]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("7_cm4e7")
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2042395271]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("8_3ij3f")
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1416805028]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("9_s56is")
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=818187694]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("8_toeg4")
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=449642619]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("9_ujsbc")
+stretch_mode = 5
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=178300391]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("10_nan8s")
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1012941568]
+propagate_maximum_size = false
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 0
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=782403210]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("11_yepaf")
+stretch_mode = 5
+
+[node name="TextureRect7" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=926713159]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("12_piw6s")
+stretch_mode = 5
+
+[node name="TextureRect6" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1064451260]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("13_il080")
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=924732760]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=573438147]
+layout_mode = 2
+theme_override_constants/separation = 27
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=244922300]
+layout_mode = 2
+text = "Launcher"
+
+[node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=1835632112]
+layout_mode = 2
+text = "Izquierda"
+
+[node name="Label3" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=2945181]
+layout_mode = 2
+text = "Agacharse"
+
+[node name="Label4" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=1791579989]
+layout_mode = 2
+text = "Derecha"
+
+[node name="Label5" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=766646618]
+layout_mode = 2
+text = "Salto"
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=1493430640]
+layout_mode = 2
+theme_override_constants/margin_left = 113
+
+[node name="VBoxContainer5" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=599080669]
+propagate_maximum_size = false
+layout_mode = 2
+theme_override_constants/separation = 9
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=839902138]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("16_xedx3")
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=136586947]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("9_s56is")
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=1802844358]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("17_kj0f6")
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=87172354]
+propagate_maximum_size = false
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 0
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer" unique_id=1856009089]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("18_upaor")
+stretch_mode = 5
+
+[node name="TextureRect7" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer" unique_id=483791482]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("19_kq85f")
+stretch_mode = 5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=1112721441]
+layout_mode = 2
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer2" unique_id=1866980135]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("20_7dwkm")
+stretch_mode = 5
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer2" unique_id=1602860192]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("21_j3nn1")
+stretch_mode = 5
+
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=377250878]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=248965063]
+layout_mode = 2
+theme_override_constants/separation = 27
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer3" unique_id=2043361283]
+layout_mode = 2
+text = "Ataque ligero"
+
+[node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer3" unique_id=669098372]
+layout_mode = 2
+text = "Combo Finisher"
+
+[node name="Label3" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer3" unique_id=1207090476]
+layout_mode = 2
+text = "Bloqueo"
+
+[node name="Label4" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer3" unique_id=1288908378]
+layout_mode = 2
+text = "Dash"
+
+[node name="Label5" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer3" unique_id=1421781251]
+layout_mode = 2
+text = "Menú de pausa"
+
+[node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=378085195]
+layout_mode = 2
+
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=1628819876]
+layout_mode = 2
+theme_override_constants/margin_top = 17
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=103820188]
+layout_mode = 2
+alignment = 1
+
+[node name="BtnComenzar" type="Button" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=76754674]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_fonts/font = ExtResource("7_yc8uw")
+theme_override_font_sizes/font_size = 22
+text = "COMENZAR
+PARTIDA
+"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=42336931]
+layout_mode = 2
+theme_override_constants/margin_left = 150
+theme_override_constants/margin_right = 150
+
+[node name="BtnVolver" type="Button" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=1379912870]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("7_yc8uw")
+theme_override_font_sizes/font_size = 22
+text = "VOLVER
+AL MENÚ"

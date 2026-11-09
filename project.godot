@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="hacknslash_v2"
-run/main_scene="uid://3l3gakjwbv07"
+run/main_scene="uid://cp63ve0p66kha"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -23,12 +23,17 @@ InputBuffer="*uid://b5km568jbwl3j"
 
 window/size/viewport_width=1024
 window/size/viewport_height=576
+window/size/borderless=true
 window/stretch/mode="viewport"
 
 [global_group]
 
 player=""
 enemigos=""
+
+[gui]
+
+theme/custom_font="uid://dl21udygjbjqb"
 
 [input]
 

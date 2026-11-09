@@ -32,7 +32,8 @@ func _on_body_entered(body: Node2D) -> void:
 	iniciar_sala_boss(body)
 
 func iniciar_sala_boss(player: Node2D) -> void:
-	# 1. dejamos fijo al personaje mientras se mueve la camara
+	# 1. bloqueamos los controles y esperamos a que toque el suelo para pasar a ground
+	await llevar_player_a_ground(player)
 	congelar_player(player, true)
 	
 	# 2. movemos los limites de la camara suavemente hasta la arena de 512x288
@@ -70,12 +71,52 @@ func iniciar_sala_boss(player: Node2D) -> void:
 	if boss_node and boss_node.has_method("activar_boss"):
 		boss_node.activar_boss(player, float(x_inicio), float(x_inicio + 512))
 
+func llevar_player_a_ground(player: Node2D) -> void:
+	if not player:
+		return
+	
+	# apagamos inputs para que no pueda seguir atacando o haciendo dash
+	player.set_process_unhandled_input(false)
+	var state_machine = player.get_node_or_null("CharacterStateMachine")
+	if state_machine:
+		state_machine.set_process_input(false)
+	
+	if "lock_movement" in player:
+		player.lock_movement = true
+	
+	# si entro saltando o cayendo, frenamos en x y esperamos a que pise el suelo
+	if player is CharacterBody2D:
+		player.velocity.x = 0.0
+		while not player.is_on_floor():
+			player.velocity.x = 0.0
+			await get_tree().physics_frame
+		player.velocity = Vector2.ZERO
+	
+	# forzamos el regreso al estado ground y animacion idle
+	if state_machine and state_machine.has_method("force_interrupt"):
+		state_machine.force_interrupt("Ground")
+	
+	var anim_tree = player.get_node_or_null("AnimationTree")
+	if anim_tree:
+		anim_tree.set("parameters/move/blend_position", 0.0)
+		var playback = anim_tree.get("parameters/playback")
+		if playback:
+			playback.travel("move")
+	
+	# esperamos un frame para que se aplique visualmente el estado ground antes de mover la camara
+	await get_tree().process_frame
+
 func congelar_player(player: Node2D, congelar: bool) -> void:
 	if not player:
 		return
 	
 	if player is CharacterBody2D:
 		player.velocity = Vector2.ZERO
+	
+	if "lock_movement" in player:
+		player.lock_movement = congelar
+	if "direction_locked" in player and not congelar:
+		player.direction_locked = false
 	
 	# pausamos o reactivamos el movimiento y los inputs sin modificar player.gd
 	player.set_physics_process(not congelar)

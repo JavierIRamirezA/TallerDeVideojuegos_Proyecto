@@ -2,10 +2,10 @@ extends CharacterBody2D
 
 # --- ESTADOS DEL JEFE ---
 enum State {
-	IDLE, APPROACH, RETREAT, 
+	IDLE, APPROACH, RETREAT,
 	COMBO, PUNISHABLE,
 	TELEPORT_OUT, TELEPORT_IN,
-	JUMP_ATTACK, DASH_WINDUP, DASH_ATTACK, PROJECTILE_ATTACK, 
+	JUMP_ATTACK, DASH_WINDUP, DASH_ATTACK, PROJECTILE_ATTACK,
 	DESPERATION, HURT, DEAD
 }
 var current_state = State.IDLE
@@ -18,7 +18,7 @@ var current_state = State.IDLE
 @export var arena_center_x: float = 3328.0
 @export var arena_min_x: float = 3104.0
 @export var arena_max_x: float = 3552.0
-@export var slash_scene: PackedScene      # proyectil de corte
+@export var slash_scene: PackedScene # proyectil de corte
 @export var screen_cut_scene: PackedScene # proyectil del desperation
 # bandera para que no se mueva hasta que entre a la sala
 @export var activo: bool = false
@@ -88,7 +88,7 @@ func _physics_process(delta):
 					playback.travel("falling") # Si cae
 			else:
 				playback.travel("idle")
-				if is_on_floor(): 
+				if is_on_floor():
 					decide_next_action()
 			
 		State.APPROACH:
@@ -229,7 +229,7 @@ func start_projectile_attack():
 	velocity.x = 0
 	if player_ref:
 		facing_direction = sign(player_ref.global_position.x - global_position.x)
-	playback.travel("attack2") 
+	playback.travel("attack2")
 	
 	if slash_scene:
 		var slash = slash_scene.instantiate()
@@ -244,7 +244,7 @@ func start_teleport(type: String, mid_combo: bool = false):
 	hitbox_col.set_deferred("disabled", true)
 	
 	# el fix: sin el guion bajo
-	playback.travel("teleport1") 
+	playback.travel("teleport1")
 	
 	teleport_target_pos = global_position
 	if player_ref:
@@ -273,7 +273,7 @@ func trigger_desperation():
 	# Sube flotando al centro
 	global_position = Vector2(arena_center_x, global_position.y - 150)
 	velocity = Vector2.ZERO
-	playback.travel("defend") 
+	playback.travel("defend")
 	
 	desperation_timer.start(6.0) # Dura 6 segundos
 	spawn_screen_cuts()
@@ -364,7 +364,7 @@ func animation_event_finished():
 		current_state = State.TELEPORT_IN
 		
 		# EL FIX: Sin el guion bajo
-		playback.travel("teleport2") 
+		playback.travel("teleport2")
 		
 	elif current_state == State.TELEPORT_IN:
 		if next_state_after_teleport == State.COMBO:
@@ -374,7 +374,7 @@ func animation_event_finished():
 			end_action()
 	elif current_state == State.DASH_WINDUP:
 		current_state = State.DASH_ATTACK
-		playback.travel("attack1") 
+		playback.travel("attack1")
 	elif current_state in [State.DASH_ATTACK, State.PROJECTILE_ATTACK, State.HURT]:
 		end_action()
 
