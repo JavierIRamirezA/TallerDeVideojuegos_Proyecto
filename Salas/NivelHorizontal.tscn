@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://vsmg5p8hsiwh" path="res://scenes/boss_ninja.tscn" id="12_mhl3h"]
 [ext_resource type="PackedScene" uid="uid://b8ciwuvetc30r" path="res://scenes/enemy_common_yellow.tscn" id="13_yf2qf"]
 [ext_resource type="PackedScene" uid="uid://dmgukvm2jm6qo" path="res://scenes/enemy_flying_necro.tscn" id="15_yj7je"]
+[ext_resource type="PackedScene" uid="uid://btxpgf47fsmti" path="res://scenes/enemy_dummy.tscn" id="16_yj7je"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ljlon"]
 texture = ExtResource("6_x0qqd")
@@ -2768,3 +2769,7 @@ position = Vector2(1825, 415)
 
 [node name="CharacterBody2D6" parent="Enemigos" unique_id=1939605522 instance=ExtResource("13_yf2qf")]
 position = Vector2(2394, 417)
+
+[node name="EnemyDummy" parent="Enemigos" unique_id=248540108 instance=ExtResource("16_yj7je")]
+position = Vector2(171, 536)
+scale = Vector2(0.5, 0.5)
