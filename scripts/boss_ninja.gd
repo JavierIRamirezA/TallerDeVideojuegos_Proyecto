@@ -26,6 +26,8 @@ var desperation_triggered: bool = false
 var teleport_target_pos: Vector2 = Vector2.ZERO
 var combo_step: int = 0
 var next_state_after_teleport = State.IDLE
+var dash_attack_timer: float = 0.0
+var projectile_spawned: bool = false
 
 # Variables de control anti-combo
 var is_invulnerable: bool = false
@@ -79,6 +81,8 @@ func _ready():
 	combo_timer.timeout.connect(_on_combo_timeout)
 	desperation_timer.timeout.connect(_end_desperation)
 	$Pivot/BossHitbox.body_entered.connect(_on_sword_hit)
+	if hitbox_col:
+		hitbox_col.disabled = true
 
 func _physics_process(delta):
 	# Gestión de invulnerabilidad y efecto visual de parpadeo
@@ -102,6 +106,8 @@ func _physics_process(delta):
 
 	# Si el boss todavía no está activo, espera quieto
 	if not activo:
+		if hitbox_col:
+			hitbox_col.disabled = true
 		if not is_on_floor() or air_grace_period > 0:
 			velocity.y += gravity * gravity_multiplier * delta
 		else:
@@ -111,6 +117,8 @@ func _physics_process(delta):
 		return
 
 	if current_state in [State.DEAD, State.DESPERATION]:
+		if hitbox_col:
+			hitbox_col.disabled = true
 		move_and_slide()
 		return
 		
@@ -177,8 +185,18 @@ func _physics_process(delta):
 			
 		State.DASH_ATTACK:
 			velocity.x = facing_direction * dash_speed
-			if is_on_wall():
+			dash_attack_timer -= delta
+			if anim:
+				anim.animation = &"attack1"
+				anim.frame = 3
+				anim.offset = Vector2(23.6, -3.415)
+			if is_on_wall() or dash_attack_timer <= 0.0:
 				end_action()
+
+		State.PROJECTILE_ATTACK:
+			velocity.x = move_toward(velocity.x, 0, speed)
+			if not projectile_spawned and anim and anim.animation == &"attack2" and anim.frame >= 3:
+				_disparar_proyectil()
 		
 		State.JUMP_ATTACK:
 			if velocity.y < 0:
@@ -202,7 +220,20 @@ func _physics_process(delta):
 				if hurt_stun_timer <= 0.0:
 					end_action()
 
+	_actualizar_sincronizacion_hitbox()
 	move_and_slide()
+
+func _actualizar_sincronizacion_hitbox() -> void:
+	if not hitbox_col:
+		return
+	var debe_estar_activa := false
+	if activo:
+		if current_state == State.DASH_ATTACK:
+			debe_estar_activa = true
+		elif current_state == State.COMBO and anim:
+			if anim.animation in [&"attack1", &"attack2", &"attack3"] and anim.frame in [3, 4]:
+				debe_estar_activa = true
+	hitbox_col.disabled = not debe_estar_activa
 
 func _is_animation_playing(anim_name: String) -> bool:
 	return playback.get_current_node() == anim_name
@@ -272,14 +303,18 @@ func start_combo():
 	velocity.x = 0
 	combo_step = 1
 	current_state = State.COMBO
-	playback.travel("attack1")
+	hitbox_col.disabled = true
+	playback.start("attack1", true)
+	anim_tree.advance(0.0)
 	play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", 0.95, -2.5)
 
 func evaluate_combo_continuation():
 	if combo_step == 3:
 		current_state = State.PUNISHABLE
+		hitbox_col.disabled = true
 		hitbox_col.set_deferred("disabled", true)
-		playback.travel("idle")
+		playback.start("idle", true)
+		anim_tree.advance(0.0)
 		combo_timer.start(1.1)
 		return
 
@@ -297,11 +332,15 @@ func evaluate_combo_continuation():
 		
 	if combo_step == 1:
 		combo_step = 2
-		playback.travel("attack2")
+		hitbox_col.disabled = true
+		playback.start("attack2", true)
+		anim_tree.advance(0.0)
 		play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", 1.08, -2.5)
 	elif combo_step == 2:
 		combo_step = 3
-		playback.travel("attack3")
+		hitbox_col.disabled = true
+		playback.start("attack3", true)
+		anim_tree.advance(0.0)
 		play_enemy_sfx("res://SFX/Blade Swing Noise Slice 02.wav", 1.0, -2.0)
 
 func _on_combo_timeout():
@@ -309,8 +348,10 @@ func _on_combo_timeout():
 		current_state = State.IDLE
 
 func end_action():
+	hitbox_col.disabled = true
 	hitbox_col.set_deferred("disabled", true)
-	playback.travel("idle")
+	playback.start("idle", true)
+	anim_tree.advance(0.0)
 	
 	if player_ref:
 		current_state = State.PUNISHABLE
@@ -321,6 +362,7 @@ func end_action():
 # --- ATAQUES ESPECIALES ---
 func start_jump_attack():
 	current_state = State.JUMP_ATTACK
+	hitbox_col.disabled = true
 	velocity.y = -500.0
 	playback.travel("jumping")
 	play_enemy_sfx("res://SFX/MOVEActv_Medium_HA_WHOOSH_17.wav", 1.15, -3.5)
@@ -331,8 +373,10 @@ func start_jump_attack():
 
 func start_dash_attack():
 	current_state = State.DASH_WINDUP
+	hitbox_col.disabled = true
 	velocity.x = 0
-	playback.travel("defend")
+	playback.start("defend", true)
+	anim_tree.advance(0.0)
 	play_enemy_sfx("res://SFX/Blade Metal Impact Recoil 01.wav", 1.0, -3.0)
 	if player_ref:
 		facing_direction = sign(player_ref.global_position.x - global_position.x)
@@ -341,12 +385,19 @@ func start_dash_attack():
 func start_projectile_attack():
 	current_state = State.PROJECTILE_ATTACK
 	velocity.x = 0
+	projectile_spawned = false
+	hitbox_col.disabled = true
 	if player_ref:
 		facing_direction = sign(player_ref.global_position.x - global_position.x)
 		if facing_direction == 0: facing_direction = 1
-	playback.travel("attack2")
+	playback.start("attack2", true)
+	anim_tree.advance(0.0)
+
+func _disparar_proyectil() -> void:
+	if projectile_spawned:
+		return
+	projectile_spawned = true
 	play_enemy_sfx("res://SFX/Blade Swing Noise Slice 02.wav", 1.05, -2.5)
-	
 	if slash_scene:
 		var slash = slash_scene.instantiate()
 		slash.global_position = global_position + Vector2(32 * facing_direction, -6)
@@ -358,8 +409,10 @@ func start_projectile_attack():
 func start_teleport(type: String, mid_combo: bool = false):
 	current_state = State.TELEPORT_OUT
 	velocity = Vector2.ZERO
+	hitbox_col.disabled = true
 	hitbox_col.set_deferred("disabled", true)
-	playback.travel("teleport1")
+	playback.start("teleport1", true)
+	anim_tree.advance(0.0)
 	play_enemy_sfx("res://SFX/Blade Recall Magic 02.wav", 1.0, -3.5)
 	
 	teleport_target_pos = global_position
@@ -489,8 +542,10 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 		current_state = State.HURT
 		hurt_stun_timer = 0.35
 		combo_timer.stop()
+		hitbox_col.disabled = true
 		hitbox_col.set_deferred("disabled", true)
 		playback.start("hurt", true)
+		anim_tree.advance(0.0)
 
 # --- DETECCIÓN Y ACTIVACIÓN DEL JEFE ---
 func activar_boss(p_ref: Node2D = null, x_min: float = -1.0, x_max: float = -1.0) -> void:
@@ -531,18 +586,36 @@ func animation_event_finished():
 	elif current_state == State.TELEPORT_OUT:
 		global_position = teleport_target_pos
 		current_state = State.TELEPORT_IN
-		playback.travel("teleport2")
+		hitbox_col.disabled = true
+		playback.start("teleport2", true)
+		anim_tree.advance(0.0)
 	elif current_state == State.TELEPORT_IN:
 		if next_state_after_teleport == State.COMBO:
 			current_state = State.COMBO
 			combo_step = 1
-			playback.travel("attack1")
+			hitbox_col.disabled = true
+			playback.start("attack1", true)
+			anim_tree.advance(0.0)
+			play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", 0.95, -2.5)
 		else:
 			end_action()
 	elif current_state == State.DASH_WINDUP:
 		current_state = State.DASH_ATTACK
-		playback.travel("attack1")
-	elif current_state in [State.DASH_ATTACK, State.PROJECTILE_ATTACK]:
+		dash_attack_timer = 0.5
+		if player_ref:
+			facing_direction = sign(player_ref.global_position.x - global_position.x)
+			if facing_direction == 0: facing_direction = 1
+		playback.start("attack1", true)
+		anim_tree.advance(0.5)
+		if anim:
+			anim.animation = &"attack1"
+			anim.frame = 3
+			anim.offset = Vector2(23.6, -3.415)
+		hitbox_col.disabled = false
+		play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", 1.12, -1.5)
+	elif current_state == State.PROJECTILE_ATTACK:
+		if not projectile_spawned:
+			_disparar_proyectil()
 		end_action()
 	elif current_state == State.HURT:
 		if not is_on_floor() or air_grace_period > 0:

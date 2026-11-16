@@ -99,6 +99,7 @@
 [ext_resource type="Texture2D" uid="uid://dtfvkt5hcarm3" path="res://assets/sprites/boss ninja/Teleport2/13.png" id="96_peugy"]
 [ext_resource type="Texture2D" uid="uid://c8hueavw6byfu" path="res://assets/sprites/boss ninja/Teleport2/14.png" id="97_n8mpa"]
 [ext_resource type="Script" uid="uid://cj7j5q86dvp1y" path="res://scripts/enemy_hurtbox.gd" id="99_3b2hj"]
+[ext_resource type="Script" uid="uid://d30cyb2f1dl3h" path="res://scripts/enemy_attack_hitbox.gd" id="100_hitbox"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_so3jl"]
 animation = &"attack1"
@@ -267,7 +268,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -317,7 +318,7 @@ tracks/2/path = NodePath("Pivot/BossHitbox/CollisionShape2D:disabled")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.0009999999, 0.5, 0.75),
+"times": PackedFloat32Array(0, 0.5, 0.75),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
@@ -1404,10 +1405,12 @@ offset = Vector2(23.425, -3.415)
 [node name="BossHitbox" type="Area2D" parent="Pivot" unique_id=695538839 groups=["hitbox"]]
 collision_layer = 32
 collision_mask = 16
+script = ExtResource("100_hitbox")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/BossHitbox" unique_id=1700931705]
 position = Vector2(26, -1)
 shape = SubResource("RectangleShape2D_41rer")
+disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589233331]
 shape = SubResource("RectangleShape2D_rul56")
