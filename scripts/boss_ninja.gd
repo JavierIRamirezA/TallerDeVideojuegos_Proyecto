@@ -2,23 +2,23 @@ extends EnemyBase
 
 # --- CONFIGURACIÓN ---
 @export var dash_speed: float = 600.0
-@export var boss_max_health: int = 500 # Vida específica del jefe
+@export var boss_max_health: int = 500
 
 # Límites de la arena del jefe
 @export var arena_center_x: float = 3328.0
 @export var arena_min_x: float = 3104.0
 @export var arena_max_x: float = 3552.0
-@export var slash_scene: PackedScene # Proyectil de corte
-@export var screen_cut_scene: PackedScene # Proyectil del desperation
+@export var slash_scene: PackedScene
+@export var screen_cut_scene: PackedScene
 @export var activo: bool = false
 @export_file("*.tscn") var escena_victoria: String = "res://scenes/victory_screen.tscn"
 
 # --- SISTEMA ANTI-COMBO E INVULNERABILIDAD ---
 @export_group("Anti-Combo")
-@export var max_hits_before_invuln: int = 4       # Golpes seguidos antes de activar escudo/escape
-@export var max_damage_before_invuln: float = 85.0 # Daño seguido antes de activar invulnerabilidad
-@export var invuln_duration: float = 2.0           # Segundos de invulnerabilidad
-@export var combo_reset_delay: float = 2.2         # Tiempo sin recibir golpes para reiniciar contador
+@export var max_hits_before_invuln: int = 4
+@export var max_damage_before_invuln: float = 65.0
+@export var invuln_duration: float = 3.0
+@export var combo_reset_delay: float = 2.0
 
 # --- VARIABLES INTERNAS ---
 var facing_direction: int = -1
@@ -28,6 +28,7 @@ var combo_step: int = 0
 var next_state_after_teleport = State.IDLE
 var dash_attack_timer: float = 0.0
 var projectile_spawned: bool = false
+var arena_floor_y: float = 0.0
 
 # Variables de control anti-combo
 var is_invulnerable: bool = false
@@ -46,7 +47,6 @@ var hurt_stun_timer: float = 0.0
 @onready var desperation_timer = $DesperationTimer
 @onready var hitbox_col = $Pivot/BossHitbox/CollisionShape2D
 
-# Referencias seguras a la barra de vida (no crashea si aún no agregas los nodos UI)
 @onready var boss_hud = get_node_or_null("BossHUD")
 @onready var health_bar = get_node_or_null("BossHUD/Container/BarBox/BossHealthBar")
 
@@ -55,12 +55,11 @@ func _ready():
 	super._ready()
 	
 	add_to_group("boss")
+	arena_floor_y = global_position.y
 	
-	# Si el nivel tiene un TriggerBoss para iniciar la pelea, empezamos inactivos hasta cruzarlo
 	if get_tree().current_scene:
 		activo = get_tree().current_scene.find_child("TriggerBoss", true, false) == null
 	
-	# Respaldo automático de límites de arena si se prueba fuera de la sala final
 	if global_position.x < 2000.0 and arena_min_x > 2000.0:
 		arena_min_x = global_position.x - 600.0
 		arena_max_x = global_position.x + 200.0
@@ -70,7 +69,6 @@ func _ready():
 		arena_max_x = 3552.0
 		arena_center_x = 3328.0
 	
-	# Inicializar Barra de Vida
 	if health_bar:
 		health_bar.max_value = max_health
 		health_bar.value = current_health
@@ -85,7 +83,13 @@ func _ready():
 		hitbox_col.disabled = true
 
 func _physics_process(delta):
-	# Gestión de invulnerabilidad y efecto visual de parpadeo
+	if current_state == State.DEAD:
+		return
+
+	if is_on_floor():
+		arena_floor_y = global_position.y
+
+	# Gestión de invulnerabilidad y parpadeo
 	if is_invulnerable:
 		invuln_timer -= delta
 		pivot.modulate = Color(0.6, 0.9, 1.0, 0.45) if Engine.get_frames_drawn() % 6 < 3 else Color(1, 1, 1, 0.85)
@@ -93,18 +97,15 @@ func _physics_process(delta):
 			is_invulnerable = false
 			pivot.modulate = Color(1, 1, 1, 1)
 
-	# Reiniciar contador de combo recibido si el jugador dejó de pegarle
 	if combo_reset_timer > 0.0:
 		combo_reset_timer -= delta
 		if combo_reset_timer <= 0.0:
 			combo_hits_received = 0
 			combo_damage_received = 0.0
 
-	# Reducir el tiempo de gracia aéreo si está activo
 	if air_grace_period > 0:
 		air_grace_period -= delta
 
-	# Si el boss todavía no está activo, espera quieto
 	if not activo:
 		if hitbox_col:
 			hitbox_col.disabled = true
@@ -116,9 +117,10 @@ func _physics_process(delta):
 		move_and_slide()
 		return
 
-	if current_state in [State.DEAD, State.DESPERATION]:
+	if current_state == State.DESPERATION:
 		if hitbox_col:
 			hitbox_col.disabled = true
+		velocity = Vector2.ZERO
 		move_and_slide()
 		return
 		
@@ -131,14 +133,13 @@ func _physics_process(delta):
 			if float_timer and not float_timer.is_stopped():
 				float_timer.stop()
 
-	if facing_direction != 0 and current_state not in [State.HURT, State.DEAD]:
+	if facing_direction != 0 and current_state != State.HURT:
 		pivot.scale.x = facing_direction
 
 	match current_state:
 		State.IDLE:
 			velocity.x = move_toward(velocity.x, 0, speed)
 			
-			# Respaldo de detección por si el jugador perdió/recuperó colisión dentro del área
 			if not player_ref and $PlayerDetector.has_overlapping_bodies():
 				for body in $PlayerDetector.get_overlapping_bodies():
 					if body.is_in_group("player"):
@@ -174,10 +175,9 @@ func _physics_process(delta):
 				var height_diff = global_position.y - player_ref.global_position.y
 				
 				if is_on_floor():
-					# Si el jugador está elevado sobre una plataforma/obstáculo, salta a atacarlo
-					if dist_x < 70 and height_diff > 45:
+					if dist_x < 75 and height_diff > 50:
 						start_jump_attack()
-					elif dist_x < 38:
+					elif dist_x <= 58:
 						start_combo()
 					
 		State.DASH_WINDUP:
@@ -196,7 +196,7 @@ func _physics_process(delta):
 		State.PROJECTILE_ATTACK:
 			velocity.x = move_toward(velocity.x, 0, speed)
 			if not projectile_spawned and anim and anim.animation == &"attack2" and anim.frame >= 3:
-				_disparar_proyectil()
+				_disparar_slash()
 		
 		State.JUMP_ATTACK:
 			if velocity.y < 0:
@@ -210,7 +210,6 @@ func _physics_process(delta):
 		State.HURT:
 			hurt_stun_timer -= delta
 			if not is_on_floor() or air_grace_period > 0:
-				# Mientras esté en el aire no puede recuperarse ni actuar
 				hurt_stun_timer = max(hurt_stun_timer, 0.15)
 				velocity.x = move_toward(velocity.x, 0, 200 * delta)
 				if velocity.y > 10.0 and hurt_stun_timer <= 0.16:
@@ -227,16 +226,13 @@ func _actualizar_sincronizacion_hitbox() -> void:
 	if not hitbox_col:
 		return
 	var debe_estar_activa := false
-	if activo:
+	if activo and current_state != State.DEAD:
 		if current_state == State.DASH_ATTACK:
 			debe_estar_activa = true
 		elif current_state == State.COMBO and anim:
 			if anim.animation in [&"attack1", &"attack2", &"attack3"] and anim.frame in [3, 4]:
 				debe_estar_activa = true
 	hitbox_col.disabled = not debe_estar_activa
-
-func _is_animation_playing(anim_name: String) -> bool:
-	return playback.get_current_node() == anim_name
 
 func _configurar_estilo_barra_vida() -> void:
 	if not health_bar:
@@ -267,7 +263,7 @@ func _configurar_estilo_barra_vida() -> void:
 	health_bar.add_theme_stylebox_override("background", estilo_fondo)
 	health_bar.add_theme_stylebox_override("fill", estilo_relleno)
 
-# --- IA Y DECISIONES (Todos los ataques integrados) ---
+# --- IA Y DECISIONES ---
 func decide_next_action():
 	if not player_ref: return
 	
@@ -275,29 +271,30 @@ func decide_next_action():
 	var height_diff = global_position.y - player_ref.global_position.y
 	var rand = randf()
 	
-	# Si el jugador está en el aire o sobre algo alto cerca del jefe
-	if height_diff > 50 and distance < 110:
+	# Si el jugador está saltando justo encima
+	if height_diff > 55 and distance < 95:
 		start_jump_attack()
 		return
 	
-	if distance > 105:
-		if rand < 0.35:
-			start_projectile_attack()
-		elif rand < 0.65:
+	# Rango de espada (<= 65 px): SIEMPRE ejecuta el combo de 3 cortes
+	if distance <= 65:
+		start_combo()
+	# Rango medio (66 a 170 px): Corre directo hacia ti para pegarte combo (75% de las veces)
+	elif distance <= 170:
+		if rand < 0.75:
+			current_state = State.APPROACH
+		elif rand < 0.90:
 			start_dash_attack()
 		else:
-			# 50% de probabilidad de aparecer detrás y atacar al instante
-			start_teleport("behind", randf() < 0.5)
-	elif distance > 42:
-		if rand < 0.35:
 			start_jump_attack()
-		elif rand < 0.55:
-			start_projectile_attack()
-		else:
-			current_state = State.APPROACH
+	# Rango lejano (> 170 px): Lanza slash, hace dash o se teletransporta directo a atacarte
 	else:
-		start_combo()
-
+		if rand < 0.45:
+			start_projectile_attack()
+		elif rand < 0.80:
+			start_dash_attack()
+		else:
+			start_teleport("behind", true)
 # --- COMBOS INTELIGENTES ---
 func start_combo():
 	velocity.x = 0
@@ -348,6 +345,8 @@ func _on_combo_timeout():
 		current_state = State.IDLE
 
 func end_action():
+	if current_state == State.DEAD:
+		return
 	hitbox_col.disabled = true
 	hitbox_col.set_deferred("disabled", true)
 	playback.start("idle", true)
@@ -359,7 +358,7 @@ func end_action():
 	else:
 		current_state = State.IDLE
 
-# --- ATAQUES ESPECIALES ---
+# --- ATAQUES ESPECIALES (SLASH A DISTANCIA) ---
 func start_jump_attack():
 	current_state = State.JUMP_ATTACK
 	hitbox_col.disabled = true
@@ -393,14 +392,14 @@ func start_projectile_attack():
 	playback.start("attack2", true)
 	anim_tree.advance(0.0)
 
-func _disparar_proyectil() -> void:
+func _disparar_slash() -> void:
 	if projectile_spawned:
 		return
 	projectile_spawned = true
 	play_enemy_sfx("res://SFX/Blade Swing Noise Slice 02.wav", 1.05, -2.5)
 	if slash_scene:
 		var slash = slash_scene.instantiate()
-		slash.global_position = global_position + Vector2(32 * facing_direction, -6)
+		slash.global_position = global_position + Vector2(28 * facing_direction, -4)
 		if "direction" in slash:
 			slash.direction = facing_direction
 		get_tree().current_scene.add_child(slash)
@@ -421,50 +420,66 @@ func start_teleport(type: String, mid_combo: bool = false):
 		if dir_to_player == 0:
 			dir_to_player = 1
 		if type == "behind":
-			teleport_target_pos = Vector2(player_ref.global_position.x - dir_to_player * 45.0, global_position.y)
+			teleport_target_pos = Vector2(player_ref.global_position.x - dir_to_player * 36.0, arena_floor_y)
 		elif type == "front":
-			teleport_target_pos = Vector2(player_ref.global_position.x + dir_to_player * 45.0, global_position.y)
+			teleport_target_pos = Vector2(player_ref.global_position.x + dir_to_player * 36.0, arena_floor_y)
 	
 	if type == "retreat":
 		teleport_target_pos.x = arena_max_x - 40.0 if global_position.x < arena_center_x else arena_min_x + 40.0
-		teleport_target_pos.y = global_position.y
+		teleport_target_pos.y = arena_floor_y
 		
 	teleport_target_pos.x = clamp(teleport_target_pos.x, arena_min_x, arena_max_x)
 	next_state_after_teleport = State.COMBO if mid_combo else State.IDLE
-
-# --- DESPERATION MOVE ---
+# --- DESPERATION MOVE (CON AVISO Y LIMPIEZA AL TERMINAR) ---
 func trigger_desperation():
 	desperation_triggered = true
 	current_state = State.DESPERATION
 	hitbox_col.set_deferred("disabled", true)
 	activate_invulnerability(6.0)
 	
-	global_position = Vector2(arena_center_x, global_position.y - 140)
+	# Flota en el centro superior de la arena visible
+	global_position = Vector2(arena_center_x, arena_floor_y - 110.0)
 	velocity = Vector2.ZERO
-	playback.travel("defend")
+	playback.start("defend", true)
+	anim_tree.advance(0.0)
+	play_enemy_sfx("res://SFX/Blade Recall Magic 02.wav", 0.85, -1.5)
 	
 	desperation_timer.start(6.0)
 	spawn_screen_cuts()
 
 func spawn_screen_cuts():
-	if current_state != State.DESPERATION: return
+	if current_state != State.DESPERATION:
+		return
 	
 	if screen_cut_scene and player_ref:
 		var cut = screen_cut_scene.instantiate()
-		var random_offset = Vector2(randf_range(-150, 150), randf_range(-100, 100))
-		cut.global_position = player_ref.global_position + random_offset
+		# Targetea el centro del cuerpo del jugador (con ligera desviación en X para poder esquivar)
+		var target_x = clamp(player_ref.global_position.x + randf_range(-45.0, 45.0), arena_min_x + 30.0, arena_max_x - 30.0)
+		var target_y = player_ref.global_position.y - 18.0
+		cut.global_position = Vector2(target_x, target_y)
 		get_tree().current_scene.add_child(cut)
 		play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", randf_range(0.95, 1.2), -4.0)
 	
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.55).timeout
 	if current_state == State.DESPERATION:
 		spawn_screen_cuts()
 
+func _limpiar_cortes_desperation() -> void:
+	for cut in get_tree().get_nodes_in_group("boss_screen_cuts"):
+		if is_instance_valid(cut):
+			cut.queue_free()
+
 func _end_desperation():
-	if current_state == State.DEAD: return
+	_limpiar_cortes_desperation()
+	if current_state == State.DEAD:
+		return
+	is_invulnerable = false
+	pivot.modulate = Color(1, 1, 1, 1)
+	# Baja al suelo en el centro antes de retomar el combate
+	global_position = Vector2(arena_center_x, arena_floor_y)
 	end_action()
 
-# --- SISTEMA DE DAÑO, BARRA DE VIDA Y ANTI-COMBO ---
+# --- SISTEMA DE DAÑO, MUERTE, BARRA DE VIDA Y ANTI-COMBO ---
 func activate_invulnerability(duration: float = invuln_duration):
 	is_invulnerable = true
 	invuln_timer = duration
@@ -474,78 +489,127 @@ func _on_sword_hit(body):
 		body.take_damage(20)
 
 func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult: float = 1.0) -> void:
-	# Ignorar daño si está invulnerable, teletransportándose, en ultimate o muerto
+	# Si está invulnerable, en teletransporte, en ultimate o muerto, ignora daño y knockback (hiper-armadura)
 	if is_invulnerable or current_state in [State.TELEPORT_OUT, State.TELEPORT_IN, State.DESPERATION, State.DEAD]:
 		return
 		
 	current_health = max(0, current_health - int(amount))
 	
-	# Actualizar Barra de Vida en pantalla
 	if health_bar:
 		health_bar.value = current_health
 	
-	# Acumular daño y golpes seguidos para el sistema anti-stunlock
+	# Acumula golpes y daño recibido en la ráfaga actual
 	combo_hits_received += 1
 	combo_damage_received += amount
 	combo_reset_timer = combo_reset_delay
 	
-	# Verificar si llegó al límite de combo recibido -> activa invulnerabilidad y escapa
 	var combo_limit_reached = (combo_hits_received >= max_hits_before_invuln) or (combo_damage_received >= max_damage_before_invuln)
-	if combo_limit_reached:
+	
+	# Si bajó del 30% de vida, entra directo a Desperation con invulnerabilidad
+	if current_health <= (max_health * 0.3) and not desperation_triggered and current_health > 0:
 		combo_hits_received = 0
 		combo_damage_received = 0.0
-		activate_invulnerability(invuln_duration)
-	
-	# Aplicar knockback solo si no activó el escape por anti-combo
-	if not combo_limit_reached:
-		if knockback != Vector2.ZERO:
-			velocity = knockback
-		gravity_multiplier = gravity_mult
-		
-		if knockback.y < 0:
-			global_position.y -= 4.0
-			air_grace_period = 0.15
-			
-		if gravity_mult < 1.0:
-			float_timer.start()
-		else:
-			float_timer.stop()
-	
-	# Fase Desperation al bajar del 30% de vida
-	if current_health <= (max_health * 0.3) and not desperation_triggered and current_health > 0:
 		trigger_desperation()
 		return
 		
 	if current_health <= 0:
-		current_state = State.DEAD
-		is_invulnerable = false
-		pivot.modulate = Color(1, 1, 1, 1)
+		_ejecutar_muerte()
+		return
+
+	if combo_limit_reached:
+		# Reinicia contadores y activa invulnerabilidad con hiper-armadura
+		combo_hits_received = 0
+		combo_damage_received = 0.0
+		activate_invulnerability(invuln_duration)
+		
+		# Cancela cualquier aturdimiento o gravedad flotante para contraatacar al instante
 		velocity = Vector2.ZERO
-		hitbox_col.set_deferred("disabled", true)
-		if has_node("CollisionShape2D"):
-			$CollisionShape2D.set_deferred("disabled", true)
-		if boss_hud:
-			boss_hud.visible = false
-		playback.travel("falling")
-		await get_tree().create_timer(2.0).timeout
-		if ResourceLoader.exists(escena_victoria):
-			get_tree().change_scene_to_file(escena_victoria)
-	elif combo_limit_reached:
-		# Rompe el combo del jugador teletransportándose lejos con invulnerabilidad activa
 		gravity_multiplier = 1.0
 		air_grace_period = 0.0
+		combo_timer.stop()
 		if float_timer:
 			float_timer.stop()
-		start_teleport("retreat", false)
+			
+		if player_ref:
+			facing_direction = sign(player_ref.global_position.x - global_position.x)
+			if facing_direction == 0:
+				facing_direction = 1
+		
+		# 35% probabilidad de TP ofensivo a tu espalda; 65% de golpearte ahí mismo siendo invulnerable
+		if randf() < 0.35:
+			start_teleport("behind", true)
+		elif not is_on_floor() or (player_ref and (global_position.y - player_ref.global_position.y) > 45.0):
+			start_jump_attack()
+		else:
+			start_combo()
+		return
+
+	# Si aún no llega al límite del combo, aplica knockback normal y estado HURT
+	if knockback != Vector2.ZERO:
+		velocity = knockback
+	gravity_multiplier = gravity_mult
+	
+	if knockback.y < 0:
+		global_position.y -= 4.0
+		air_grace_period = 0.15
+		
+	if gravity_mult < 1.0:
+		float_timer.start()
 	else:
-		# Siempre es interrumpible (sin super armadura); el anti-combo sigue controlando el escape
-		current_state = State.HURT
-		hurt_stun_timer = 0.35
-		combo_timer.stop()
-		hitbox_col.disabled = true
-		hitbox_col.set_deferred("disabled", true)
-		playback.start("hurt", true)
-		anim_tree.advance(0.0)
+		float_timer.stop()
+
+	current_state = State.HURT
+	hurt_stun_timer = 0.35
+	combo_timer.stop()
+	hitbox_col.disabled = true
+	hitbox_col.set_deferred("disabled", true)
+	playback.start("hurt", true)
+	anim_tree.advance(0.0)
+	
+func _ejecutar_muerte() -> void:
+	current_state = State.DEAD
+	is_invulnerable = false
+	pivot.modulate = Color(1, 1, 1, 1)
+	velocity = Vector2.ZERO
+	
+	_limpiar_cortes_desperation()
+	desperation_timer.stop()
+	combo_timer.stop()
+	
+	hitbox_col.disabled = true
+	hitbox_col.set_deferred("disabled", true)
+	if has_node("CollisionShape2D"):
+		$CollisionShape2D.set_deferred("disabled", true)
+	if has_node("Hurtbox/CollisionShape2D"):
+		$Hurtbox/CollisionShape2D.set_deferred("disabled", true)
+	if boss_hud:
+		boss_hud.visible = false
+	
+	# Desactivamos el AnimationTree para controlar manualmente la secuencia visual de muerte
+	anim_tree.active = false
+	if anim_player.has_animation("hurt"):
+		anim_player.play("hurt")
+	elif anim:
+		anim.play("hurt")
+	
+	play_enemy_sfx("res://SFX/Blade Metal Impact Recoil 01.wav", 0.75, -1.0)
+	
+	# Espera a que termine la animación de golpe y lo deja arrodillado en el último frame mientras se desvanece
+	await get_tree().create_timer(0.35).timeout
+	if anim_player.is_playing():
+		anim_player.pause()
+	if anim:
+		anim.pause()
+		anim.frame = 2
+	
+	var tween = create_tween()
+	tween.tween_property(pivot, "modulate:a", 0.0, 1.4)
+	await tween.finished
+	
+	if ResourceLoader.exists(escena_victoria):
+		get_tree().change_scene_to_file(escena_victoria)
+	else:
+		queue_free()
 
 # --- DETECCIÓN Y ACTIVACIÓN DEL JEFE ---
 func activar_boss(p_ref: Node2D = null, x_min: float = -1.0, x_max: float = -1.0) -> void:
@@ -581,6 +645,8 @@ func _on_player_detector_body_entered(body):
 			current_state = State.APPROACH
 			
 func animation_event_finished():
+	if current_state == State.DEAD:
+		return
 	if current_state == State.COMBO:
 		evaluate_combo_continuation()
 	elif current_state == State.TELEPORT_OUT:
@@ -615,7 +681,7 @@ func animation_event_finished():
 		play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", 1.12, -1.5)
 	elif current_state == State.PROJECTILE_ATTACK:
 		if not projectile_spawned:
-			_disparar_proyectil()
+			_disparar_slash()
 		end_action()
 	elif current_state == State.HURT:
 		if not is_on_floor() or air_grace_period > 0:

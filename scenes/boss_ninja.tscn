@@ -704,7 +704,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_cp308"]
 resource_name = "invisibility"
-length = 1.0833416989527642
+length = 1.1666666
 step = 0.083333336
 tracks/0/type = "value"
 tracks/0/imported = false
