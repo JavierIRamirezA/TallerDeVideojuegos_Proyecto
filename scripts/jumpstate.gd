@@ -107,6 +107,8 @@ func state_input(event: InputEvent):
 func double_jump():
 	character.velocity.y = double_jump_velocity
 	has_double_jumped = true
+	if character and character.has_method("play_sfx"):
+		character.play_sfx("res://SFX/MOVEActv_Medium_HA_WHOOSH_17.wav", 1.45, -3.5)
 
 func on_exit():
 	is_dash_jump = false

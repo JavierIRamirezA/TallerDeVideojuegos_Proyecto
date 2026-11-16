@@ -1407,24 +1407,28 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="BarBox" type="VBoxContainer" parent="BossHUD/Container" unique_id=937325492]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -192.0
-offset_top = 20.0
-offset_right = 208.0
-offset_bottom = 60.0
+offset_left = -280.0
+offset_top = 18.0
+offset_right = 280.0
+offset_bottom = 72.0
 grow_horizontal = 2
 
 [node name="BossName" type="Label" parent="BossHUD/Container/BarBox" unique_id=1015706545]
 layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
 text = "Shadow Ninja"
 horizontal_alignment = 1
 
 [node name="BossHealthBar" type="ProgressBar" parent="BossHUD/Container/BarBox" unique_id=473311257]
+custom_minimum_size = Vector2(560, 22)
 layout_mode = 2
 max_value = 500.0
 value = 500.0

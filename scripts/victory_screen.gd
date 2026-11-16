@@ -30,6 +30,30 @@ func _ready() -> void:
 	
 	if btn_menu and not btn_menu.pressed.is_connected(_on_btn_menu_pressed):
 		btn_menu.pressed.connect(_on_btn_menu_pressed)
+	
+	iniciar_musica_victoria()
+
+func iniciar_musica_victoria() -> void:
+	AudioSettings.asegurar_buses()
+	var ruta_musica := "res://Musica/PerituneMaterial_Sakuya2 - menuprincipal.mp3"
+	if not ResourceLoader.exists(ruta_musica):
+		return
+	var reproductor := find_child("AudioStreamPlayer2D", true, false)
+	var stream = load(ruta_musica)
+	if stream is AudioStreamMP3:
+		stream.loop = true
+	if reproductor is AudioStreamPlayer2D:
+		reproductor.bus = &"Music"
+		reproductor.stream = stream
+		reproductor.volume_db = -8.0
+		reproductor.play()
+	else:
+		var player_musica := AudioStreamPlayer.new()
+		player_musica.bus = &"Music"
+		player_musica.stream = stream
+		player_musica.volume_db = -8.0
+		add_child(player_musica)
+		player_musica.play()
 
 func _on_btn_reintentar_pressed() -> void:
 	if ResourceLoader.exists(escena_nivel):

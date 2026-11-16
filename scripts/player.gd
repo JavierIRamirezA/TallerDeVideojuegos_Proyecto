@@ -23,8 +23,30 @@ var last_attacker_position: Vector2 = Vector2.ZERO
 var combo_count: int = 0
 @export var combo_timeout: float = 2.5   
 var combo_timer: float = 0.0
+var step_timer: float = 0.0
+const STEP_INTERVAL: float = 0.28
+const SFX_PASOS: Array[String] = [
+	"res://SFX/footstep_grass_000.ogg",
+	"res://SFX/footstep_grass_001.ogg",
+	"res://SFX/footstep_grass_002.ogg",
+	"res://SFX/footstep_grass_003.ogg",
+	"res://SFX/footstep_grass_004.ogg"
+]
 
 signal combo_updated(count: int, time_left: float)
+
+func play_sfx(ruta: String, pitch: float = 1.0, vol_db: float = -4.0) -> void:
+	if not ResourceLoader.exists(ruta):
+		return
+	AudioSettings.asegurar_buses()
+	var sfx := AudioStreamPlayer.new()
+	sfx.bus = &"SFX"
+	sfx.stream = load(ruta)
+	sfx.pitch_scale = pitch
+	sfx.volume_db = vol_db
+	add_child(sfx)
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play()
 
 func add_combo():
 	combo_count += 1
@@ -91,6 +113,15 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	update_animation_parameters()
 	update_facing()
+	
+	# Sonido de pasos al caminar/correr en el suelo
+	if is_on_floor() and not lock_movement and abs(velocity.x) > 25.0 and state_machine and state_machine.current_state and state_machine.current_state.name == "Ground":
+		step_timer -= delta
+		if step_timer <= 0.0:
+			step_timer = STEP_INTERVAL
+			play_sfx(SFX_PASOS.pick_random(), randf_range(0.92, 1.08), -9.0)
+	else:
+		step_timer = 0.05
 
 func update_animation_parameters():
 	animation_tree.set("parameters/move/blend_position", direction.x)
@@ -126,6 +157,7 @@ func _on_damage_accepted() -> void:
 		attack_hitbox.monitoring = false
 		
 	# Forzamos la interrupción al estado Hurt de manera limpia
+	play_sfx("res://SFX/impactPlate_medium_000.ogg", randf_range(0.9, 1.05), -2.0)
 	if state_machine:
 		state_machine.force_interrupt("Hurt")
 		print("¡Entrando al estado Hurt con éxito!")

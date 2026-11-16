@@ -2631,15 +2631,13 @@ texture_repeat = 2
 texture = ExtResource("4_ljlon")
 
 [node name="Parallax2D4" type="Parallax2D" parent="FondosParallax" unique_id=843112232]
-visible = false
 scale = Vector2(0.5, 0.5)
-scroll_scale = Vector2(1, 0)
+scroll_scale = Vector2(0.25, 0)
 scroll_offset = Vector2(500, 353.19)
 repeat_size = Vector2(1090, 0)
 repeat_times = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="FondosParallax/Parallax2D4" unique_id=573434622]
-visible = false
 texture = ExtResource("5_bfgkk")
 
 [node name="FondoEstructuras" type="TileMapLayer" parent="." unique_id=1066469302]
@@ -2665,6 +2663,7 @@ collision_mask = 513
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1446224384]
 position = Vector2(-40, 0)
 zoom = Vector2(2, 2)
+process_callback = 0
 limit_left = 0
 limit_top = 0
 limit_right = 3584

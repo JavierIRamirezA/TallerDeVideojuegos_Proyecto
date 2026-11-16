@@ -20,8 +20,8 @@ grow_vertical = 2
 script = ExtResource("1_oa1go")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1361760932]
-repeat_size = Vector2(1226, 0)
-autoscroll = Vector2(2, 0)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(4, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1344791311]
@@ -30,8 +30,8 @@ texture = ExtResource("2_tbmy8")
 centered = false
 
 [node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1126383414]
-repeat_size = Vector2(1266, 0)
-autoscroll = Vector2(4, 0)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(8, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1346481940]
@@ -40,8 +40,8 @@ texture = ExtResource("3_jk1qb")
 centered = false
 
 [node name="Parallax2D3" type="Parallax2D" parent="." unique_id=374833648]
-repeat_size = Vector2(758, 0)
-autoscroll = Vector2(8, 0)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(14, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=2002363084]
@@ -50,8 +50,8 @@ texture = ExtResource("4_5dd4i")
 centered = false
 
 [node name="Parallax2D4" type="Parallax2D" parent="." unique_id=330841942]
-repeat_size = Vector2(830, 0)
-autoscroll = Vector2(16, 0)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(22, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=2045450335]
@@ -60,8 +60,8 @@ texture = ExtResource("5_lgwnu")
 centered = false
 
 [node name="Parallax2D5" type="Parallax2D" parent="." unique_id=795772002]
-repeat_size = Vector2(1354, 0)
-autoscroll = Vector2(32, 0)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(36, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D5" unique_id=475717093]
@@ -130,36 +130,40 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_bottom = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=532328611]
-custom_maximum_size = Vector2(-1, 300)
 layout_mode = 2
+theme_override_constants/separation = 6
 
 [node name="BtnJugar" type="Button" parent="CanvasLayer/VBoxContainer/VBoxContainer" unique_id=1323231000]
 layout_mode = 2
 size_flags_horizontal = 4
 offset_transform_enabled = true
 theme_override_fonts/font = ExtResource("7_rcqid")
-theme_override_font_sizes/font_size = 33
+theme_override_font_sizes/font_size = 24
 text = "JUGAR"
 
 [node name="SelectorResolucion" type="OptionButton" parent="CanvasLayer/VBoxContainer/VBoxContainer" unique_id=1018714352]
-custom_maximum_size = Vector2(-1, 300)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("7_rcqid")
-theme_override_font_sizes/font_size = 33
+theme_override_font_sizes/font_size = 24
+
+[node name="BtnVolumen" type="Button" parent="CanvasLayer/VBoxContainer/VBoxContainer" unique_id=1548291033]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("7_rcqid")
+theme_override_font_sizes/font_size = 24
+text = "VOLUMEN"
+
+[node name="BtnCreditos" type="Button" parent="CanvasLayer/VBoxContainer/VBoxContainer" unique_id=1548291034]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("7_rcqid")
+theme_override_font_sizes/font_size = 24
+text = "CRÉDITOS"
 
 [node name="BtnSalir" type="Button" parent="CanvasLayer/VBoxContainer/VBoxContainer" unique_id=1877019002]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("7_rcqid")
-theme_override_font_sizes/font_size = 33
+theme_override_font_sizes/font_size = 24
 text = "SALIR"
-
-[node name="CreditosBase" type="Label" parent="CanvasLayer" unique_id=214805117]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -23.0
-offset_right = 40.0
-grow_vertical = 0
-text = "Creditos de contenido base:"

@@ -109,6 +109,19 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 func _on_float_timer_timeout() -> void:
 	gravity_multiplier = 1.0
 
+func play_enemy_sfx(ruta: String, pitch: float = 1.0, vol_db: float = -4.0) -> void:
+	if not ResourceLoader.exists(ruta):
+		return
+	AudioSettings.asegurar_buses()
+	var sfx := AudioStreamPlayer2D.new()
+	sfx.bus = &"SFX"
+	sfx.stream = load(ruta)
+	sfx.pitch_scale = pitch
+	sfx.volume_db = vol_db
+	add_child(sfx)
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play()
+
 func _on_player_detector_body_entered(body):
 	if body.is_in_group("player"):
 		player_ref = body

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://djyx3potrek2q"]
 
+[ext_resource type="Script" uid="uid://bfqxhtwdyskm1" path="res://scripts/instructions_screen.gd" id="1_inst"]
 [ext_resource type="Texture2D" uid="uid://cx4wai6eg62as" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_1_sky.png" id="2_qawo7"]
 [ext_resource type="Texture2D" uid="uid://rksg7p7byssm" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_2_mountains.png" id="3_l3p5k"]
 [ext_resource type="Texture2D" uid="uid://c1dlqt6uekseh" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_3_hills.png" id="4_igh1k"]
@@ -22,38 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://bwqjqsuiajrxl" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0017.png" id="20_7dwkm"]
 [ext_resource type="Texture2D" uid="uid://dufpvn1fep3g0" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0094.png" id="21_j3nn1"]
 
-[sub_resource type="GDScript" id="GDScript_0oj3s"]
-script/source = "extends Node
-
-# ruta al nivel principal y al menu por si quiere volver atras
-@export_file(\"*.tscn\") var escena_nivel: String = \"res://scenes/level.tscn\"
-@export_file(\"*.tscn\") var escena_menu: String = \"res://scenes/main_menu.tscn\"
-
-@export var btn_comenzar: Button
-@export var btn_volver: Button
-
-func _ready() -> void:
-	if not btn_comenzar:
-		btn_comenzar = find_child(\"BtnComenzar\", true, false) as Button
-	if not btn_volver:
-		btn_volver = find_child(\"BtnVolver\", true, false) as Button
-	
-	if btn_comenzar and not btn_comenzar.pressed.is_connected(_on_btn_comenzar_pressed):
-		btn_comenzar.pressed.connect(_on_btn_comenzar_pressed)
-	
-	if btn_volver and not btn_volver.pressed.is_connected(_on_btn_volver_pressed):
-		btn_volver.pressed.connect(_on_btn_volver_pressed)
-
-func _on_btn_comenzar_pressed() -> void:
-	if ResourceLoader.exists(escena_nivel):
-		get_tree().change_scene_to_file(escena_nivel)
-
-func _on_btn_volver_pressed() -> void:
-	if ResourceLoader.exists(escena_menu):
-		get_tree().change_scene_to_file(escena_menu)
-"
-
-[node name="MainMenu" type="Control" unique_id=880891408]
+[node name="MainMenu2" type="Control" unique_id=880891408]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -62,12 +32,12 @@ offset_right = 64.0
 offset_bottom = 36.0
 grow_horizontal = 2
 grow_vertical = 2
-script = SubResource("GDScript_0oj3s")
+script = ExtResource("1_inst")
 escena_nivel = "uid://4e81udlpl8n3"
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1361760932]
-repeat_size = Vector2(1226, 0)
-autoscroll = Vector2(2, 0)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(4, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1344791311]
@@ -76,8 +46,8 @@ texture = ExtResource("2_qawo7")
 centered = false
 
 [node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1126383414]
-repeat_size = Vector2(1266, 0)
-autoscroll = Vector2(4, 0)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(8, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=1346481940]
@@ -86,8 +56,8 @@ texture = ExtResource("3_l3p5k")
 centered = false
 
 [node name="Parallax2D3" type="Parallax2D" parent="." unique_id=374833648]
-repeat_size = Vector2(758, 0)
-autoscroll = Vector2(8, 0)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(14, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=2002363084]
@@ -96,8 +66,8 @@ texture = ExtResource("4_igh1k")
 centered = false
 
 [node name="Parallax2D4" type="Parallax2D" parent="." unique_id=330841942]
-repeat_size = Vector2(830, 0)
-autoscroll = Vector2(16, 0)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(22, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=2045450335]
@@ -106,8 +76,8 @@ texture = ExtResource("5_tpres")
 centered = false
 
 [node name="Parallax2D5" type="Parallax2D" parent="." unique_id=795772002]
-repeat_size = Vector2(1354, 0)
-autoscroll = Vector2(32, 0)
+repeat_size = Vector2(1024, 0)
+autoscroll = Vector2(36, 0)
 repeat_times = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D5" unique_id=475717093]
@@ -137,9 +107,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -421.5
-offset_top = -255.5
-offset_right = 421.5
-offset_bottom = 255.5
+offset_top = -266.0
+offset_right = 478.5
+offset_bottom = 266.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
@@ -260,6 +230,7 @@ theme_override_constants/separation = 27
 
 [node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=244922300]
 layout_mode = 2
+theme_override_font_sizes/font_size = 16
 text = "Launcher"
 
 [node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=1835632112]
@@ -381,7 +352,7 @@ alignment = 1
 layout_mode = 2
 size_flags_vertical = 10
 theme_override_fonts/font = ExtResource("7_yc8uw")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 24
 text = "COMENZAR
 PARTIDA
 "
@@ -394,6 +365,6 @@ theme_override_constants/margin_right = 150
 [node name="BtnVolver" type="Button" parent="CanvasLayer/VBoxContainer/HBoxContainer" unique_id=1379912870]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("7_yc8uw")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 24
 text = "VOLVER
 AL MENÚ"

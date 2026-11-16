@@ -71,6 +71,7 @@ func _ready():
 	if health_bar:
 		health_bar.max_value = max_health
 		health_bar.value = current_health
+		_configurar_estilo_barra_vida()
 	if boss_hud:
 		boss_hud.visible = activo
 	
@@ -198,6 +199,35 @@ func _physics_process(delta):
 func _is_animation_playing(anim_name: String) -> bool:
 	return playback.get_current_node() == anim_name
 
+func _configurar_estilo_barra_vida() -> void:
+	if not health_bar:
+		return
+	var bar_box = health_bar.get_parent() as Control
+	if bar_box:
+		bar_box.offset_left = -280.0
+		bar_box.offset_right = 280.0
+		var lbl_nombre = bar_box.get_node_or_null("BossName") as Label
+		if lbl_nombre:
+			lbl_nombre.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 1.0))
+			lbl_nombre.add_theme_constant_override("outline_size", 4)
+	
+	health_bar.custom_minimum_size = Vector2(560, 22)
+	
+	var estilo_fondo := StyleBoxFlat.new()
+	estilo_fondo.bg_color = Color(0.1, 0.05, 0.15, 0.92)
+	estilo_fondo.border_color = Color(0.22, 0.08, 0.32, 1.0)
+	estilo_fondo.set_border_width_all(3)
+	estilo_fondo.set_corner_radius_all(4)
+	
+	var estilo_relleno := StyleBoxFlat.new()
+	estilo_relleno.bg_color = Color(0.62, 0.18, 0.88, 1.0)
+	estilo_relleno.border_color = Color(0.82, 0.45, 1.0, 1.0)
+	estilo_relleno.set_border_width_all(2)
+	estilo_relleno.set_corner_radius_all(4)
+	
+	health_bar.add_theme_stylebox_override("background", estilo_fondo)
+	health_bar.add_theme_stylebox_override("fill", estilo_relleno)
+
 # --- IA Y DECISIONES (Todos los ataques integrados) ---
 func decide_next_action():
 	if not player_ref: return
@@ -235,6 +265,7 @@ func start_combo():
 	combo_step = 1
 	current_state = State.COMBO
 	playback.travel("attack1")
+	play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", 0.95, -2.5)
 
 func evaluate_combo_continuation():
 	if combo_step == 3:
@@ -259,9 +290,11 @@ func evaluate_combo_continuation():
 	if combo_step == 1:
 		combo_step = 2
 		playback.travel("attack2")
+		play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", 1.08, -2.5)
 	elif combo_step == 2:
 		combo_step = 3
 		playback.travel("attack3")
+		play_enemy_sfx("res://SFX/Blade Swing Noise Slice 02.wav", 1.0, -2.0)
 
 func _on_combo_timeout():
 	if current_state == State.PUNISHABLE:
@@ -282,6 +315,7 @@ func start_jump_attack():
 	current_state = State.JUMP_ATTACK
 	velocity.y = -500.0
 	playback.travel("jumping")
+	play_enemy_sfx("res://SFX/MOVEActv_Medium_HA_WHOOSH_17.wav", 1.15, -3.5)
 	if player_ref:
 		facing_direction = sign(player_ref.global_position.x - global_position.x)
 		if facing_direction == 0: facing_direction = 1
@@ -291,6 +325,7 @@ func start_dash_attack():
 	current_state = State.DASH_WINDUP
 	velocity.x = 0
 	playback.travel("defend")
+	play_enemy_sfx("res://SFX/Blade Metal Impact Recoil 01.wav", 1.0, -3.0)
 	if player_ref:
 		facing_direction = sign(player_ref.global_position.x - global_position.x)
 		if facing_direction == 0: facing_direction = 1
@@ -302,6 +337,7 @@ func start_projectile_attack():
 		facing_direction = sign(player_ref.global_position.x - global_position.x)
 		if facing_direction == 0: facing_direction = 1
 	playback.travel("attack2")
+	play_enemy_sfx("res://SFX/Blade Swing Noise Slice 02.wav", 1.05, -2.5)
 	
 	if slash_scene:
 		var slash = slash_scene.instantiate()
@@ -316,6 +352,7 @@ func start_teleport(type: String, mid_combo: bool = false):
 	velocity = Vector2.ZERO
 	hitbox_col.set_deferred("disabled", true)
 	playback.travel("teleport1")
+	play_enemy_sfx("res://SFX/Blade Recall Magic 02.wav", 1.0, -3.5)
 	
 	teleport_target_pos = global_position
 	if player_ref:
@@ -356,6 +393,7 @@ func spawn_screen_cuts():
 		var random_offset = Vector2(randf_range(-150, 150), randf_range(-100, 100))
 		cut.global_position = player_ref.global_position + random_offset
 		get_tree().current_scene.add_child(cut)
+		play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", randf_range(0.95, 1.2), -4.0)
 	
 	await get_tree().create_timer(0.4).timeout
 	if current_state == State.DESPERATION:

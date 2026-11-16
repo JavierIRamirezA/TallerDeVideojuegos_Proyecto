@@ -23,8 +23,9 @@ InputBuffer="*uid://b5km568jbwl3j"
 
 window/size/viewport_width=1024
 window/size/viewport_height=576
+window/size/mode=3
 window/size/borderless=true
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 
 [global_group]
 
@@ -104,3 +105,5 @@ block={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+textures/default_filters/anisotropic_filtering_level=4
+2d/snap/snap_2d_vertices_to_pixel=true

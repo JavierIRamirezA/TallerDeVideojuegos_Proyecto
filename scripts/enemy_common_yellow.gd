@@ -73,6 +73,8 @@ func _on_frame_changed():
 	if current_state == State.ATTACK and anim.animation == "attack":
 		# Activa el hitbox solo en el último frame del impulso (frame 3)
 		attack_hitbox.disabled = (anim.frame != 3)
+		if anim.frame == 3:
+			play_enemy_sfx("res://SFX/07_human_atk_sword_2.wav", randf_range(0.95, 1.1), -4.0)
 
 func _on_anim_finished():
 	if current_state == State.ATTACK or current_state == State.HIT:

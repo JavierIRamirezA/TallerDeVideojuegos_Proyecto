@@ -33,8 +33,26 @@ func switch_states(new_state: State):
 		current_state.next_state = null
 	
 	current_state = new_state
+	_reproducir_sfx_estado(current_state.name)
 	
 	current_state.on_enter()
+
+func _reproducir_sfx_estado(nombre_estado: String) -> void:
+	if not character or not character.has_method("play_sfx"):
+		return
+	match nombre_estado:
+		"Jump":
+			character.play_sfx("res://SFX/MOVEActv_Medium_HA_WHOOSH_17.wav", 1.25, -4.0)
+		"GroundDash":
+			character.play_sfx("res://SFX/MOVEActv_Medium_HA_WHOOSH_17.wav", 0.92, -3.0)
+		"LightAttack1", "AirLightAttack1":
+			character.play_sfx("res://SFX/PUNCH_PERCUSSIVE_HEAVY_08.wav", 1.18, -3.0)
+		"LightAttack2", "AirLightAttack2":
+			character.play_sfx("res://SFX/PUNCH_PERCUSSIVE_HEAVY_09.wav", 1.22, -3.0)
+		"LightAttack3", "AirLightAttack3":
+			character.play_sfx("res://SFX/HIT_SLAP_07.wav", 1.08, -2.5)
+		"HeavyLauncher", "HeavyGapCloser", "HeavyFinisher", "AirHeavyFinisher", "AirDiveKick":
+			character.play_sfx("res://SFX/PUNCH_PERCUSSIVE_HEAVY_09.wav", randf_range(0.88, 0.96), -1.5)
 	
 func _input(event: InputEvent):
 	current_state.state_input(event)

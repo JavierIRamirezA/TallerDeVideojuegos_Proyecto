@@ -32,6 +32,9 @@ func _on_body_entered(body: Node2D) -> void:
 	iniciar_sala_boss(body)
 
 func iniciar_sala_boss(player: Node2D) -> void:
+	# 0. limpiamos los enemigos restantes del nivel y los proyectiles (craneos del necromancer)
+	limpiar_enemigos_y_proyectiles()
+	
 	# 1. bloqueamos los controles y esperamos a que toque el suelo para pasar a ground
 	await llevar_player_a_ground(player)
 	congelar_player(player, true)
@@ -55,13 +58,20 @@ func iniciar_sala_boss(player: Node2D) -> void:
 		# esperamos a que la camara termine de moverse antes de poner el muro
 		await tween.finished
 	
+	# volvemos a limpiar proyectiles por si alguno se disparo justo en el ultimo frame
+	limpiar_enemigos_y_proyectiles()
+	
 	# 3. una vez la camara llego a la posicion de pelea, rellenamos con el muro
 	if tilemap_layer:
 		for y in range(fila_inicio_y, fila_fin_y + 1):
 			var celda = Vector2i(columna_muro_x, y)
 			tilemap_layer.set_cell(celda, tile_source_id, tile_atlas_coords)
 
-	# 4. devolvemos el control al jugador y activamos al boss
+	# 4. cambiamos a la musica del boss, devolvemos el control al jugador y activamos al boss
+	var ui_manager = get_tree().current_scene.find_child("LevelUIManager", true, false)
+	if ui_manager and ui_manager.has_method("cambiar_musica_boss"):
+		ui_manager.cambiar_musica_boss()
+	
 	congelar_player(player, false)
 	
 	# si no se asigno en el inspector, buscamos al boss por grupo
@@ -70,6 +80,39 @@ func iniciar_sala_boss(player: Node2D) -> void:
 	
 	if boss_node and boss_node.has_method("activar_boss"):
 		boss_node.activar_boss(player, float(x_inicio), float(x_inicio + 512))
+
+func limpiar_enemigos_y_proyectiles() -> void:
+	var escena = get_tree().current_scene
+	if not escena:
+		return
+	
+	if not boss_node:
+		boss_node = get_tree().get_first_node_in_group("boss")
+	
+	# 1. Eliminar todos los proyectiles activos del necromancer
+	for proj in get_tree().get_nodes_in_group("proyectil_enemigo"):
+		if is_instance_valid(proj):
+			proj.queue_free()
+	
+	# Respaldo: revisar hijos directos de la escena que usen projectile_skull.gd
+	for child in escena.get_children():
+		if is_instance_valid(child) and child.get_script() and child.get_script().resource_path.ends_with("projectile_skull.gd"):
+			child.queue_free()
+	
+	# 2. Eliminar todos los enemigos comunes cargados en el contenedor "Enemigos"
+	var contenedor_enemigos = escena.get_node_or_null("Enemigos")
+	if contenedor_enemigos:
+		for enemigo in contenedor_enemigos.get_children():
+			if is_instance_valid(enemigo) and enemigo != boss_node and not enemigo.is_in_group("boss"):
+				enemigo.queue_free()
+	
+	# 3. Respaldo por grupo "enemigos" (hurtboxes o nodos de enemigos sueltos fuera del boss)
+	for nodo in get_tree().get_nodes_in_group("enemigos"):
+		if not is_instance_valid(nodo):
+			continue
+		var cuerpo = nodo.get_parent() if nodo is Area2D else nodo
+		if is_instance_valid(cuerpo) and cuerpo != boss_node and not cuerpo.is_in_group("boss"):
+			cuerpo.queue_free()
 
 func llevar_player_a_ground(player: Node2D) -> void:
 	if not player:

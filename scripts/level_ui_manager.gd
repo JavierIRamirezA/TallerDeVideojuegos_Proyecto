@@ -14,15 +14,67 @@ extends CanvasLayer
 
 var player: Node2D = null
 var jugador_muerto: bool = false
+var reproductor_musica: AudioStreamPlayer = null
+var panel_volumen: Control = null
 
 func _ready() -> void:
 	# importante para que este menu siga funcionando cuando el arbol este en pausa
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 20
 	get_tree().paused = false
+	AudioSettings.asegurar_buses()
 	
 	configurar_ui()
+	panel_volumen = AudioSettings.crear_panel_volumen(self, fuente)
 	buscar_y_conectar_player()
+	iniciar_musica_nivel()
+	animar_entrada_nivel()
+
+func iniciar_musica_nivel() -> void:
+	var ruta_musica := "res://Musica/18-Prairie4-nivel.mp3"
+	if not ResourceLoader.exists(ruta_musica):
+		return
+	var stream = load(ruta_musica)
+	if stream is AudioStreamMP3:
+		stream.loop = true
+	reproductor_musica = AudioStreamPlayer.new()
+	reproductor_musica.name = "MusicaNivel"
+	reproductor_musica.bus = &"Music"
+	reproductor_musica.process_mode = Node.PROCESS_MODE_PAUSABLE
+	reproductor_musica.stream = stream
+	reproductor_musica.volume_db = -13.0
+	add_child(reproductor_musica)
+	reproductor_musica.play()
+
+func cambiar_musica_boss() -> void:
+	var ruta_boss := "res://Musica/18. Seven Strikes (Loop)-boss.mp3"
+	if not ResourceLoader.exists(ruta_boss):
+		return
+	var stream = load(ruta_boss)
+	if stream is AudioStreamMP3:
+		stream.loop = true
+	if not reproductor_musica:
+		reproductor_musica = AudioStreamPlayer.new()
+		reproductor_musica.name = "MusicaNivel"
+		reproductor_musica.bus = &"Music"
+		reproductor_musica.process_mode = Node.PROCESS_MODE_PAUSABLE
+		add_child(reproductor_musica)
+	reproductor_musica.stream = stream
+	reproductor_musica.volume_db = -8.0
+	reproductor_musica.play()
+
+func animar_entrada_nivel() -> void:
+	var rect := ColorRect.new()
+	rect.color = Color(0.0, 0.0, 0.0, 1.0)
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(rect)
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rect.size = Vector2(1920, 1080)
+	
+	var tween := create_tween()
+	tween.tween_property(rect, "color:a", 0.0, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await tween.finished
+	rect.queue_free()
 
 func buscar_y_conectar_player() -> void:
 	player = get_tree().get_first_node_in_group("player") as Node2D
@@ -57,13 +109,23 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_ESCAPE or event.keycode == KEY_P:
+			if panel_volumen and panel_volumen.visible:
+				panel_volumen.visible = false
+				get_viewport().set_input_as_handled()
+				return
 			alternar_pausa()
 
 func alternar_pausa() -> void:
 	var nuevo_estado: bool = not get_tree().paused
 	get_tree().paused = nuevo_estado
+	if not nuevo_estado and panel_volumen:
+		panel_volumen.visible = false
 	if panel_pausa:
 		panel_pausa.visible = nuevo_estado
+
+func _on_btn_volumen_pressed() -> void:
+	if panel_volumen:
+		panel_volumen.visible = true
 
 func _on_player_died() -> void:
 	if jugador_muerto:
@@ -128,21 +190,32 @@ func conectar_botones_existentes(contenedor: Control, es_pausa: bool) -> void:
 	var btn_reiniciar = contenedor.find_child("BtnReiniciar", true, false) as Button
 	if not btn_reiniciar:
 		btn_reiniciar = contenedor.find_child("BtnReintentar", true, false) as Button
+	var btn_volumen = contenedor.find_child("BtnVolumen", true, false) as Button
 	var btn_menu = contenedor.find_child("BtnMenu", true, false) as Button
 	
-	for btn in [btn_reanudar, btn_reiniciar, btn_menu]:
+	if es_pausa and not btn_volumen and btn_menu and btn_menu.get_parent():
+		btn_volumen = Button.new()
+		btn_volumen.name = "BtnVolumen"
+		btn_volumen.text = "VOLUMEN"
+		var parent_box = btn_menu.get_parent()
+		parent_box.add_child(btn_volumen)
+		parent_box.move_child(btn_volumen, btn_menu.get_index())
+	
+	for btn in [btn_reanudar, btn_reiniciar, btn_volumen, btn_menu]:
 		if btn:
 			btn.custom_minimum_size = tamano_botones
 			btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 			btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
 			if fuente:
 				btn.add_theme_font_override("font", fuente)
-				btn.add_theme_font_size_override("font_size", 18)
+				btn.add_theme_font_size_override("font_size", 24)
 	
 	if es_pausa and btn_reanudar and not btn_reanudar.pressed.is_connected(_on_btn_reanudar_pressed):
 		btn_reanudar.pressed.connect(_on_btn_reanudar_pressed)
 	if btn_reiniciar and not btn_reiniciar.pressed.is_connected(_on_btn_reiniciar_pressed):
 		btn_reiniciar.pressed.connect(_on_btn_reiniciar_pressed)
+	if es_pausa and btn_volumen and not btn_volumen.pressed.is_connected(_on_btn_volumen_pressed):
+		btn_volumen.pressed.connect(_on_btn_volumen_pressed)
 	if btn_menu and not btn_menu.pressed.is_connected(_on_btn_menu_pressed):
 		btn_menu.pressed.connect(_on_btn_menu_pressed)
 
@@ -167,7 +240,7 @@ func crear_panel_menu(nombre: String, titulo_txt: String, subtitulo_txt: String,
 	lbl_titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if fuente:
 		lbl_titulo.add_theme_font_override("font", fuente)
-	lbl_titulo.add_theme_font_size_override("font_size", 28)
+	lbl_titulo.add_theme_font_size_override("font_size", 32)
 	vbox.add_child(lbl_titulo)
 	
 	var lbl_sub := Label.new()
@@ -175,7 +248,7 @@ func crear_panel_menu(nombre: String, titulo_txt: String, subtitulo_txt: String,
 	lbl_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if fuente:
 		lbl_sub.add_theme_font_override("font", fuente)
-	lbl_sub.add_theme_font_size_override("font_size", 14)
+	lbl_sub.add_theme_font_size_override("font_size", 16)
 	vbox.add_child(lbl_sub)
 	
 	if incluir_reanudar:
@@ -187,7 +260,7 @@ func crear_panel_menu(nombre: String, titulo_txt: String, subtitulo_txt: String,
 		btn_reanudar.alignment = HORIZONTAL_ALIGNMENT_CENTER
 		if fuente:
 			btn_reanudar.add_theme_font_override("font", fuente)
-			btn_reanudar.add_theme_font_size_override("font_size", 18)
+			btn_reanudar.add_theme_font_size_override("font_size", 24)
 		btn_reanudar.pressed.connect(_on_btn_reanudar_pressed)
 		vbox.add_child(btn_reanudar)
 	
@@ -199,9 +272,22 @@ func crear_panel_menu(nombre: String, titulo_txt: String, subtitulo_txt: String,
 	btn_reiniciar.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if fuente:
 		btn_reiniciar.add_theme_font_override("font", fuente)
-		btn_reiniciar.add_theme_font_size_override("font_size", 18)
+		btn_reiniciar.add_theme_font_size_override("font_size", 24)
 	btn_reiniciar.pressed.connect(_on_btn_reiniciar_pressed)
 	vbox.add_child(btn_reiniciar)
+	
+	if incluir_reanudar:
+		var btn_volumen := Button.new()
+		btn_volumen.name = "BtnVolumen"
+		btn_volumen.text = "VOLUMEN"
+		btn_volumen.custom_minimum_size = tamano_botones
+		btn_volumen.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		btn_volumen.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		if fuente:
+			btn_volumen.add_theme_font_override("font", fuente)
+			btn_volumen.add_theme_font_size_override("font_size", 24)
+		btn_volumen.pressed.connect(_on_btn_volumen_pressed)
+		vbox.add_child(btn_volumen)
 	
 	var btn_menu := Button.new()
 	btn_menu.name = "BtnMenu"
@@ -211,7 +297,7 @@ func crear_panel_menu(nombre: String, titulo_txt: String, subtitulo_txt: String,
 	btn_menu.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if fuente:
 		btn_menu.add_theme_font_override("font", fuente)
-		btn_menu.add_theme_font_size_override("font_size", 18)
+		btn_menu.add_theme_font_size_override("font_size", 24)
 	btn_menu.pressed.connect(_on_btn_menu_pressed)
 	vbox.add_child(btn_menu)
 	

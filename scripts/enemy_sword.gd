@@ -57,6 +57,8 @@ func _on_frame_changed():
 	# Activa el daño solo en el frame donde la espada se lanza (frame índice 5 de los 7 totales)
 	if current_state == State.ATTACK and anim.animation == "attack":
 		attack_hitbox.disabled = (anim.frame != 5)
+		if anim.frame == 5:
+			play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", randf_range(0.95, 1.08), -2.5)
 
 func _on_anim_finished():
 	if current_state == State.ATTACK or current_state == State.HIT:

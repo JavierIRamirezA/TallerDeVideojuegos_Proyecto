@@ -92,6 +92,16 @@ func shoot():
 		skull.direction = shoot_pos.global_position.direction_to(player_ref.global_position)
 		skull.global_position = shoot_pos.global_position
 		get_tree().current_scene.add_child(skull)
+		if ResourceLoader.exists("res://SFX/Blade Recall Magic 02.wav"):
+			AudioSettings.asegurar_buses()
+			var sfx := AudioStreamPlayer2D.new()
+			sfx.bus = &"SFX"
+			sfx.stream = load("res://SFX/Blade Recall Magic 02.wav")
+			sfx.pitch_scale = randf_range(1.1, 1.25)
+			sfx.volume_db = -5.0
+			add_child(sfx)
+			sfx.finished.connect(sfx.queue_free)
+			sfx.play()
 
 func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult: float = 1.0) -> void:
 	if is_dead:
