@@ -368,7 +368,6 @@ tile_set = SubResource("TileSet_rd3vj")
 
 [node name="Player" parent="." unique_id=1100625667 groups=["player"] instance=ExtResource("2_w8frs")]
 position = Vector2(342, 606)
-scale = Vector2(0.5, 0.5)
 collision_layer = 2
 collision_mask = 1
 
@@ -414,4 +413,5 @@ offset_right = 298.0
 offset_bottom = 431.0
 
 [node name="CharacterBody2D" parent="." unique_id=1513030454 instance=ExtResource("5_ppgk2")]
-position = Vector2(581, 646)
+position = Vector2(856, 646)
+scale = Vector2(1.5, 1.5)

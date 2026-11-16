@@ -269,6 +269,18 @@ tracks/2/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(23.425, -3.415)]
+}
 
 [sub_resource type="Animation" id="Animation_o1453"]
 resource_name = "attack1"
@@ -323,6 +335,18 @@ tracks/3/keys = {
 "args": [],
 "method": &"animation_event_finished"
 }]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(23.6, -3.415)]
 }
 
 [sub_resource type="Animation" id="Animation_1dwqy"]
@@ -379,6 +403,18 @@ tracks/3/keys = {
 "method": &"animation_event_finished"
 }]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(23.6, -3.415)]
+}
 
 [sub_resource type="Animation" id="Animation_so3jl"]
 resource_name = "attack3"
@@ -434,6 +470,18 @@ tracks/3/keys = {
 "method": &"animation_event_finished"
 }]
 }
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(23.6, -3.415)]
+}
 
 [sub_resource type="Animation" id="Animation_3b2hj"]
 resource_name = "defend"
@@ -477,6 +525,18 @@ tracks/2/keys = {
 "method": &"animation_event_finished"
 }]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.14, -3.415)]
+}
 
 [sub_resource type="Animation" id="Animation_y6dwd"]
 resource_name = "falling"
@@ -518,6 +578,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
 }
 
 [sub_resource type="Animation" id="Animation_p7ema"]
@@ -562,6 +634,18 @@ tracks/2/keys = {
 "method": &"animation_event_finished"
 }]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
 
 [sub_resource type="Animation" id="Animation_3jm1t"]
 resource_name = "idle"
@@ -604,6 +688,18 @@ tracks/2/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
 
 [sub_resource type="Animation" id="Animation_cp308"]
 resource_name = "invisibility"
@@ -632,6 +728,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
 }
 
 [sub_resource type="Animation" id="Animation_trj37"]
@@ -675,6 +783,18 @@ tracks/2/keys = {
 "update": 1,
 "values": [true]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
 
 [sub_resource type="Animation" id="Animation_6u2fa"]
 resource_name = "move"
@@ -716,6 +836,18 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
 }
 
 [sub_resource type="Animation" id="Animation_n5o7g"]
@@ -760,6 +892,18 @@ tracks/2/keys = {
 "method": &"animation_event_finished"
 }]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
 
 [sub_resource type="Animation" id="Animation_u5txk"]
 resource_name = "teleport2"
@@ -802,6 +946,18 @@ tracks/2/keys = {
 "args": [],
 "method": &"animation_event_finished"
 }]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_rt78w"]
@@ -1184,7 +1340,7 @@ size = Vector2(26, 44)
 size = Vector2(46, 40.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y6dwd"]
-size = Vector2(43, 80)
+size = Vector2(43, 45)
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1513030454]
 collision_layer = 4
@@ -1219,17 +1375,17 @@ one_shot = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=2091723019]
 sprite_frames = SubResource("SpriteFrames_j5c2p")
 animation = &"attack1"
+offset = Vector2(23.425, -3.415)
 
 [node name="BossHitbox" type="Area2D" parent="Pivot" unique_id=695538839 groups=["hitbox"]]
 collision_layer = 32
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/BossHitbox" unique_id=1700931705]
-position = Vector2(13, -1)
+position = Vector2(26, -1)
 shape = SubResource("RectangleShape2D_41rer")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589233331]
-position = Vector2(-1, 2)
 shape = SubResource("RectangleShape2D_rul56")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=293324971 node_paths=PackedStringArray("enemy") groups=["enemigos"]]
@@ -1239,8 +1395,40 @@ script = ExtResource("99_3b2hj")
 enemy = NodePath("..")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=733792686]
-position = Vector2(0.5, -20)
+position = Vector2(0.5, -2.5)
 shape = SubResource("RectangleShape2D_y6dwd")
+
+[node name="BossHUD" type="CanvasLayer" parent="." unique_id=945044922]
+
+[node name="Container" type="Control" parent="BossHUD" unique_id=692629540]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BarBox" type="VBoxContainer" parent="BossHUD/Container" unique_id=937325492]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.0
+offset_top = 20.0
+offset_right = 208.0
+offset_bottom = 60.0
+grow_horizontal = 2
+
+[node name="BossName" type="Label" parent="BossHUD/Container/BarBox" unique_id=1015706545]
+layout_mode = 2
+text = "Shadow Ninja"
+horizontal_alignment = 1
+
+[node name="BossHealthBar" type="ProgressBar" parent="BossHUD/Container/BarBox" unique_id=473311257]
+layout_mode = 2
+max_value = 500.0
+value = 500.0
+show_percentage = false
 
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
 [connection signal="body_exited" from="PlayerDetector" to="." method="_on_player_detector_body_exited"]
