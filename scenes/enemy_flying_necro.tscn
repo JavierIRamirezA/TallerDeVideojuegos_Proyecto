@@ -572,6 +572,7 @@ size = Vector2(24, 46)
 size = Vector2(43, 52)
 
 [node name="CharacterBody2D" unique_id=218780950 instance=ExtResource("1_klvxl")]
+collision_layer = 4
 script = ExtResource("2_pmbrp")
 speed = 60.0
 float_speed = 4.0

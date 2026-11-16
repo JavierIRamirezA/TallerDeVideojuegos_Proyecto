@@ -33,6 +33,7 @@ var invuln_timer: float = 0.0
 var combo_hits_received: int = 0
 var combo_damage_received: float = 0.0
 var combo_reset_timer: float = 0.0
+var hurt_stun_timer: float = 0.0
 
 # --- REFERENCIAS A NODOS ---
 @onready var anim_player = $AnimationPlayer
@@ -189,10 +190,17 @@ func _physics_process(delta):
 				end_action()
 
 		State.HURT:
-			if is_on_floor() and air_grace_period <= 0:
-				velocity.x = move_toward(velocity.x, 0, 600 * delta)
-			else:
+			hurt_stun_timer -= delta
+			if not is_on_floor() or air_grace_period > 0:
+				# Mientras esté en el aire no puede recuperarse ni actuar
+				hurt_stun_timer = max(hurt_stun_timer, 0.15)
 				velocity.x = move_toward(velocity.x, 0, 200 * delta)
+				if velocity.y > 10.0 and hurt_stun_timer <= 0.16:
+					playback.travel("falling")
+			else:
+				velocity.x = move_toward(velocity.x, 0, 600 * delta)
+				if hurt_stun_timer <= 0.0:
+					end_action()
 
 	move_and_slide()
 
@@ -472,14 +480,17 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 	elif combo_limit_reached:
 		# Rompe el combo del jugador teletransportándose lejos con invulnerabilidad activa
 		gravity_multiplier = 1.0
+		air_grace_period = 0.0
+		if float_timer:
+			float_timer.stop()
 		start_teleport("retreat", false)
 	else:
-		# Solo se aturde si estaba en estados vulnerables (evita stunlock infinito si ya está en HURT)
-		var interruptible = current_state in [State.IDLE, State.APPROACH, State.PUNISHABLE, State.RETREAT]
-		if interruptible:
-			current_state = State.HURT
-			hitbox_col.set_deferred("disabled", true)
-			playback.travel("hurt")
+		# Siempre es interrumpible (sin super armadura); el anti-combo sigue controlando el escape
+		current_state = State.HURT
+		hurt_stun_timer = 0.35
+		combo_timer.stop()
+		hitbox_col.set_deferred("disabled", true)
+		playback.start("hurt", true)
 
 # --- DETECCIÓN Y ACTIVACIÓN DEL JEFE ---
 func activar_boss(p_ref: Node2D = null, x_min: float = -1.0, x_max: float = -1.0) -> void:
@@ -531,8 +542,11 @@ func animation_event_finished():
 	elif current_state == State.DASH_WINDUP:
 		current_state = State.DASH_ATTACK
 		playback.travel("attack1")
-	elif current_state in [State.DASH_ATTACK, State.PROJECTILE_ATTACK, State.HURT]:
+	elif current_state in [State.DASH_ATTACK, State.PROJECTILE_ATTACK]:
 		end_action()
+	elif current_state == State.HURT:
+		if not is_on_floor() or air_grace_period > 0:
+			playback.travel("falling")
 
 func _on_player_detector_body_exited(body):
 	if body.is_in_group("player") and not activo:

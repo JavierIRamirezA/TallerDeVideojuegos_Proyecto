@@ -109,8 +109,15 @@ func _physics_process(delta: float) -> void:
 				velocity.x = move_toward(velocity.x, 0, speed * 0.5)
 			else:
 				velocity.x = move_toward(velocity.x, 0, speed * 0.04)
+	elif state_machine and state_machine.current_state and state_machine.current_state.name == "Dead":
+		if is_on_floor():
+			velocity.x = move_toward(velocity.x, 0, speed * 0.5)
+		else:
+			velocity.x = move_toward(velocity.x, 0, speed * 0.04)
 	
 	move_and_slide()
+	if state_machine and state_machine.current_state and state_machine.current_state.name == "Dead":
+		return
 	update_animation_parameters()
 	update_facing()
 	
@@ -173,8 +180,17 @@ func _on_invulnerability_ended() -> void:
 	if sprite:
 		sprite.modulate = Color(1, 1, 1, 1)
 
+func take_damage(amount: float) -> void:
+	if health:
+		health.damage(int(amount))
+
 func _on_player_died() -> void:
 	if state_machine:
 		state_machine.force_interrupt("Dead")
-	set_physics_process(false)
+	lock_movement = true
+	direction_locked = true
+	velocity.x = 0.0
+	if velocity.y < 0.0:
+		velocity.y = 0.0
 	set_process_input(false)
+	set_process_unhandled_input(false)

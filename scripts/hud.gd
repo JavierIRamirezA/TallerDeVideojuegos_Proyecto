@@ -3,23 +3,23 @@ extends CanvasLayer
 
 @export var player: Player
 
-# Referencias actualizadas según la estructura con contenedores
-@onready var health_bar: ProgressBar = $MarginContainer/VBoxContainer/HealthBar
-@onready var combo_ui: Control = $MarginContainer/VBoxContainer/ComboUI
+@onready var health_bar: ProgressBar = find_child("HealthBar", true, false) as ProgressBar
+@onready var combo_ui: Control = find_child("Control", true, false) as Control
 
 func _ready() -> void:
-	# Opcional pero recomendado: si el ComboUI no tiene el player asignado en el inspector, se lo pasamos por código
-	if player and "player" in combo_ui and combo_ui.player == null:
-		combo_ui.player = player
-
-	if player and player.health:
-		# Configurar y conectar la barra de vida inicial
-		health_bar.max_value = player.health.max_health
-		health_bar.value = player.health.current_health
-		
-		# Conectar la señal de cambio de vida del HealthManager
-		player.health.health_changed.connect(_on_health_changed)
-
-func _on_health_changed(current_health: int, max_health: int) -> void:
-	health_bar.max_value = max_health
-	health_bar.value = current_health
+	if not player:
+		player = get_tree().get_first_node_in_group("player") as Player
+	if not player and get_parent():
+		player = get_parent().find_child("Player", true, false) as Player
+	
+	if not player:
+		await get_tree().process_frame
+		player = get_tree().get_first_node_in_group("player") as Player
+		if not player and get_tree().current_scene:
+			player = get_tree().current_scene.find_child("Player", true, false) as Player
+	
+	if player:
+		if health_bar and health_bar.has_method("setup"):
+			health_bar.setup(player)
+		if combo_ui and combo_ui.has_method("setup"):
+			combo_ui.setup(player)

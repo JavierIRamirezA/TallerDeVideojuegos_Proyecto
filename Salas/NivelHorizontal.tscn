@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://vsmg5p8hsiwh" path="res://scenes/boss_ninja.tscn" id="12_mhl3h"]
 [ext_resource type="PackedScene" uid="uid://b8ciwuvetc30r" path="res://scenes/enemy_common_yellow.tscn" id="13_yf2qf"]
 [ext_resource type="PackedScene" uid="uid://dmgukvm2jm6qo" path="res://scenes/enemy_flying_necro.tscn" id="15_yj7je"]
+[ext_resource type="PackedScene" uid="uid://db665i7aqmdsb" path="res://scenes/hud.tscn" id="16_hud"]
 [ext_resource type="Script" uid="uid://pd0lt8tj6ewb" path="res://scripts/level_ui_manager.gd" id="17_q3yuw"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ljlon"]
@@ -2770,3 +2771,6 @@ position = Vector2(2394, 417)
 
 [node name="LevelUIManager" type="CanvasLayer" parent="." unique_id=1880246975]
 script = ExtResource("17_q3yuw")
+
+[node name="HUD" parent="." unique_id=1873142822 node_paths=PackedStringArray("player") instance=ExtResource("16_hud")]
+player = NodePath("../Player")

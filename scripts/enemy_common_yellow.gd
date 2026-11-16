@@ -71,9 +71,9 @@ func execute_jump_over(dir: float):
 
 func _on_frame_changed():
 	if current_state == State.ATTACK and anim.animation == "attack":
-		# Activa el hitbox solo en el último frame del impulso (frame 3)
-		attack_hitbox.disabled = (anim.frame != 3)
-		if anim.frame == 3:
+		# Activa el hitbox solo en el frame del impacto (frame 7)
+		attack_hitbox.disabled = (anim.frame != 7)
+		if anim.frame == 7:
 			play_enemy_sfx("res://SFX/07_human_atk_sword_2.wav", randf_range(0.95, 1.1), -4.0)
 
 func _on_anim_finished():

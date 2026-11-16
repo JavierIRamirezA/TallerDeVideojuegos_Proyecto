@@ -1,36 +1,33 @@
 [gd_scene format=3 uid="uid://db665i7aqmdsb"]
 
+[ext_resource type="Script" uid="uid://tht2mqntoimm" path="res://scripts/hud.gd" id="1_5ysmq"]
 [ext_resource type="Script" uid="uid://c27wnc700v50f" path="res://scripts/health_bar.gd" id="1_oo0fn"]
 [ext_resource type="Script" uid="uid://cfyiqjijpinq5" path="res://scripts/combo_ui.gd" id="2_5ysmq"]
 
-[node name="CanvasLayer" type="CanvasLayer" unique_id=1873142822]
+[node name="HUD" type="CanvasLayer" unique_id=1873142822]
+script = ExtResource("1_5ysmq")
 
-[node name="HealthBar" type="ProgressBar" parent="." unique_id=1127323861 node_paths=PackedStringArray("player")]
-offset_left = 227.0
-offset_top = 335.0
-offset_right = 370.0
-offset_bottom = 362.0
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1127323861]
+offset_right = 143.0
+offset_bottom = 27.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, 25)
 script = ExtResource("1_oo0fn")
-player = NodePath("")
 
-[node name="Control" type="Control" parent="." unique_id=1605787441 node_paths=PackedStringArray("player")]
-layout_mode = 3
-anchors_preset = 0
+[node name="Control" type="VBoxContainer" parent="." unique_id=681989331]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -27.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 27.0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, 0)
 script = ExtResource("2_5ysmq")
-player = NodePath("")
-
-[node name="ProgressBar" type="ProgressBar" parent="Control" unique_id=1081848591]
-layout_mode = 0
-offset_left = 230.0
-offset_top = 440.0
-offset_right = 335.0
-offset_bottom = 467.0
 
 [node name="Label" type="Label" parent="Control" unique_id=1700469481]
-layout_mode = 0
-offset_left = 258.0
-offset_top = 408.0
-offset_right = 298.0
-offset_bottom = 431.0
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control" unique_id=1081848591]
+layout_mode = 2
