@@ -28,12 +28,6 @@ var float_timer: Timer
 var air_grace_period: float = 0.0
 # -------------------------------------------------------------
 
-# --- NUEVAS VARIABLES DE FÍSICAS Y COMBATE (Sistema Dummy) ---
-var gravity_multiplier: float = 1.0
-var float_timer: Timer
-var air_grace_period: float = 0.0
-# -------------------------------------------------------------
-
 func _ready():
 	current_health = max_health
 	

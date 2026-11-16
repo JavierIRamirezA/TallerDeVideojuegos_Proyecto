@@ -1,18 +1,14 @@
 extends Node2D
 
-const ROOM_SIZE = Vector2(512, 288) #tamaño de tiles en sala, 32x18 tiles de 16x16
 const ROOM_SIZE = Vector2(512, 288) # tamaño de tiles en sala, 32x18 tiles de 16x16
 
-#primera fase: generar mapa conceptual o cuadricula logica y luego instanciar escenas visuales
 # primera fase: generar mapa conceptual o cuadricula logica y luego instanciar escenas visuales
 var max_rooms = 15
-var room_grid = {} #Diccionario para guardar posiciones
 var room_grid = {} # diccionario para guardar posiciones
 var directions = [Vector2.UP, Vector2.DOWN, Vector2.LEFT, Vector2.RIGHT]
 
 func _ready() -> void:
 	add_to_group("level_generator")
-	randomize()#seed aleatoria en cada run
 	randomize() # seed aleatoria en cada run
 	generate_layout()
 	call_deferred("_configurar_camara_de_escenario")
@@ -20,17 +16,14 @@ func _ready() -> void:
 func generate_layout():
 	room_grid.clear()
 	var current_pos = Vector2.ZERO
-	room_grid[current_pos] = true #sala inicial
 	room_grid[current_pos] = true # sala inicial
 	
 	var rooms_created = 1
 	while rooms_created < max_rooms:
-		#direccion al azar
 		# direccion al azar
 		var step = directions.pick_random()
 		current_pos = (current_pos + step).round()
 		
-		#Si no existe la sala en la coordenada, se crea
 		# si no existe la sala en la coordenada, se crea
 		if not room_grid.has(current_pos):
 			room_grid[current_pos] = true
@@ -38,15 +31,11 @@ func generate_layout():
 			
 	spawn_room_scenes()
 	
-#segunda fase: seleccion de escena correcta, cada sala con un codigo basado en las puertas,
-#revisando vecinos de cada celda y cargando la sala exacta
 # segunda fase: seleccion de escena correcta, cada sala con un codigo basado en las puertas,
 # revisando vecinos de cada celda y cargando la sala exacta
 
 func spawn_room_scenes():
 	for pos in room_grid.keys():
-		var doors = get_required_doors(pos) #Devuelve array tipo ["N", "S"]
-		var room_scene = load_matching_scene(doors) #Carga el archivo de sala correspondiente
 		var doors = get_required_doors(pos) # devuelve array tipo ["N", "S"]
 		var room_scene = load_matching_scene(doors) # carga el archivo de sala correspondiente
 		
@@ -106,9 +95,6 @@ func load_matching_scene(doors:Array) -> PackedScene:
 			return load(path)
 
 	push_warning("No se encontró la sala " + file_name + ".tscn en res://Salas/ ni en res://scenes/. Cargando Room_Default y cerrando puertas sin vecino.")
-	#Crear sala generica para que generador no colapse
-	push_warning("no se encontro la sala " + file_name + ".tscn, cargando sala por defecto")
-	# crear sala generica para que el generador no colapse
 	return load("res://scenes/Room_Default.tscn")
 
 

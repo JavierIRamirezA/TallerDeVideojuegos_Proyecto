@@ -485,11 +485,8 @@ jump_forward_boost = 180.0
 position = Vector2(1, -13)
 sprite_frames = SubResource("SpriteFrames_gv7vc")
 animation = &"attack"
-<<<<<<< Updated upstream
 frame = 9
 frame_progress = 0.74397916
-=======
->>>>>>> Stashed changes
 
 [node name="PlayerDetector" parent="." index="1" unique_id=477951783]
 collision_mask = 2
