@@ -18,6 +18,7 @@ func on_enter() -> void:
 	if playback:
 		playback.travel("hurt")
 	
+<<<<<<< Updated upstream
 	if character:
 		var knockback_dir = 1.0
 		
@@ -41,6 +42,16 @@ func on_enter() -> void:
 		
 		# Pequeño salto vertical al recibir el impacto
 		character.velocity.y = -100.0
+=======
+	if not character:
+		return
+		
+	character.gravity_mult = 1.0
+	var knockback_dir := _calculate_knockback_direction()
+	
+	character.velocity.x = knockback_dir * knockback_force
+	character.velocity.y = -100.0
+>>>>>>> Stashed changes
 
 func state_process(delta: float) -> void:
 	timer -= delta
