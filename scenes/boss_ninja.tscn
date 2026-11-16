@@ -1243,6 +1243,41 @@ enemy = NodePath("..")
 position = Vector2(0.5, -20)
 shape = SubResource("RectangleShape2D_y6dwd")
 
+<<<<<<< Updated upstream
+=======
+[node name="BossHUD" type="CanvasLayer" parent="." unique_id=945044922]
+
+[node name="Container" type="Control" parent="BossHUD" unique_id=692629540]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BarBox" type="VBoxContainer" parent="BossHUD/Container" unique_id=937325492]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -192.0
+offset_top = 20.0
+offset_right = 208.0
+offset_bottom = 60.0
+grow_horizontal = 2
+
+[node name="BossName" type="Label" parent="BossHUD/Container/BarBox" unique_id=1015706545]
+layout_mode = 2
+text = "Shadow Ninja"
+horizontal_alignment = 1
+
+[node name="BossHealthBar" type="ProgressBar" parent="BossHUD/Container/BarBox" unique_id=473311257]
+layout_mode = 2
+max_value = 500.0
+value = 500.0
+show_percentage = false
+
+>>>>>>> Stashed changes
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
 [connection signal="body_exited" from="PlayerDetector" to="." method="_on_player_detector_body_exited"]
 [connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]

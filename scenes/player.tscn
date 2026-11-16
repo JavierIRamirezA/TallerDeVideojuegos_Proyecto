@@ -1692,7 +1692,12 @@ metadata/_custom_type_script = "uid://g62pub36gyw4"
 script = ExtResource("30_wqfne")
 knockback_force_x = 40.0
 knockback_force_y = -400.0
+<<<<<<< Updated upstream
 enemy_gravity_multiplier = 0.15
+=======
+hitstun_duration = 0.25
+enemy_gravity_multiplier = 0.0
+>>>>>>> Stashed changes
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_jc3p3"]

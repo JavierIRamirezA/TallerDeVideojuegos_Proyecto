@@ -11,7 +11,11 @@ config_version=5
 [application]
 
 config/name="hacknslash_v2"
+<<<<<<< Updated upstream
 run/main_scene="uid://3l3gakjwbv07"
+=======
+run/main_scene="uid://cp63ve0p66kha"
+>>>>>>> Stashed changes
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -30,6 +34,13 @@ window/stretch/mode="viewport"
 player=""
 enemigos=""
 hitbox=""
+<<<<<<< Updated upstream
+=======
+
+[gui]
+
+theme/custom_font="uid://dl21udygjbjqb"
+>>>>>>> Stashed changes
 
 [input]
 

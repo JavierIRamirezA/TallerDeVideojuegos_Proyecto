@@ -414,4 +414,9 @@ offset_right = 298.0
 offset_bottom = 431.0
 
 [node name="CharacterBody2D" parent="." unique_id=1513030454 instance=ExtResource("5_ppgk2")]
+<<<<<<< Updated upstream
 position = Vector2(581, 646)
+=======
+position = Vector2(856, 646)
+scale = Vector2(1.5, 1.5)
+>>>>>>> Stashed changes
