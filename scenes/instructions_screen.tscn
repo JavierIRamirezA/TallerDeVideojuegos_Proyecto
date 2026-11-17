@@ -124,13 +124,15 @@ Avanza a través de los jardines hasta llegar a la sala del maestro corrupto par
 
 DESAFÍO Y MECÁNICA PRINCIPAL:
 
-Guardias, espadachines y magos bloquean tu camino. Usa tu movilidad para esquivar sus ataques y encadenar combos terrestres y aéreos."
+Guardias, espadachines y magos bloquean tu camino. Usa tu movilidad para esquivar sus ataques y encadenar combos terrestres y aéreos.
+
+Hint: Mientras mayor sea el contador de combo, mayor será el daño del Combo Finisher!"
 horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=803533506]
 layout_mode = 2
-theme_override_constants/margin_top = 33
+theme_override_constants/margin_top = 14
 
 [node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=171252035]
 layout_mode = 2
