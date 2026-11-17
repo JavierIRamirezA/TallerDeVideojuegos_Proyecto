@@ -141,11 +141,12 @@ theme_override_fonts/font = ExtResource("7_rcqid")
 theme_override_font_sizes/font_size = 24
 text = "JUGAR"
 
-[node name="SelectorResolucion" type="OptionButton" parent="CanvasLayer/VBoxContainer/VBoxContainer" unique_id=1018714352]
+[node name="SelectorResolucion" type="Button" parent="CanvasLayer/VBoxContainer/VBoxContainer" unique_id=1018714352]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("7_rcqid")
 theme_override_font_sizes/font_size = 24
+text = "RESOLUCIÓN"
 
 [node name="BtnVolumen" type="Button" parent="CanvasLayer/VBoxContainer/VBoxContainer" unique_id=1548291033]
 layout_mode = 2

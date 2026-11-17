@@ -34,7 +34,7 @@ func on_enter() -> void:
 			character.last_attacker_position = Vector2.ZERO
 		else:
 			# Respaldo si no hay atacante registrado: usa hacia dónde mira el sprite
-			knockback_dir = -character.facing_direction if "facing_direction" in character else -1.0
+			knockback_dir = - character.facing_direction if "facing_direction" in character else -1.0
 		
 		# Aplicamos el knockback físico
 		character.velocity.x = knockback_dir * knockback_force
@@ -58,5 +58,7 @@ func state_process(delta: float) -> void:
 func on_exit() -> void:
 	super.on_exit()
 	character.gravity_mult = 1
+	character.lock_movement = false
+	character.direction_locked = false
 	character.velocity.x = 0
 	can_move = true

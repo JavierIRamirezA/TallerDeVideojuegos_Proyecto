@@ -11,6 +11,7 @@ extends Node
 
 func _ready() -> void:
 	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 	if not btn_reintentar:
 		btn_reintentar = find_child("BtnReintentar", true, false) as Button
@@ -34,28 +35,13 @@ func _ready() -> void:
 	iniciar_musica_victoria()
 
 func iniciar_musica_victoria() -> void:
-	AudioSettings.asegurar_buses()
-	var ruta_musica := "res://Musica/PerituneMaterial_Sakuya2 - menuprincipal.mp3"
-	if not ResourceLoader.exists(ruta_musica):
-		return
 	var reproductor := find_child("AudioStreamPlayer2D", true, false)
-	var stream = load(ruta_musica)
-	if stream is AudioStreamMP3:
-		stream.loop = true
-	if reproductor is AudioStreamPlayer2D:
-		reproductor.bus = &"Music"
-		reproductor.stream = stream
-		reproductor.volume_db = -8.0
-		reproductor.play()
-	else:
-		var player_musica := AudioStreamPlayer.new()
-		player_musica.bus = &"Music"
-		player_musica.stream = stream
-		player_musica.volume_db = -8.0
-		add_child(player_musica)
-		player_musica.play()
+	if reproductor is AudioStreamPlayer2D and reproductor.playing:
+		reproductor.stop()
+	AudioSettings.reproducir_musica_menu(get_tree())
 
 func _on_btn_reintentar_pressed() -> void:
+	AudioSettings.detener_musica_menu()
 	if ResourceLoader.exists(escena_nivel):
 		get_tree().change_scene_to_file(escena_nivel)
 

@@ -20,7 +20,7 @@ func physics_update(delta: float):
 		character.velocity.x = advancing_velocity_x * dir
 
 func _on_animation_tree_animation_finished(anim_name: StringName):
-	if(anim_name == "heavy_gapcloser"):
+	if (anim_name == "heavy_gapcloser"):
 		character.lock_movement = false
 		next_state = return_state
 		playback.travel(return_animation_node)
@@ -37,5 +37,7 @@ func brake():
 	character.velocity.y = 0
 	
 func on_exit():
+	is_advancing = false
+	character.lock_movement = false
 	set_cancel_window("all", false)
 	character.direction_locked = false

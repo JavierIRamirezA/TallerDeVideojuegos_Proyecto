@@ -98,7 +98,7 @@ grow_horizontal = 2
 [node name="TituloVictoria" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1188903786]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_uycue")
-theme_override_font_sizes/font_size = 39
+theme_override_font_sizes/font_size = 40
 text = "¡Misión Cumplida! 
 SANTUARIO LIBERADO "
 horizontal_alignment = 1
@@ -112,7 +112,7 @@ layout_mode = 2
 size_flags_vertical = 6
 offset_transform_enabled = true
 theme_override_fonts/font = ExtResource("6_uycue")
-theme_override_font_sizes/font_size = 27
+theme_override_font_sizes/font_size = 24
 text = "Has vencido al maestro corrupto y restaurado la paz del templo."
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -127,8 +127,8 @@ layout_mode = 2
 size_flags_vertical = 6
 offset_transform_enabled = true
 theme_override_fonts/font = ExtResource("6_uycue")
-theme_override_font_sizes/font_size = 27
-text = "Superaste todos los enemigos dominando la movilidad, derroataste al jefe final con su teletransporte y desesperación."
+theme_override_font_sizes/font_size = 24
+text = "Superaste a todos los enemigos dominando la movilidad y derrotaste al jefe final con su teletransporte y desesperación."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -157,4 +157,5 @@ theme_override_constants/margin_right = 200
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_uycue")
 theme_override_font_sizes/font_size = 22
-text = "REINTENTAR"
+text = "VOLVER
+AL MENÚ"

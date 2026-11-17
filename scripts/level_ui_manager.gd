@@ -23,9 +23,13 @@ func _ready() -> void:
 	layer = 20
 	get_tree().paused = false
 	AudioSettings.asegurar_buses()
+	AudioSettings.detener_musica_menu()
 	
 	configurar_ui()
 	panel_volumen = AudioSettings.crear_panel_volumen(self, fuente)
+	if panel_volumen and not panel_volumen.visibility_changed.is_connected(_actualizar_cursor_mouse):
+		panel_volumen.visibility_changed.connect(_actualizar_cursor_mouse)
+	_actualizar_cursor_mouse()
 	buscar_y_conectar_player()
 	iniciar_musica_nivel()
 	animar_entrada_nivel()
@@ -115,6 +119,16 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 			alternar_pausa()
 
+func _actualizar_cursor_mouse() -> void:
+	var ui_activa: bool = (
+		get_tree().paused
+		or jugador_muerto
+		or (panel_pausa != null and panel_pausa.visible)
+		or (panel_muerte != null and panel_muerte.visible)
+		or (panel_volumen != null and panel_volumen.visible)
+	)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if ui_activa else Input.MOUSE_MODE_HIDDEN
+
 func alternar_pausa() -> void:
 	var nuevo_estado: bool = not get_tree().paused
 	get_tree().paused = nuevo_estado
@@ -122,10 +136,12 @@ func alternar_pausa() -> void:
 		panel_volumen.visible = false
 	if panel_pausa:
 		panel_pausa.visible = nuevo_estado
+	_actualizar_cursor_mouse()
 
 func _on_btn_volumen_pressed() -> void:
 	if panel_volumen:
 		panel_volumen.visible = true
+	_actualizar_cursor_mouse()
 
 func _on_player_died() -> void:
 	if jugador_muerto:
@@ -141,18 +157,22 @@ func mostrar_menu_muerte() -> void:
 	if panel_muerte:
 		panel_muerte.visible = true
 	get_tree().paused = true
+	_actualizar_cursor_mouse()
 
 func _on_btn_reanudar_pressed() -> void:
 	get_tree().paused = false
 	if panel_pausa:
 		panel_pausa.visible = false
+	_actualizar_cursor_mouse()
 
 func _on_btn_reiniciar_pressed() -> void:
 	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	get_tree().reload_current_scene()
 
 func _on_btn_menu_pressed() -> void:
 	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if ResourceLoader.exists(escena_menu):
 		get_tree().change_scene_to_file(escena_menu)
 
@@ -181,7 +201,7 @@ func configurar_ui() -> void:
 		panel_muerte = crear_panel_menu(
 			"PanelMuerte",
 			"HAS CAÍDO EN COMBATE",
-			"No lograste alcanzar el santuario interior. ¡Inténtalo de nuevo!",
+			"No lograste alcanzar el santuario interior.\n¡Inténtalo de nuevo!",
 			false
 		)
 
@@ -201,7 +221,8 @@ func conectar_botones_existentes(contenedor: Control, es_pausa: bool) -> void:
 		parent_box.add_child(btn_volumen)
 		parent_box.move_child(btn_volumen, btn_menu.get_index())
 	
-	for btn in [btn_reanudar, btn_reiniciar, btn_volumen, btn_menu]:
+	var botones: Array[Button] = [btn_reanudar, btn_reiniciar, btn_volumen, btn_menu]
+	for btn in botones:
 		if btn:
 			btn.custom_minimum_size = tamano_botones
 			btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -209,6 +230,7 @@ func conectar_botones_existentes(contenedor: Control, es_pausa: bool) -> void:
 			if fuente:
 				btn.add_theme_font_override("font", fuente)
 				btn.add_theme_font_size_override("font_size", 24)
+	_igualar_ancho_botones(botones)
 	
 	if es_pausa and btn_reanudar and not btn_reanudar.pressed.is_connected(_on_btn_reanudar_pressed):
 		btn_reanudar.pressed.connect(_on_btn_reanudar_pressed)
@@ -246,11 +268,15 @@ func crear_panel_menu(nombre: String, titulo_txt: String, subtitulo_txt: String,
 	var lbl_sub := Label.new()
 	lbl_sub.text = subtitulo_txt
 	lbl_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl_sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lbl_sub.custom_minimum_size = Vector2(720, 0)
 	if fuente:
 		lbl_sub.add_theme_font_override("font", fuente)
 	lbl_sub.add_theme_font_size_override("font_size", 16)
+	lbl_sub.add_theme_constant_override("line_spacing", 8)
 	vbox.add_child(lbl_sub)
 	
+	var botones_creados: Array[Button] = []
 	if incluir_reanudar:
 		var btn_reanudar := Button.new()
 		btn_reanudar.name = "BtnReanudar"
@@ -263,6 +289,7 @@ func crear_panel_menu(nombre: String, titulo_txt: String, subtitulo_txt: String,
 			btn_reanudar.add_theme_font_size_override("font_size", 24)
 		btn_reanudar.pressed.connect(_on_btn_reanudar_pressed)
 		vbox.add_child(btn_reanudar)
+		botones_creados.append(btn_reanudar)
 	
 	var btn_reiniciar := Button.new()
 	btn_reiniciar.name = "BtnReiniciar"
@@ -275,6 +302,7 @@ func crear_panel_menu(nombre: String, titulo_txt: String, subtitulo_txt: String,
 		btn_reiniciar.add_theme_font_size_override("font_size", 24)
 	btn_reiniciar.pressed.connect(_on_btn_reiniciar_pressed)
 	vbox.add_child(btn_reiniciar)
+	botones_creados.append(btn_reiniciar)
 	
 	if incluir_reanudar:
 		var btn_volumen := Button.new()
@@ -288,6 +316,7 @@ func crear_panel_menu(nombre: String, titulo_txt: String, subtitulo_txt: String,
 			btn_volumen.add_theme_font_size_override("font_size", 24)
 		btn_volumen.pressed.connect(_on_btn_volumen_pressed)
 		vbox.add_child(btn_volumen)
+		botones_creados.append(btn_volumen)
 	
 	var btn_menu := Button.new()
 	btn_menu.name = "BtnMenu"
@@ -300,5 +329,21 @@ func crear_panel_menu(nombre: String, titulo_txt: String, subtitulo_txt: String,
 		btn_menu.add_theme_font_size_override("font_size", 24)
 	btn_menu.pressed.connect(_on_btn_menu_pressed)
 	vbox.add_child(btn_menu)
+	botones_creados.append(btn_menu)
 	
+	_igualar_ancho_botones(botones_creados)
 	return fondo
+
+func _igualar_ancho_botones(botones: Array[Button]) -> void:
+	var ancho_comun: float = tamano_botones.x
+	for btn in botones:
+		if btn:
+			btn.custom_minimum_size = Vector2.ZERO
+			btn.reset_size()
+			ancho_comun = max(ancho_comun, btn.get_combined_minimum_size().x + 28.0)
+	for btn in botones:
+		if btn:
+			btn.custom_minimum_size = Vector2(ancho_comun, tamano_botones.y)
+			btn.size = Vector2(ancho_comun, tamano_botones.y)
+			btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			btn.alignment = HORIZONTAL_ALIGNMENT_CENTER

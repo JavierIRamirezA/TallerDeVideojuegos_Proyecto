@@ -1932,6 +1932,7 @@ can_move = false
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
 
 [node name="StateDebugLabel" type="Label" parent="." unique_id=1058970897 node_paths=PackedStringArray("state_machine")]
+visible = false
 offset_left = -80.0
 offset_top = -43.0
 offset_right = 73.0

@@ -2,7 +2,7 @@ extends State
 
 class_name GroundState
 
-@export var jump_state: State       # <-- Cambiamos air_state por jump_state para ir directo al salto
+@export var jump_state: State # <-- Cambiamos air_state por jump_state para ir directo al salto
 @export var ground_dash: State
 @export var light_attack1: State
 @export var heavy_finisher: State
@@ -13,11 +13,13 @@ var horizontal_input: float
 
 func on_enter():
 	character.gravity_mult = 1
+	character.lock_movement = false
+	character.direction_locked = false
 	playback.travel("move")
 
 func state_process(delta):
 	# Si por alguna razón el personaje cae de un borde sin saltar, pasa a la caída (AirFall)
-	if(!character.is_on_floor()):
+	if (!character.is_on_floor()):
 		# Aquí puedes apuntar directamente a tu estado de caída si lo deseas
 		pass
 

@@ -25,14 +25,15 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_j5c2p"]
 radius = 8.0
 
-[node name="Area2D" type="Area2D" unique_id=2106187823 groups=["hitbox"]]
+[node name="Area2D" type="Area2D" unique_id=2106187823 groups=["hitbox", "proyectil_enemigo"]]
 scale = Vector2(2, 2)
 collision_layer = 32
-collision_mask = 16
+collision_mask = 22
 script = ExtResource("1_k3q03")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2004457222]
 sprite_frames = SubResource("SpriteFrames_pmbrp")
+autoplay = &"default"
 frame_progress = 0.21611951
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1202218855]
@@ -41,4 +42,6 @@ rect = Rect2(-7, -9, 14, 19)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1421376658]
 shape = SubResource("CircleShape2D_j5c2p")
 
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

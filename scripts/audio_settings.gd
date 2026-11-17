@@ -1,7 +1,17 @@
 class_name AudioSettings
 extends RefCounted
 
+const BUS_BASE_LINEAR := {
+	"Master": 1.0,
+	"Music": 0.65,
+	"SFX": 0.95,
+}
+
 static var _initialized: bool = false
+static var _menu_music_player: AudioStreamPlayer = null
+
+static func _obtener_base_bus(nombre_bus: String) -> float:
+	return float(BUS_BASE_LINEAR.get(nombre_bus, 1.0))
 
 static func asegurar_buses() -> void:
 	if _initialized:
@@ -13,15 +23,43 @@ static func asegurar_buses() -> void:
 		AudioServer.add_bus(idx)
 		AudioServer.set_bus_name(idx, "Music")
 		AudioServer.set_bus_send(idx, "Master")
-		# Volumen inicial de musica al 65% para que los efectos se escuchen con claridad
-		AudioServer.set_bus_volume_db(idx, linear_to_db(0.65))
+		# 100% del slider equivale a este nivel base para que la musica no tape los efectos
+		AudioServer.set_bus_volume_db(idx, linear_to_db(_obtener_base_bus("Music")))
 		
 	if AudioServer.get_bus_index("SFX") == -1:
 		var idx := AudioServer.bus_count
 		AudioServer.add_bus(idx)
 		AudioServer.set_bus_name(idx, "SFX")
 		AudioServer.set_bus_send(idx, "Master")
-		AudioServer.set_bus_volume_db(idx, linear_to_db(0.95))
+		AudioServer.set_bus_volume_db(idx, linear_to_db(_obtener_base_bus("SFX")))
+
+static func reproducir_musica_menu(tree: SceneTree, ruta_musica: String = "res://Musica/PerituneMaterial_Sakuya2 - menuprincipal.mp3", volumen_db: float = -8.0) -> void:
+	asegurar_buses()
+	if not tree or not tree.root or not ResourceLoader.exists(ruta_musica):
+		return
+	if not is_instance_valid(_menu_music_player):
+		_menu_music_player = AudioStreamPlayer.new()
+		_menu_music_player.name = "MusicaMenuPersistente"
+		_menu_music_player.bus = &"Music"
+		_menu_music_player.process_mode = Node.PROCESS_MODE_ALWAYS
+		tree.root.add_child.call_deferred(_menu_music_player)
+	var stream = load(ruta_musica)
+	if stream is AudioStreamMP3:
+		stream.loop = true
+	_menu_music_player.volume_db = volumen_db
+	if _menu_music_player.stream != stream or not _menu_music_player.playing:
+		_menu_music_player.stream = stream
+		if _menu_music_player.is_inside_tree():
+			_menu_music_player.play()
+		else:
+			_menu_music_player.tree_entered.connect(func():
+				if is_instance_valid(_menu_music_player) and not _menu_music_player.playing:
+					_menu_music_player.play()
+			, CONNECT_ONE_SHOT)
+
+static func detener_musica_menu() -> void:
+	if is_instance_valid(_menu_music_player) and _menu_music_player.playing:
+		_menu_music_player.stop()
 
 static func obtener_volumen_bus(nombre_bus: String) -> float:
 	asegurar_buses()
@@ -30,7 +68,10 @@ static func obtener_volumen_bus(nombre_bus: String) -> float:
 		return 1.0
 	if AudioServer.is_bus_mute(idx):
 		return 0.0
-	return clampf(db_to_linear(AudioServer.get_bus_volume_db(idx)), 0.0, 1.0)
+	var base := _obtener_base_bus(nombre_bus)
+	if base <= 0.001:
+		return 1.0
+	return clampf(db_to_linear(AudioServer.get_bus_volume_db(idx)) / base, 0.0, 1.0)
 
 static func cambiar_volumen_bus(nombre_bus: String, valor_lineal: float) -> void:
 	asegurar_buses()
@@ -42,7 +83,7 @@ static func cambiar_volumen_bus(nombre_bus: String, valor_lineal: float) -> void
 		AudioServer.set_bus_mute(idx, true)
 	else:
 		AudioServer.set_bus_mute(idx, false)
-		AudioServer.set_bus_volume_db(idx, linear_to_db(v))
+		AudioServer.set_bus_volume_db(idx, linear_to_db(v * _obtener_base_bus(nombre_bus)))
 
 static func crear_panel_volumen(padre: Node, fuente: FontFile) -> Control:
 	asegurar_buses()
@@ -52,14 +93,20 @@ static func crear_panel_volumen(padre: Node, fuente: FontFile) -> Control:
 	fondo.color = Color(0.0, 0.0, 0.0, 0.88)
 	fondo.visible = false
 	padre.add_child(fondo)
-	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fondo.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	fondo.grow_vertical = Control.GROW_DIRECTION_BOTH
 	
 	var centro := CenterContainer.new()
 	fondo.add_child(centro)
-	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	centro.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	centro.grow_vertical = Control.GROW_DIRECTION_BOTH
 	
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(680, 380)
+	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var estilo_panel := StyleBoxFlat.new()
 	estilo_panel.bg_color = Color(0.08, 0.08, 0.11, 0.96)
 	estilo_panel.border_color = Color(0.85, 0.65, 0.25, 1.0)
@@ -100,9 +147,11 @@ static func crear_panel_volumen(padre: Node, fuente: FontFile) -> Control:
 	btn_cerrar.pressed.connect(func(): fondo.visible = false)
 	vbox.add_child(btn_cerrar)
 	
-	# Sincronizar sliders cada vez que se muestra el panel
+	# Sincronizar sliders y centrado cada vez que se muestra el panel
 	fondo.visibility_changed.connect(func():
 		if fondo.visible:
+			fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			centro.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 			for slider_node in fondo.find_children("*", "HSlider", true, false):
 				var bus_meta: String = slider_node.get_meta("bus_name", "")
 				if bus_meta != "":

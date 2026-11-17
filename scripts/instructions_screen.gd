@@ -13,6 +13,7 @@ var en_transicion: bool = false
 
 func _ready() -> void:
 	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	
 	if not btn_comenzar:
 		btn_comenzar = find_child("BtnComenzar", true, false) as Button
@@ -37,26 +38,10 @@ func _ready() -> void:
 	animar_entrada_escena()
 
 func iniciar_musica_menu() -> void:
-	AudioSettings.asegurar_buses()
-	var ruta_musica := "res://Musica/PerituneMaterial_Sakuya2 - menuprincipal.mp3"
-	if not ResourceLoader.exists(ruta_musica):
-		return
 	var reproductor := find_child("AudioStreamPlayer2D", true, false)
-	var stream = load(ruta_musica)
-	if stream is AudioStreamMP3:
-		stream.loop = true
-	if reproductor is AudioStreamPlayer2D:
-		reproductor.bus = &"Music"
-		reproductor.stream = stream
-		reproductor.volume_db = -8.0
-		reproductor.play()
-	else:
-		var player_musica := AudioStreamPlayer.new()
-		player_musica.bus = &"Music"
-		player_musica.stream = stream
-		player_musica.volume_db = -8.0
-		add_child(player_musica)
-		player_musica.play()
+	if reproductor is AudioStreamPlayer2D and reproductor.playing:
+		reproductor.stop()
+	AudioSettings.reproducir_musica_menu(get_tree())
 
 func animar_entrada_escena() -> void:
 	var capa := CanvasLayer.new()
@@ -87,20 +72,22 @@ func transicion_con_carga(ruta_escena: String, texto_carga: String = "CARGANDO..
 	var fondo := ColorRect.new()
 	fondo.color = Color(0.0, 0.0, 0.0, 0.0)
 	capa.add_child(fondo)
-	fondo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	fondo.size = Vector2(1920, 1080)
-	
-	var centro := CenterContainer.new()
-	fondo.add_child(centro)
-	centro.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fondo.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	
 	var lbl := Label.new()
 	lbl.text = texto_carga
 	lbl.modulate.a = 0.0
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	lbl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	if fuente:
 		lbl.add_theme_font_override("font", fuente)
-	lbl.add_theme_font_size_override("font_size", 24)
-	centro.add_child(lbl)
+	lbl.add_theme_font_size_override("font_size", 20)
+	fondo.add_child(lbl)
+	lbl.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	lbl.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	lbl.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	lbl.offset_right = -28.0
+	lbl.offset_bottom = -24.0
 	
 	# 1. Oscurecimiento continuo hasta negro total (1.0) y aparicion del texto de carga
 	var tween := create_tween().set_parallel(true)
@@ -119,6 +106,7 @@ func transicion_con_carga(ruta_escena: String, texto_carga: String = "CARGANDO..
 	get_tree().change_scene_to_file(ruta_escena)
 
 func _on_btn_comenzar_pressed() -> void:
+	AudioSettings.detener_musica_menu()
 	transicion_con_carga(escena_nivel, "CARGANDO PARTIDA...")
 
 func _on_btn_volver_pressed() -> void:

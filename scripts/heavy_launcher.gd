@@ -28,7 +28,7 @@ func on_enter():
 		hitbox.current_attack = attack_data
 
 func _on_animation_tree_animation_finished(anim_name: StringName):
-	if(anim_name == "attack_launcher"):
+	if (anim_name == "attack_launcher"):
 		character.gravity_mult = 1
 		character.lock_movement = false
 		next_state = return_state
@@ -38,5 +38,7 @@ func launch():
 	character.velocity.y = y_launching_velocity
 
 func on_exit():
+	character.gravity_mult = 1
+	character.lock_movement = false
 	character.direction_locked = false
-	set_cancel_window("all", false) 
+	set_cancel_window("all", false)
