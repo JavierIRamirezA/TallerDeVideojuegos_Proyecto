@@ -1,0 +1,1468 @@
+[gd_scene format=3 uid="uid://vsmg5p8hsiwh"]
+
+[ext_resource type="Script" uid="uid://ddwrjtjtmjtrs" path="res://scripts/enemies/boss_ninja.gd" id="1_o1453"]
+[ext_resource type="Texture2D" uid="uid://bo8db5vvdoone" path="res://assets/sprites/boss ninja/Attack1/01.png" id="2_1dwqy"]
+[ext_resource type="PackedScene" uid="uid://cy8efpidhjtap" path="res://scenes/projectiles/projectile_slash.tscn" id="2_so3jl"]
+[ext_resource type="PackedScene" uid="uid://ce3cxxf34q05k" path="res://scenes/projectiles/screen_cut.tscn" id="3_3b2hj"]
+[ext_resource type="Texture2D" uid="uid://dplqk6av08flb" path="res://assets/sprites/boss ninja/Attack1/02.png" id="3_so3jl"]
+[ext_resource type="Texture2D" uid="uid://drytwnx22qw0n" path="res://assets/sprites/boss ninja/Attack1/03.png" id="4_3b2hj"]
+[ext_resource type="Texture2D" uid="uid://yjbmq0bk61ya" path="res://assets/sprites/boss ninja/Attack1/04.png" id="5_y6dwd"]
+[ext_resource type="Texture2D" uid="uid://cgbx23755835b" path="res://assets/sprites/boss ninja/Attack1/05.png" id="6_p7ema"]
+[ext_resource type="Texture2D" uid="uid://dqot36diwlib6" path="res://assets/sprites/boss ninja/Attack1/06.png" id="7_3jm1t"]
+[ext_resource type="Texture2D" uid="uid://drbyx178lhjuk" path="res://assets/sprites/boss ninja/Attack2/01.png" id="8_cp308"]
+[ext_resource type="Texture2D" uid="uid://cu2lgvvyi5nkw" path="res://assets/sprites/boss ninja/Attack2/02.png" id="9_trj37"]
+[ext_resource type="Texture2D" uid="uid://cubra0po86s70" path="res://assets/sprites/boss ninja/Attack2/03.png" id="10_6u2fa"]
+[ext_resource type="Texture2D" uid="uid://mtjo40a0hxsg" path="res://assets/sprites/boss ninja/Attack2/04.png" id="11_n5o7g"]
+[ext_resource type="Texture2D" uid="uid://brmqwfemdyu8w" path="res://assets/sprites/boss ninja/Attack2/05.png" id="12_u5txk"]
+[ext_resource type="Texture2D" uid="uid://b7yeirkcvf2yn" path="res://assets/sprites/boss ninja/Attack2/06.png" id="13_rt78w"]
+[ext_resource type="Texture2D" uid="uid://i2bb7jwa6wjd" path="res://assets/sprites/boss ninja/Attack3/01.png" id="14_msapb"]
+[ext_resource type="Texture2D" uid="uid://b4bh1t8aniaur" path="res://assets/sprites/boss ninja/Attack3/02.png" id="15_veave"]
+[ext_resource type="Texture2D" uid="uid://dx8rsy1lbp01c" path="res://assets/sprites/boss ninja/Attack3/03.png" id="16_bhb3w"]
+[ext_resource type="Texture2D" uid="uid://8kv6jvmoy3b7" path="res://assets/sprites/boss ninja/Attack3/04.png" id="17_k50ka"]
+[ext_resource type="Texture2D" uid="uid://c8hgjpk567eib" path="res://assets/sprites/boss ninja/Attack3/05.png" id="18_vpj4l"]
+[ext_resource type="Texture2D" uid="uid://cjinqh1h63p0m" path="res://assets/sprites/boss ninja/Attack3/06.png" id="19_veqmv"]
+[ext_resource type="Texture2D" uid="uid://dqfx2ycrg08sl" path="res://assets/sprites/boss ninja/Defend/01.png" id="20_fs8gl"]
+[ext_resource type="Texture2D" uid="uid://c0sv1owu0n8fw" path="res://assets/sprites/boss ninja/Defend/02.png" id="21_glrqr"]
+[ext_resource type="Texture2D" uid="uid://dd46640guo0i8" path="res://assets/sprites/boss ninja/Defend/03.png" id="22_3b8sf"]
+[ext_resource type="Texture2D" uid="uid://btt7malnj00tr" path="res://assets/sprites/boss ninja/Defend/04.png" id="23_3dbph"]
+[ext_resource type="Texture2D" uid="uid://na8ps87yinnb" path="res://assets/sprites/boss ninja/Defend/05.png" id="24_0yke1"]
+[ext_resource type="Texture2D" uid="uid://dpeferysd3k1g" path="res://assets/sprites/boss ninja/Defend/06.png" id="25_bti7t"]
+[ext_resource type="Texture2D" uid="uid://ceucwvaq3bt0q" path="res://assets/sprites/boss ninja/Defend/07.png" id="26_k5ygg"]
+[ext_resource type="Texture2D" uid="uid://b7k1dwp2mdr41" path="res://assets/sprites/boss ninja/Defend/08.png" id="27_yaum2"]
+[ext_resource type="Texture2D" uid="uid://bc4kvc0uf7f5o" path="res://assets/sprites/boss ninja/Jump/09.png" id="28_l1eja"]
+[ext_resource type="Texture2D" uid="uid://cccwowueouodv" path="res://assets/sprites/boss ninja/Jump/10.png" id="29_fjjpy"]
+[ext_resource type="Texture2D" uid="uid://bgp7s17am3d03" path="res://assets/sprites/boss ninja/Jump/11.png" id="30_rrba6"]
+[ext_resource type="Texture2D" uid="uid://c1non5dx2qw0y" path="res://assets/sprites/boss ninja/Jump/12.png" id="31_cgsrq"]
+[ext_resource type="Texture2D" uid="uid://bco1su7cfhsd1" path="res://assets/sprites/boss ninja/Hurt/01.png" id="32_b7rk8"]
+[ext_resource type="Texture2D" uid="uid://sg0yhvoqpscg" path="res://assets/sprites/boss ninja/Hurt/02.png" id="33_cqg0q"]
+[ext_resource type="Texture2D" uid="uid://banmij23ixmwf" path="res://assets/sprites/boss ninja/Hurt/03.png" id="34_c2531"]
+[ext_resource type="Texture2D" uid="uid://clbalhkw7n7vm" path="res://assets/sprites/boss ninja/Idle/01.png" id="35_eky63"]
+[ext_resource type="Texture2D" uid="uid://cn2565l2rcey2" path="res://assets/sprites/boss ninja/Idle/02.png" id="36_7jyoy"]
+[ext_resource type="Texture2D" uid="uid://bj2lsotj81ax7" path="res://assets/sprites/boss ninja/Idle/03.png" id="37_xsq27"]
+[ext_resource type="Texture2D" uid="uid://dh3dw1pop8o7l" path="res://assets/sprites/boss ninja/Idle/04.png" id="38_vj1d2"]
+[ext_resource type="Texture2D" uid="uid://bbo0vvhhv4n46" path="res://assets/sprites/boss ninja/Idle/05.png" id="39_hk3ia"]
+[ext_resource type="Texture2D" uid="uid://dtg7xulfi6mpj" path="res://assets/sprites/boss ninja/Idle/06.png" id="40_pjhhp"]
+[ext_resource type="Texture2D" uid="uid://c01fu2j3hmsvs" path="res://assets/sprites/boss ninja/Idle/07.png" id="41_thcp4"]
+[ext_resource type="Texture2D" uid="uid://yibtcvjh5mab" path="res://assets/sprites/boss ninja/Idle/08.png" id="42_ggo7y"]
+[ext_resource type="Texture2D" uid="uid://yqskr8o586dg" path="res://assets/sprites/boss ninja/Invisibility/01.png" id="43_s5vd0"]
+[ext_resource type="Texture2D" uid="uid://vygh31xsl4nc" path="res://assets/sprites/boss ninja/Invisibility/02.png" id="44_bqnab"]
+[ext_resource type="Texture2D" uid="uid://ofe2kjw10env" path="res://assets/sprites/boss ninja/Invisibility/03.png" id="45_y7ks6"]
+[ext_resource type="Texture2D" uid="uid://dgaj8oui68jr8" path="res://assets/sprites/boss ninja/Invisibility/04.png" id="46_4naxc"]
+[ext_resource type="Texture2D" uid="uid://dnlmcj0kxp1ip" path="res://assets/sprites/boss ninja/Invisibility/05.png" id="47_lg4ia"]
+[ext_resource type="Texture2D" uid="uid://xh2ll30nk6eb" path="res://assets/sprites/boss ninja/Invisibility/06.png" id="48_gh3u2"]
+[ext_resource type="Texture2D" uid="uid://bhrilff0j2qxf" path="res://assets/sprites/boss ninja/Invisibility/07.png" id="49_3gvg1"]
+[ext_resource type="Texture2D" uid="uid://dhkbjm6ynsgak" path="res://assets/sprites/boss ninja/Invisibility/08.png" id="50_qcd6q"]
+[ext_resource type="Texture2D" uid="uid://d1e5afgfmcujv" path="res://assets/sprites/boss ninja/Invisibility/09.png" id="51_lf0hn"]
+[ext_resource type="Texture2D" uid="uid://ckt6qpv1pqxyi" path="res://assets/sprites/boss ninja/Invisibility/10.png" id="52_rgrhm"]
+[ext_resource type="Texture2D" uid="uid://qjqb2kmtw335" path="res://assets/sprites/boss ninja/Invisibility/11.png" id="53_nm82h"]
+[ext_resource type="Texture2D" uid="uid://cxdijrskml3oa" path="res://assets/sprites/boss ninja/Invisibility/12.png" id="54_u6eb3"]
+[ext_resource type="Texture2D" uid="uid://dad6girr52wqp" path="res://assets/sprites/boss ninja/Invisibility/13.png" id="55_r8mhs"]
+[ext_resource type="Texture2D" uid="uid://cjbr5fpy25cts" path="res://assets/sprites/boss ninja/Invisibility/14.png" id="56_xo6n1"]
+[ext_resource type="Texture2D" uid="uid://dk6i1lucaiadr" path="res://assets/sprites/boss ninja/Jump/01.png" id="57_jhnw6"]
+[ext_resource type="Texture2D" uid="uid://bpyd74yicg3nv" path="res://assets/sprites/boss ninja/Jump/02.png" id="58_ev345"]
+[ext_resource type="Texture2D" uid="uid://dji2olh1jb6cg" path="res://assets/sprites/boss ninja/Jump/03.png" id="59_plyti"]
+[ext_resource type="Texture2D" uid="uid://ce54qbrg08exf" path="res://assets/sprites/boss ninja/Jump/04.png" id="60_ygx11"]
+[ext_resource type="Texture2D" uid="uid://cn3bhwjyl1uou" path="res://assets/sprites/boss ninja/Move/02.png" id="61_pmt8c"]
+[ext_resource type="Texture2D" uid="uid://bg3voquvwpnan" path="res://assets/sprites/boss ninja/Move/03.png" id="62_droyb"]
+[ext_resource type="Texture2D" uid="uid://cmm56bq8hkiyd" path="res://assets/sprites/boss ninja/Move/04.png" id="63_o57i2"]
+[ext_resource type="Texture2D" uid="uid://dnw00gionrbou" path="res://assets/sprites/boss ninja/Move/05.png" id="64_wk318"]
+[ext_resource type="Texture2D" uid="uid://mjyd57n7fdob" path="res://assets/sprites/boss ninja/Move/06.png" id="65_7l5xx"]
+[ext_resource type="Texture2D" uid="uid://bla32kwhx6ccu" path="res://assets/sprites/boss ninja/Move/07.png" id="66_ufvk3"]
+[ext_resource type="Texture2D" uid="uid://bwvb2jvxii7yp" path="res://assets/sprites/boss ninja/Move/08.png" id="67_ae2ou"]
+[ext_resource type="Texture2D" uid="uid://cinjdybfdxvgr" path="res://assets/sprites/boss ninja/Teleport1/02.png" id="69_4tjq0"]
+[ext_resource type="Texture2D" uid="uid://ok02fxu62cua" path="res://assets/sprites/boss ninja/Teleport1/03.png" id="70_xsxfn"]
+[ext_resource type="Texture2D" uid="uid://v5g17jwjmqu8" path="res://assets/sprites/boss ninja/Teleport1/04.png" id="71_pe46k"]
+[ext_resource type="Texture2D" uid="uid://rdfb1hvcjfx7" path="res://assets/sprites/boss ninja/Teleport1/05.png" id="72_4okum"]
+[ext_resource type="Texture2D" uid="uid://cnvov6wywcdlf" path="res://assets/sprites/boss ninja/Teleport1/06.png" id="73_q5h7f"]
+[ext_resource type="Texture2D" uid="uid://doyo7x0b275ru" path="res://assets/sprites/boss ninja/Teleport1/07.png" id="74_8pdxh"]
+[ext_resource type="Texture2D" uid="uid://1ohe38c7ukjd" path="res://assets/sprites/boss ninja/Teleport1/08.png" id="75_igl6s"]
+[ext_resource type="Texture2D" uid="uid://blkbeqbyalyk3" path="res://assets/sprites/boss ninja/Teleport1/09.png" id="76_a0sk6"]
+[ext_resource type="Texture2D" uid="uid://dhtwbr7g7hiid" path="res://assets/sprites/boss ninja/Teleport1/10.png" id="77_br1w7"]
+[ext_resource type="Texture2D" uid="uid://1ap1axlr3vhj" path="res://assets/sprites/boss ninja/Teleport1/11.png" id="78_0mjnp"]
+[ext_resource type="Texture2D" uid="uid://dn4wv4e4r3lmu" path="res://assets/sprites/boss ninja/Teleport1/12.png" id="79_7xdby"]
+[ext_resource type="Texture2D" uid="uid://c8lqxenw5u0k" path="res://assets/sprites/boss ninja/Teleport1/13.png" id="80_af1af"]
+[ext_resource type="Texture2D" uid="uid://b1oyqy0pieqxn" path="res://assets/sprites/boss ninja/Teleport1/14.png" id="81_bwxxn"]
+[ext_resource type="Texture2D" uid="uid://dlg5ad4ubtq8o" path="res://assets/sprites/boss ninja/Teleport1/15.png" id="82_y6pho"]
+[ext_resource type="Texture2D" uid="uid://cwiskub73ey64" path="res://assets/sprites/boss ninja/Teleport1/16.png" id="83_04lx7"]
+[ext_resource type="Texture2D" uid="uid://csjlgpb7uy6pf" path="res://assets/sprites/boss ninja/Teleport2/01.png" id="84_4bsg2"]
+[ext_resource type="Texture2D" uid="uid://0tvi8bnw3pt0" path="res://assets/sprites/boss ninja/Teleport2/02.png" id="85_cyj28"]
+[ext_resource type="Texture2D" uid="uid://bepb0r80mf5tb" path="res://assets/sprites/boss ninja/Teleport2/03.png" id="86_k1yqn"]
+[ext_resource type="Texture2D" uid="uid://dt1ml1ciyj25x" path="res://assets/sprites/boss ninja/Teleport2/04.png" id="87_5fyha"]
+[ext_resource type="Texture2D" uid="uid://c0jco8k0a83fs" path="res://assets/sprites/boss ninja/Teleport2/05.png" id="88_onnjh"]
+[ext_resource type="Texture2D" uid="uid://bjwpn77a0m4ue" path="res://assets/sprites/boss ninja/Teleport2/06.png" id="89_o862n"]
+[ext_resource type="Texture2D" uid="uid://c2irthfvyf1q1" path="res://assets/sprites/boss ninja/Teleport2/07.png" id="90_tnlvq"]
+[ext_resource type="Texture2D" uid="uid://dewet3w4lflcj" path="res://assets/sprites/boss ninja/Teleport2/08.png" id="91_8q0xt"]
+[ext_resource type="Texture2D" uid="uid://k3ck0a2uyhnp" path="res://assets/sprites/boss ninja/Teleport2/09.png" id="92_rpkh6"]
+[ext_resource type="Texture2D" uid="uid://bbe1o4uh8fsh8" path="res://assets/sprites/boss ninja/Teleport2/10.png" id="93_ogxk3"]
+[ext_resource type="Texture2D" uid="uid://drs50uxa6lrdg" path="res://assets/sprites/boss ninja/Teleport2/11.png" id="94_5mnt7"]
+[ext_resource type="Texture2D" uid="uid://1yvawkgr34ra" path="res://assets/sprites/boss ninja/Teleport2/12.png" id="95_2botf"]
+[ext_resource type="Texture2D" uid="uid://dtfvkt5hcarm3" path="res://assets/sprites/boss ninja/Teleport2/13.png" id="96_peugy"]
+[ext_resource type="Texture2D" uid="uid://c8hueavw6byfu" path="res://assets/sprites/boss ninja/Teleport2/14.png" id="97_n8mpa"]
+[ext_resource type="Script" uid="uid://cj7j5q86dvp1y" path="res://scripts/enemies/enemy_hurtbox.gd" id="99_3b2hj"]
+[ext_resource type="Script" uid="uid://d30cyb2f1dl3h" path="res://scripts/enemies/enemy_attack_hitbox.gd" id="100_hitbox"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_so3jl"]
+animation = &"attack1"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3b2hj"]
+animation = &"attack2"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y6dwd"]
+animation = &"attack3"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p7ema"]
+animation = &"defend"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3jm1t"]
+animation = &"falling"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_cp308"]
+animation = &"hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_trj37"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_6u2fa"]
+animation = &"invisibility"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_n5o7g"]
+animation = &"jumping"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u5txk"]
+animation = &"move"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_rt78w"]
+animation = &"teleport1"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_msapb"]
+animation = &"teleport2"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_veave"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bhb3w"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_k50ka"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vpj4l"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_veqmv"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fs8gl"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_glrqr"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3b8sf"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_3dbph"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0yke1"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bti7t"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_k5ygg"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_yaum2"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l1eja"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fjjpy"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_rrba6"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cgsrq"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b7rk8"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cqg0q"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_c2531"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_eky63"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7jyoy"]
+advance_mode = 0
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_41rer"]
+states/Start/position = Vector2(-261.6, 99.36)
+states/attack1/node = SubResource("AnimationNodeAnimation_so3jl")
+states/attack1/position = Vector2(535.6, -65.44)
+states/attack2/node = SubResource("AnimationNodeAnimation_3b2hj")
+states/attack2/position = Vector2(332.40002, -64.48)
+states/attack3/node = SubResource("AnimationNodeAnimation_y6dwd")
+states/attack3/position = Vector2(365.2, 228.79999)
+states/defend/node = SubResource("AnimationNodeAnimation_p7ema")
+states/defend/position = Vector2(238, 241.6)
+states/falling/node = SubResource("AnimationNodeAnimation_3jm1t")
+states/falling/position = Vector2(738, -27.2)
+states/hurt/node = SubResource("AnimationNodeAnimation_cp308")
+states/hurt/position = Vector2(770, 63.200005)
+states/idle/node = SubResource("AnimationNodeAnimation_trj37")
+states/idle/position = Vector2(280.4, 130.88)
+states/invisibility/node = SubResource("AnimationNodeAnimation_6u2fa")
+states/invisibility/position = Vector2(769.2, 176.8)
+states/jumping/node = SubResource("AnimationNodeAnimation_n5o7g")
+states/jumping/position = Vector2(672.39996, 260.8)
+states/move/node = SubResource("AnimationNodeAnimation_u5txk")
+states/move/position = Vector2(69.2, 214.72)
+states/teleport1/node = SubResource("AnimationNodeAnimation_rt78w")
+states/teleport1/position = Vector2(25.199997, 40.8)
+states/teleport2/node = SubResource("AnimationNodeAnimation_msapb")
+states/teleport2/position = Vector2(142, -48.800003)
+transitions = ["idle", "attack1", SubResource("AnimationNodeStateMachineTransition_veave"), "idle", "attack2", SubResource("AnimationNodeStateMachineTransition_bhb3w"), "idle", "attack3", SubResource("AnimationNodeStateMachineTransition_k50ka"), "idle", "defend", SubResource("AnimationNodeStateMachineTransition_vpj4l"), "idle", "teleport2", SubResource("AnimationNodeStateMachineTransition_veqmv"), "idle", "teleport1", SubResource("AnimationNodeStateMachineTransition_fs8gl"), "idle", "move", SubResource("AnimationNodeStateMachineTransition_glrqr"), "idle", "jumping", SubResource("AnimationNodeStateMachineTransition_3b8sf"), "idle", "invisibility", SubResource("AnimationNodeStateMachineTransition_3dbph"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_0yke1"), "idle", "falling", SubResource("AnimationNodeStateMachineTransition_bti7t"), "teleport1", "idle", SubResource("AnimationNodeStateMachineTransition_k5ygg"), "teleport2", "idle", SubResource("AnimationNodeStateMachineTransition_yaum2"), "move", "idle", SubResource("AnimationNodeStateMachineTransition_l1eja"), "defend", "idle", SubResource("AnimationNodeStateMachineTransition_fjjpy"), "attack1", "idle", SubResource("AnimationNodeStateMachineTransition_rrba6"), "attack2", "idle", SubResource("AnimationNodeStateMachineTransition_cgsrq"), "attack3", "idle", SubResource("AnimationNodeStateMachineTransition_b7rk8"), "falling", "idle", SubResource("AnimationNodeStateMachineTransition_cqg0q"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_c2531"), "invisibility", "idle", SubResource("AnimationNodeStateMachineTransition_eky63"), "jumping", "idle", SubResource("AnimationNodeStateMachineTransition_7jyoy")]
+graph_offset = Vector2(-84.44545, -62.581123)
+
+[sub_resource type="Animation" id="Animation_53bba"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack1"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/BossHitbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(23.425, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_o1453"]
+resource_name = "attack1"
+length = 0.8333416915021836
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack1"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/BossHitbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"animation_event_finished"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(23.6, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_1dwqy"]
+resource_name = "attack2"
+length = 0.8333416915021836
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack2"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/BossHitbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5000211, 0.6953782),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"animation_event_finished"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(23.6, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_so3jl"]
+resource_name = "attack3"
+length = 0.8333416915021836
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"attack3"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/BossHitbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5000211, 0.6953782),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.75),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"animation_event_finished"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(23.6, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_3b2hj"]
+resource_name = "defend"
+length = 1.000008363135904
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"defend"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"animation_event_finished"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.14, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_y6dwd"]
+resource_name = "falling"
+length = 0.5000083482347428
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"falling"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/BossHitbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_p7ema"]
+resource_name = "hurt"
+length = 0.3333416766010225
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"hurt"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.33333334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"animation_event_finished"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_3jm1t"]
+resource_name = "idle"
+length = 0.8333416915021836
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"idle"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 5, 6]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/BossHitbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_cp308"]
+resource_name = "invisibility"
+length = 1.1666666
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"invisibility"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333, 0.6666667, 0.75, 0.8333333, 0.9166667, 1, 1.0833334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_trj37"]
+resource_name = "jumping"
+length = 0.5000083482347428
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"jumping"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/BossHitbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_6u2fa"]
+resource_name = "move"
+length = 1.000008363135904
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"move"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.33333334, 0.5, 0.6666667, 0.8333333, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pivot/BossHitbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_n5o7g"]
+resource_name = "teleport1"
+length = 1.0833416989527642
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"teleport1"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333, 0.6666667, 0.75, 0.8333333, 0.9166667, 1, 1.0833334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.0833334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"animation_event_finished"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
+
+[sub_resource type="Animation" id="Animation_u5txk"]
+resource_name = "teleport2"
+length = 1.0833416989527642
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pivot/AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"teleport2"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pivot/AnimatedSprite2D:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.083333336, 0.16666667, 0.25, 0.33333334, 0.41666666, 0.5, 0.5833333, 0.6666667, 0.75, 0.8333333, 0.9166667, 1, 1.0833334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.0833334),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"animation_event_finished"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pivot/AnimatedSprite2D:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(6.1399994, -3.415)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rt78w"]
+_data = {
+&"RESET": SubResource("Animation_53bba"),
+&"attack1": SubResource("Animation_o1453"),
+&"attack2": SubResource("Animation_1dwqy"),
+&"attack3": SubResource("Animation_so3jl"),
+&"defend": SubResource("Animation_3b2hj"),
+&"falling": SubResource("Animation_y6dwd"),
+&"hurt": SubResource("Animation_p7ema"),
+&"idle": SubResource("Animation_3jm1t"),
+&"invisibility": SubResource("Animation_cp308"),
+&"jumping": SubResource("Animation_trj37"),
+&"move": SubResource("Animation_6u2fa"),
+&"teleport1": SubResource("Animation_n5o7g"),
+&"teleport2": SubResource("Animation_u5txk")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j5c2p"]
+radius = 300.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j5c2p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_1dwqy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_so3jl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_3b2hj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_y6dwd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_p7ema")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3jm1t")
+}],
+"loop": 1,
+"name": &"attack1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_cp308")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_trj37")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_6u2fa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_n5o7g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_u5txk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_rt78w")
+}],
+"loop": 1,
+"name": &"attack2",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_msapb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_veave")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_bhb3w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_k50ka")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_vpj4l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_veqmv")
+}],
+"loop": 1,
+"name": &"attack3",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("20_fs8gl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_glrqr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_3b8sf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_3dbph")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_0yke1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("25_bti7t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_k5ygg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_yaum2")
+}],
+"loop": 1,
+"name": &"defend",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("28_l1eja")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_fjjpy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_rrba6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_cgsrq")
+}],
+"loop": 1,
+"name": &"falling",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("32_b7rk8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_cqg0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_c2531")
+}],
+"loop": 1,
+"name": &"hurt",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("35_eky63")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_7jyoy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("37_xsq27")
+}, {
+"duration": 1.0,
+"texture": ExtResource("38_vj1d2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("39_hk3ia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("40_pjhhp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("41_thcp4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("42_ggo7y")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("43_s5vd0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("44_bqnab")
+}, {
+"duration": 1.0,
+"texture": ExtResource("45_y7ks6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("46_4naxc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("47_lg4ia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("48_gh3u2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("49_3gvg1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("50_qcd6q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("51_lf0hn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("52_rgrhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("53_nm82h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("54_u6eb3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("55_r8mhs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("56_xo6n1")
+}],
+"loop": 1,
+"name": &"invisibility",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("57_jhnw6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("58_ev345")
+}, {
+"duration": 1.0,
+"texture": ExtResource("59_plyti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("60_ygx11")
+}],
+"loop": 1,
+"name": &"jumping",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("61_pmt8c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("62_droyb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("63_o57i2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("64_wk318")
+}, {
+"duration": 1.0,
+"texture": ExtResource("65_7l5xx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("66_ufvk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("67_ae2ou")
+}],
+"loop": 1,
+"name": &"move",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("69_4tjq0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("70_xsxfn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("71_pe46k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("72_4okum")
+}, {
+"duration": 1.0,
+"texture": ExtResource("73_q5h7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("74_8pdxh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("75_igl6s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("76_a0sk6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("77_br1w7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("78_0mjnp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("79_7xdby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("80_af1af")
+}, {
+"duration": 1.0,
+"texture": ExtResource("81_bwxxn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("82_y6pho")
+}, {
+"duration": 1.0,
+"texture": ExtResource("83_04lx7")
+}],
+"loop": 1,
+"name": &"teleport1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("84_4bsg2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("85_cyj28")
+}, {
+"duration": 1.0,
+"texture": ExtResource("86_k1yqn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("87_5fyha")
+}, {
+"duration": 1.0,
+"texture": ExtResource("88_onnjh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("89_o862n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("90_tnlvq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("91_8q0xt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("92_rpkh6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("93_ogxk3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("94_5mnt7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("95_2botf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("96_peugy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("97_n8mpa")
+}],
+"loop": 1,
+"name": &"teleport2",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_41rer"]
+size = Vector2(26, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rul56"]
+size = Vector2(46, 40.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y6dwd"]
+size = Vector2(43, 45)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bosshud_bg"]
+bg_color = Color(0.1, 0.05, 0.15, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.22, 0.08, 0.32, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bosshud_fill"]
+bg_color = Color(0.62, 0.18, 0.88, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.82, 0.45, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1513030454]
+collision_layer = 4
+script = ExtResource("1_o1453")
+slash_scene = ExtResource("2_so3jl")
+screen_cut_scene = ExtResource("3_3b2hj")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1923390414]
+tree_root = SubResource("AnimationNodeStateMachine_41rer")
+anim_player = NodePath("../AnimationPlayer")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=148042259]
+libraries/ = SubResource("AnimationLibrary_rt78w")
+
+[node name="PlayerDetector" type="Area2D" parent="." unique_id=874002166]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerDetector" unique_id=346184179]
+shape = SubResource("CircleShape2D_j5c2p")
+
+[node name="DesperationTimer" type="Timer" parent="." unique_id=1348370745]
+wait_time = 6.0
+one_shot = true
+
+[node name="ComboTimer" type="Timer" parent="." unique_id=1434356544]
+wait_time = 0.1
+one_shot = true
+
+[node name="Pivot" type="Node2D" parent="." unique_id=2013928653]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pivot" unique_id=2091723019]
+sprite_frames = SubResource("SpriteFrames_j5c2p")
+animation = &"attack1"
+offset = Vector2(23.425, -3.415)
+
+[node name="BossHitbox" type="Area2D" parent="Pivot" unique_id=695538839 groups=["hitbox"]]
+collision_layer = 32
+collision_mask = 16
+script = ExtResource("100_hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pivot/BossHitbox" unique_id=1700931705]
+position = Vector2(26, -1)
+shape = SubResource("RectangleShape2D_41rer")
+disabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1589233331]
+shape = SubResource("RectangleShape2D_rul56")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=293324971 node_paths=PackedStringArray("enemy") groups=["enemigos"]]
+collision_layer = 64
+collision_mask = 8
+script = ExtResource("99_3b2hj")
+enemy = NodePath("..")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=733792686]
+position = Vector2(0.5, -2.5)
+shape = SubResource("RectangleShape2D_y6dwd")
+
+[node name="BossHUD" type="CanvasLayer" parent="." unique_id=945044922]
+
+[node name="Container" type="Control" parent="BossHUD" unique_id=692629540]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BarBox" type="VBoxContainer" parent="BossHUD/Container" unique_id=937325492]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 18.0
+offset_right = 280.0
+offset_bottom = 72.0
+grow_horizontal = 2
+
+[node name="BossName" type="Label" parent="BossHUD/Container/BarBox" unique_id=1015706545]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Shadow Ninja"
+horizontal_alignment = 1
+
+[node name="BossHealthBar" type="ProgressBar" parent="BossHUD/Container/BarBox" unique_id=473311257]
+custom_minimum_size = Vector2(560, 22)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_bosshud_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_bosshud_fill")
+max_value = 500.0
+value = 500.0
+show_percentage = false
+
+[connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
+[connection signal="body_exited" from="PlayerDetector" to="." method="_on_player_detector_body_exited"]
+[connection signal="area_entered" from="Hurtbox" to="Hurtbox" method="_on_area_entered"]

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://db665i7aqmdsb"]
+
+[ext_resource type="Script" uid="uid://tht2mqntoimm" path="res://scripts/ui/hud.gd" id="1_5ysmq"]
+[ext_resource type="Script" uid="uid://c27wnc700v50f" path="res://scripts/ui/health_bar.gd" id="1_oo0fn"]
+[ext_resource type="Script" uid="uid://cfyiqjijpinq5" path="res://scripts/ui/combo_ui.gd" id="2_5ysmq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.06, 0.14, 0.08, 0.65)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.15, 0.35, 0.2, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.18, 0.82, 0.32, 0.78)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.95, 0.55, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HUD" type="CanvasLayer" unique_id=1873142822]
+script = ExtResource("1_5ysmq")
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1127323861]
+offset_right = 143.0
+offset_bottom = 27.0
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, 25)
+script = ExtResource("1_oo0fn")
+
+[node name="Control" type="VBoxContainer" parent="." unique_id=681989331]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -27.0
+offset_right = 40.0
+offset_bottom = 27.0
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(25, 0)
+script = ExtResource("2_5ysmq")
+
+[node name="Label" type="Label" parent="Control" unique_id=1700469481]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="Control" unique_id=1081848591]
+layout_mode = 2
