@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ddwrjtjtmjtrs" path="res://scripts/boss_ninja.gd" id="1_o1453"]
 [ext_resource type="Texture2D" uid="uid://bo8db5vvdoone" path="res://assets/sprites/boss ninja/Attack1/01.png" id="2_1dwqy"]
-[ext_resource type="PackedScene" uid="uid://cy8efpidhjtap" path="res://scenes/projectile_slash.tscn" id="2_so3jl"]
-[ext_resource type="PackedScene" uid="uid://ce3cxxf34q05k" path="res://scenes/screen_cut.tscn" id="3_3b2hj"]
 [ext_resource type="Texture2D" uid="uid://dplqk6av08flb" path="res://assets/sprites/boss ninja/Attack1/02.png" id="3_so3jl"]
 [ext_resource type="Texture2D" uid="uid://drytwnx22qw0n" path="res://assets/sprites/boss ninja/Attack1/03.png" id="4_3b2hj"]
 [ext_resource type="Texture2D" uid="uid://yjbmq0bk61ya" path="res://assets/sprites/boss ninja/Attack1/04.png" id="5_y6dwd"]
@@ -1370,8 +1368,6 @@ corner_radius_bottom_left = 4
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1513030454]
 collision_layer = 4
 script = ExtResource("1_o1453")
-slash_scene = ExtResource("2_so3jl")
-screen_cut_scene = ExtResource("3_3b2hj")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1923390414]
 tree_root = SubResource("AnimationNodeStateMachine_41rer")

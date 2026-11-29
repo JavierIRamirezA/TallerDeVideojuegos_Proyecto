@@ -15,9 +15,9 @@ extends EnemyBase
 
 # --- SISTEMA ANTI-COMBO E INVULNERABILIDAD ---
 @export_group("Anti-Combo")
-@export var max_hits_before_invuln: int = 5 # Golpes seguidos antes de activar escudo/escape
+@export var max_hits_before_invuln: int = 5 # Golpes seguidos antes de activar escudo/contraataque
 @export var max_damage_before_invuln: float = 85.0 # Daño seguido antes de activar invulnerabilidad
-@export var invuln_duration: float = 5.0 # Segundos de invulnerabilidad
+@export var invuln_duration: float = 4.0 # Segundos de invulnerabilidad
 @export var combo_reset_delay: float = 2.2 # Tiempo sin recibir golpes para reiniciar contador
 
 # --- VARIABLES INTERNAS ---
@@ -46,7 +46,7 @@ var hurt_stun_timer: float = 0.0
 @onready var desperation_timer = $DesperationTimer
 @onready var hitbox_col = $Pivot/BossHitbox/CollisionShape2D
 
-# Referencias seguras a la barra de vida (no crashea si aún no agregas los nodos UI)
+# Referencias seguras a la barra de vida
 @onready var boss_hud = get_node_or_null("BossHUD")
 @onready var health_bar = get_node_or_null("BossHUD/Container/BarBox/BossHealthBar")
 
@@ -167,7 +167,8 @@ func _physics_process(delta):
 				
 			if player_ref:
 				facing_direction = sign(player_ref.global_position.x - global_position.x)
-				if facing_direction == 0: facing_direction = 1
+				if facing_direction == 0:
+					facing_direction = 1
 				velocity.x = facing_direction * speed
 				
 				var dist_x = abs(player_ref.global_position.x - global_position.x)
@@ -241,35 +242,134 @@ func _is_animation_playing(anim_name: String) -> bool:
 func _configurar_estilo_barra_vida() -> void:
 	if not health_bar:
 		return
+	
 	var bar_box = health_bar.get_parent() as Control
+	var pixel_font: Font = null
+	var font_path := "res://Fuentes/PressStart2P - Regular.ttf"
+	if ResourceLoader.exists(font_path):
+		pixel_font = load(font_path) as Font
+	
 	if bar_box:
-		bar_box.offset_left = -280.0
-		bar_box.offset_right = 280.0
+		bar_box.offset_left = -220.0
+		bar_box.offset_right = 220.0
+		bar_box.offset_top = 12.0
+		bar_box.add_theme_constant_override("separation", 6)
+		
 		var lbl_nombre = bar_box.get_node_or_null("BossName") as Label
 		if lbl_nombre:
+			lbl_nombre.text = "SHADOW NINJA"
+			if pixel_font:
+				lbl_nombre.add_theme_font_override("font", pixel_font)
+			lbl_nombre.add_theme_font_size_override("font_size", 18)
+			lbl_nombre.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
 			lbl_nombre.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 1.0))
-			lbl_nombre.add_theme_constant_override("outline_size", 4)
+			lbl_nombre.add_theme_constant_override("outline_size", 7)
+			lbl_nombre.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.85))
+			lbl_nombre.add_theme_constant_override("shadow_offset_x", 3)
+			lbl_nombre.add_theme_constant_override("shadow_offset_y", 3)
+			
+			# Shader de degradado escalonado de 4 bandas (idéntico al estilo de COMBO)
+			var title_shader := Shader.new()
+			title_shader.code = """
+shader_type canvas_item;
+
+uniform vec4 top_color : source_color = vec4(0.95, 0.65, 1.0, 1.0);
+uniform vec4 bottom_color : source_color = vec4(0.55, 0.12, 0.88, 1.0);
+uniform float text_height = 20.0;
+
+varying vec2 local_pos;
+
+void vertex() {
+	local_pos = VERTEX;
+}
+
+void fragment() {
+	vec4 tex_col = texture(TEXTURE, UV);
+	// Mantener el contorno y la sombra negros intactos
+	if (COLOR.r < 0.25 && COLOR.g < 0.25 && COLOR.b < 0.25) {
+		COLOR = vec4(COLOR.rgb, tex_col.a * COLOR.a);
+	} else {
+		float t = clamp(local_pos.y / max(text_height, 1.0), 0.0, 1.0);
+		float band = floor(t * 4.0) / 3.0;
+		vec3 grad = mix(top_color.rgb, bottom_color.rgb, band);
+		COLOR = vec4(grad, tex_col.a * COLOR.a);
+	}
+}
+"""
+			var title_mat := ShaderMaterial.new()
+			title_mat.shader = title_shader
+			lbl_nombre.material = title_mat
 	
-	health_bar.custom_minimum_size = Vector2(560, 22)
+	health_bar.custom_minimum_size = Vector2(440, 18)
 	
+	# Contorno negro puro + sombra desplazada arcade
 	var estilo_fondo := StyleBoxFlat.new()
-	estilo_fondo.bg_color = Color(0.1, 0.05, 0.15, 0.92)
-	estilo_fondo.border_color = Color(0.22, 0.08, 0.32, 1.0)
-	estilo_fondo.set_border_width_all(3)
-	estilo_fondo.set_corner_radius_all(4)
+	estilo_fondo.bg_color = Color(0.05, 0.05, 0.08, 0.55)
+	estilo_fondo.border_color = Color(0.0, 0.0, 0.0, 1.0)
+	estilo_fondo.set_border_width_all(2)
+	estilo_fondo.set_corner_radius_all(0)
+	estilo_fondo.shadow_color = Color(0.0, 0.0, 0.0, 0.75)
+	estilo_fondo.shadow_size = 1
+	estilo_fondo.shadow_offset = Vector2(2, 2)
 	
 	var estilo_relleno := StyleBoxFlat.new()
-	estilo_relleno.bg_color = Color(0.62, 0.18, 0.88, 1.0)
-	estilo_relleno.border_color = Color(0.82, 0.45, 1.0, 1.0)
+	estilo_relleno.bg_color = Color(0.75, 0.25, 1.0, 1.0)
+	estilo_relleno.border_color = Color(0.0, 0.0, 0.0, 1.0)
 	estilo_relleno.set_border_width_all(2)
-	estilo_relleno.set_corner_radius_all(4)
+	estilo_relleno.set_corner_radius_all(0)
 	
 	health_bar.add_theme_stylebox_override("background", estilo_fondo)
 	health_bar.add_theme_stylebox_override("fill", estilo_relleno)
+	
+	var boss_shader := Shader.new()
+	boss_shader.code = """
+shader_type canvas_item;
+
+uniform vec4 top_color : source_color = vec4(0.85, 0.35, 1.0, 1.0);
+uniform vec4 bottom_color : source_color = vec4(0.38, 0.06, 0.68, 1.0);
+uniform vec4 pulse_color : source_color = vec4(1.0, 0.85, 1.0, 1.0);
+uniform float bar_height = 18.0;
+
+varying vec2 local_pos;
+
+void vertex() {
+	local_pos = VERTEX;
+}
+
+void fragment() {
+	float max_c = max(COLOR.r, max(COLOR.g, COLOR.b));
+	if (max_c < 0.03) {
+		COLOR = vec4(0.0, 0.0, 0.0, COLOR.a);
+	} else if (max_c < 0.15) {
+		COLOR = vec4(0.05, 0.05, 0.08, 0.55);
+	} else {
+		float t = clamp(local_pos.y / max(bar_height, 1.0), 0.0, 1.0);
+		float band = floor(t * 4.0) / 3.0;
+		vec3 col = mix(top_color.rgb, bottom_color.rgb, band);
+		
+		if (local_pos.y < 4.5) {
+			col = mix(col, pulse_color.rgb, 0.35);
+		}
+		
+		float px = floor(local_pos.x / 3.0) * 3.0;
+		float py = floor(local_pos.y / 3.0) * 3.0;
+		float wave = sin((px - TIME * 85.0 + py * 1.4) * 0.08);
+		if (wave > 0.78) {
+			col = mix(col, pulse_color.rgb, 0.45);
+		}
+		
+		COLOR = vec4(col, COLOR.a);
+	}
+}
+"""
+	var shader_mat := ShaderMaterial.new()
+	shader_mat.shader = boss_shader
+	health_bar.material = shader_mat
 
 # --- IA Y DECISIONES (Todos los ataques integrados) ---
 func decide_next_action():
-	if not player_ref: return
+	if not player_ref:
+		return
 	
 	var distance = abs(player_ref.global_position.x - global_position.x)
 	var height_diff = global_position.y - player_ref.global_position.y
@@ -304,6 +404,12 @@ func start_combo():
 	combo_step = 1
 	current_state = State.COMBO
 	hitbox_col.disabled = true
+	if player_ref:
+		facing_direction = sign(player_ref.global_position.x - global_position.x)
+		if facing_direction == 0:
+			facing_direction = 1
+	if anim_tree and not anim_tree.active:
+		anim_tree.active = true
 	playback.start("attack1", true)
 	anim_tree.advance(0.0)
 	play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", 0.95, -2.5)
@@ -323,7 +429,8 @@ func evaluate_combo_continuation():
 		return
 		
 	facing_direction = sign(player_ref.global_position.x - global_position.x)
-	if facing_direction == 0: facing_direction = 1
+	if facing_direction == 0:
+		facing_direction = 1
 	
 	var distance = abs(player_ref.global_position.x - global_position.x)
 	if distance > 60:
@@ -366,23 +473,29 @@ func start_jump_attack():
 	current_state = State.JUMP_ATTACK
 	hitbox_col.disabled = true
 	velocity.y = -500.0
+	if anim_tree and not anim_tree.active:
+		anim_tree.active = true
 	playback.travel("jumping")
 	play_enemy_sfx("res://SFX/MOVEActv_Medium_HA_WHOOSH_17.wav", 1.15, -3.5)
 	if player_ref:
 		facing_direction = sign(player_ref.global_position.x - global_position.x)
-		if facing_direction == 0: facing_direction = 1
+		if facing_direction == 0:
+			facing_direction = 1
 		velocity.x = facing_direction * (speed * 1.5)
 
 func start_dash_attack():
 	current_state = State.DASH_WINDUP
 	hitbox_col.disabled = true
 	velocity.x = 0
+	if anim_tree and not anim_tree.active:
+		anim_tree.active = true
 	playback.start("defend", true)
 	anim_tree.advance(0.0)
 	play_enemy_sfx("res://SFX/Blade Metal Impact Recoil 01.wav", 1.0, -3.0)
 	if player_ref:
 		facing_direction = sign(player_ref.global_position.x - global_position.x)
-		if facing_direction == 0: facing_direction = 1
+		if facing_direction == 0:
+			facing_direction = 1
 
 func start_projectile_attack():
 	current_state = State.PROJECTILE_ATTACK
@@ -391,7 +504,10 @@ func start_projectile_attack():
 	hitbox_col.disabled = true
 	if player_ref:
 		facing_direction = sign(player_ref.global_position.x - global_position.x)
-		if facing_direction == 0: facing_direction = 1
+		if facing_direction == 0:
+			facing_direction = 1
+	if anim_tree and not anim_tree.active:
+		anim_tree.active = true
 	playback.start("attack2", true)
 	anim_tree.advance(0.0)
 
@@ -445,6 +561,19 @@ func trigger_desperation():
 	hitbox_col.set_deferred("disabled", true)
 	activate_invulnerability(6.0)
 	
+	# Cambia barra y título del jefe a rojo carmesí y oro durante el ultimate
+	if health_bar and health_bar.material is ShaderMaterial:
+		var mat := health_bar.material as ShaderMaterial
+		mat.set_shader_parameter("top_color", Color(1.0, 0.32, 0.22, 1.0))
+		mat.set_shader_parameter("bottom_color", Color(0.58, 0.04, 0.12, 1.0))
+		mat.set_shader_parameter("pulse_color", Color(1.0, 0.9, 0.45, 1.0))
+	
+	var lbl_nombre = health_bar.get_parent().get_node_or_null("BossName") as Label if health_bar else null
+	if lbl_nombre and lbl_nombre.material is ShaderMaterial:
+		var t_mat := lbl_nombre.material as ShaderMaterial
+		t_mat.set_shader_parameter("top_color", Color(1.0, 0.85, 0.25, 1.0))
+		t_mat.set_shader_parameter("bottom_color", Color(0.92, 0.12, 0.18, 1.0))
+	
 	global_position = Vector2(arena_center_x, global_position.y - 140)
 	velocity = Vector2.ZERO
 	if anim_tree and not anim_tree.active:
@@ -456,17 +585,19 @@ func trigger_desperation():
 	spawn_screen_cuts()
 
 func spawn_screen_cuts():
-	if current_state != State.DESPERATION: return
+	if current_state != State.DESPERATION:
+		return
 	
 	if screen_cut_scene and player_ref:
 		var cut = screen_cut_scene.instantiate()
-		var random_offset = Vector2(randf_range(-150, 150), randf_range(-100, 100))
-		cut.global_position = player_ref.global_position + random_offset
+		var target_x = clamp(player_ref.global_position.x + randf_range(-50.0, 50.0), arena_min_x + 24.0, arena_max_x - 24.0)
+		var target_y = player_ref.global_position.y + randf_range(-35.0, 20.0)
+		cut.global_position = Vector2(target_x, target_y)
 		cut.add_to_group("cortes_desperation")
 		get_tree().current_scene.add_child(cut)
 		play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", randf_range(0.95, 1.2), -4.0)
 	
-	await get_tree().create_timer(0.4).timeout
+	await get_tree().create_timer(0.42).timeout
 	if current_state == State.DESPERATION:
 		spawn_screen_cuts()
 
@@ -483,7 +614,8 @@ func _limpiar_cortes_desperation() -> void:
 					hijo.queue_free()
 
 func _end_desperation():
-	if current_state == State.DEAD: return
+	if current_state == State.DEAD:
+		return
 	end_action()
 
 # --- SISTEMA DE DAÑO, BARRA DE VIDA Y ANTI-COMBO ---
@@ -511,53 +643,70 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 	combo_damage_received += amount
 	combo_reset_timer = combo_reset_delay
 	
-	# Verificar si llegó al límite de combo recibido -> activa invulnerabilidad y escapa
 	var combo_limit_reached = (combo_hits_received >= max_hits_before_invuln) or (combo_damage_received >= max_damage_before_invuln)
-	if combo_limit_reached:
-		combo_hits_received = 0
-		combo_damage_received = 0.0
-		activate_invulnerability(invuln_duration)
-	
-	# Aplicar knockback solo si no activó el escape por anti-combo
-	if not combo_limit_reached:
-		if knockback != Vector2.ZERO:
-			velocity = knockback
-		gravity_multiplier = gravity_mult
-		
-		if knockback.y < 0:
-			global_position.y -= 4.0
-			air_grace_period = 0.15
-			
-		if gravity_mult < 1.0:
-			float_timer.start()
-		else:
-			float_timer.stop()
 	
 	# Fase Desperation al bajar del 30% de vida
 	if current_health <= (max_health * 0.3) and not desperation_triggered and current_health > 0:
+		combo_hits_received = 0
+		combo_damage_received = 0.0
 		trigger_desperation()
 		return
 		
 	if current_health <= 0:
 		_ejecutar_muerte()
-	elif combo_limit_reached:
-		# Rompe el combo del jugador teletransportándose lejos con invulnerabilidad activa
+		return
+	
+	if combo_limit_reached:
+		# Reinicia contadores y activa invulnerabilidad con hiper-armadura
+		combo_hits_received = 0
+		combo_damage_received = 0.0
+		activate_invulnerability(invuln_duration)
+		
+		# Cancela cualquier aturdimiento o gravedad flotante para contraatacar al instante
+		velocity = Vector2.ZERO
 		gravity_multiplier = 1.0
 		air_grace_period = 0.0
+		combo_timer.stop()
 		if float_timer:
 			float_timer.stop()
-		start_teleport("retreat", false)
+		
+		if player_ref:
+			facing_direction = sign(player_ref.global_position.x - global_position.x)
+			if facing_direction == 0:
+				facing_direction = 1
+		
+		# 35% probabilidad de TP ofensivo a tu espalda; 65% de golpearte ahí mismo siendo invulnerable
+		if randf() < 0.35:
+			start_teleport("behind", true)
+		elif not is_on_floor() or (player_ref and (global_position.y - player_ref.global_position.y) > 45.0):
+			start_jump_attack()
+		else:
+			start_combo()
+		return
+	
+	# Si aún no llega al límite del combo, aplica knockback normal y estado HURT
+	if knockback != Vector2.ZERO:
+		velocity = knockback
+	gravity_multiplier = gravity_mult
+	
+	if knockback.y < 0:
+		global_position.y -= 4.0
+		air_grace_period = 0.15
+		
+	if gravity_mult < 1.0:
+		float_timer.start()
 	else:
-		# Siempre es interrumpible (sin super armadura); el anti-combo sigue controlando el escape
-		current_state = State.HURT
-		hurt_stun_timer = 0.35
-		combo_timer.stop()
-		hitbox_col.disabled = true
-		hitbox_col.set_deferred("disabled", true)
-		if anim_tree and not anim_tree.active:
-			anim_tree.active = true
-		playback.start("hurt", true)
-		anim_tree.advance(0.0)
+		float_timer.stop()
+
+	current_state = State.HURT
+	hurt_stun_timer = 0.35
+	combo_timer.stop()
+	hitbox_col.disabled = true
+	hitbox_col.set_deferred("disabled", true)
+	if anim_tree and not anim_tree.active:
+		anim_tree.active = true
+	playback.start("hurt", true)
+	anim_tree.advance(0.0)
 	
 func _ejecutar_muerte() -> void:
 	current_state = State.DEAD
