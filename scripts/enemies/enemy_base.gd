@@ -32,7 +32,7 @@ func _ready():
 	# Configuramos el temporizador para flotación aérea de combos
 	float_timer = Timer.new()
 	float_timer.one_shot = true
-	float_timer.wait_time = 0.125
+	float_timer.wait_time = 0.28
 	float_timer.timeout.connect(_on_float_timer_timeout)
 	add_child(float_timer)
 
@@ -77,9 +77,9 @@ func process_state_machine(_delta):
 	pass
 
 # Función unificada de daño (Soporta knockbacks, launchers y gravedad variable)
-func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult: float = 1.0) -> void:
+func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult: float = 1.0) -> bool:
 	if current_state == State.DEAD:
-		return
+		return false
 	
 	current_health -= int(amount)
 	
@@ -107,6 +107,7 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 		current_state = State.HIT
 		if anim.sprite_frames and anim.sprite_frames.has_animation("hit"):
 			anim.play("hit")
+	return true
 
 func _on_float_timer_timeout() -> void:
 	gravity_multiplier = 1.0

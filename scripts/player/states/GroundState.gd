@@ -23,6 +23,18 @@ func state_process(delta):
 		# Aquí puedes apuntar directamente a tu estado de caída si lo deseas
 		pass
 
+	if InputBuffer.has_action("light_attack") and light_attack1:
+		next_state = light_attack1
+	elif InputBuffer.has_action("heavy_attack"):
+		vertical_input = Input.get_axis("up", "down")
+		horizontal_input = Input.get_axis("left", "right")
+		if vertical_input < 0:
+			next_state = heavy_launcher
+		elif horizontal_input != 0 and horizontal_input == character.facing_direction:
+			next_state = heavy_gapcloser
+		else:
+			next_state = heavy_finisher
+
 func state_input(event: InputEvent):
 	if (event.is_action_pressed("jump")):
 		# Transición directa al JumpState (que se encarga de la velocidad y animación de salto)

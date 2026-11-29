@@ -141,7 +141,7 @@ tracks/3/path = NodePath("../CharacterStateMachine/AirLightAttack1")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.23333333),
+"times": PackedFloat32Array(0.2),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["combo", true],
@@ -155,16 +155,16 @@ tracks/4/path = NodePath("../CharacterStateMachine/AirLightAttack1")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.13333334, 0.25),
+"times": PackedFloat32Array(0, 0.13333334, 0.28333333),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
-"args": [0.1],
+"args": [0.08],
 "method": &"alter_gravity"
 }, {
 "args": [0.0],
 "method": &"alter_gravity"
 }, {
-"args": [2.0],
+"args": [0.35],
 "method": &"alter_gravity"
 }]
 }
@@ -189,10 +189,10 @@ tracks/6/path = NodePath("../AttackHitbox/CollisionShape2D:disabled")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.13333334, 0.21666667),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.18333334, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true, false]
+"values": [true, false, true]
 }
 
 [sub_resource type="Animation" id="Animation_31cv2"]
@@ -242,7 +242,7 @@ tracks/3/path = NodePath("../CharacterStateMachine/AirLightAttack2")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.25),
+"times": PackedFloat32Array(0.21666667),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["combo", true],
@@ -256,13 +256,13 @@ tracks/4/path = NodePath("../CharacterStateMachine/AirLightAttack2")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.26666668),
+"times": PackedFloat32Array(0, 0.28333333),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [0.0],
 "method": &"alter_gravity"
 }, {
-"args": [2.0],
+"args": [0.35],
 "method": &"alter_gravity"
 }]
 }
@@ -287,10 +287,10 @@ tracks/6/path = NodePath("../AttackHitbox/CollisionShape2D:disabled")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.16666667, 0.23333333),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true, false]
+"values": [true, false, true]
 }
 
 [sub_resource type="Animation" id="Animation_pf23h"]
@@ -340,7 +340,7 @@ tracks/3/path = NodePath("../CharacterStateMachine/AirLightAttack3")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.28333333),
+"times": PackedFloat32Array(0.25),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["combo", true],
@@ -354,13 +354,13 @@ tracks/4/path = NodePath("../CharacterStateMachine/AirLightAttack3")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.3),
+"times": PackedFloat32Array(0, 0.33333334),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [0.0],
 "method": &"alter_gravity"
 }, {
-"args": [2.0],
+"args": [0.4],
 "method": &"alter_gravity"
 }]
 }
@@ -385,10 +385,10 @@ tracks/6/path = NodePath("../AttackHitbox/CollisionShape2D:disabled")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
-"times": PackedFloat32Array(0.2, 0.26666668),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.23333333, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true, false]
+"values": [true, false, true]
 }
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fulsm"]
@@ -494,10 +494,10 @@ tracks/3/path = NodePath("../AttackHitbox/CollisionShape2D:disabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.3, 0.4),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.38333333, 0.53333336),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true, false]
+"values": [true, false, true]
 }
 tracks/4/type = "method"
 tracks/4/imported = false
@@ -506,7 +506,7 @@ tracks/4/path = NodePath("../CharacterStateMachine/AirHeavyFinisher")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0, 0.3, 0.4),
+"times": PackedFloat32Array(0, 0.3, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1),
 "values": [{
 "args": [0.1],
@@ -515,7 +515,7 @@ tracks/4/keys = {
 "args": [0.0],
 "method": &"alter_gravity"
 }, {
-"args": [2.0],
+"args": [1.3],
 "method": &"alter_gravity"
 }]
 }
@@ -584,10 +584,10 @@ tracks/3/path = NodePath("../AttackHitbox/CollisionShape2D:disabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.28333333, 0.36666667),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.25, 0.38333333),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [false, true]
+"values": [true, false, true]
 }
 tracks/4/type = "method"
 tracks/4/imported = false
@@ -596,7 +596,7 @@ tracks/4/path = NodePath("../CharacterStateMachine/HeavyLauncher")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.26666668, 0.36666667),
+"times": PackedFloat32Array(0.23333333, 0.33333334),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -657,7 +657,7 @@ tracks/3/path = NodePath("../CharacterStateMachine/LightAttack1")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.21666667),
+"times": PackedFloat32Array(0.18333334),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["combo", true],
@@ -671,10 +671,10 @@ tracks/4/path = NodePath("../AttackHitbox/CollisionShape2D:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.13333334, 0.2),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.18333334, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true, false]
+"values": [true, false, true]
 }
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_60mlk"]
@@ -727,7 +727,7 @@ tracks/3/path = NodePath("../CharacterStateMachine/LightAttack2")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.21666667),
+"times": PackedFloat32Array(0.18333334),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["combo", true],
@@ -741,10 +741,10 @@ tracks/4/path = NodePath("../AttackHitbox/CollisionShape2D:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.13333334, 0.2),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.18333334, 0.26666668),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true, false]
+"values": [true, false, true]
 }
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_i4ail"]
@@ -797,7 +797,7 @@ tracks/3/path = NodePath("../CharacterStateMachine/LightAttack3")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0.31666666),
+"times": PackedFloat32Array(0.26666668),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": ["combo", true],
@@ -811,10 +811,10 @@ tracks/4/path = NodePath("../AttackHitbox/CollisionShape2D:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.28333333, 0.38333333),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true, false]
+"values": [true, false, true]
 }
 
 [sub_resource type="Animation" id="Animation_dt7fs"]
@@ -1095,10 +1095,10 @@ tracks/4/path = NodePath("../AttackHitbox/CollisionShape2D:disabled")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.25, 0.33333334),
-"transitions": PackedFloat32Array(1, 1),
+"times": PackedFloat32Array(0, 0.3, 0.46666667),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [true, false]
+"values": [true, false, true]
 }
 
 [sub_resource type="Animation" id="Animation_j2b1d"]
@@ -1627,6 +1627,24 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_nubpm"]
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_launch_air1"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_launch_fin"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fall_air1"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fall_fin"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jump_fin"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_djump_fin"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_air1_move"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_air2_move"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_air3_move"]
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_mwghr"]
 states/End/position = Vector2(1223, 251)
 states/attack_air_light1/node = SubResource("AnimationNodeAnimation_wqfne")
@@ -1665,68 +1683,103 @@ states/wall_jump/node = SubResource("AnimationNodeAnimation_gl8cc")
 states/wall_jump/position = Vector2(350, -20.45195)
 states/wall_slide/node = SubResource("AnimationNodeAnimation_dt7fs")
 states/wall_slide/position = Vector2(350, -106)
-transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_fulsm"), "move", "jump", SubResource("AnimationNodeStateMachineTransition_4ni07"), "jump", "jump_double", SubResource("AnimationNodeStateMachineTransition_l71n6"), "move", "attack_light1", SubResource("AnimationNodeStateMachineTransition_pf23h"), "attack_light1", "attack_light2", SubResource("AnimationNodeStateMachineTransition_dt7fs"), "attack_light2", "attack_light3", SubResource("AnimationNodeStateMachineTransition_wqfne"), "attack_light2", "move", SubResource("AnimationNodeStateMachineTransition_wnwbv"), "attack_light3", "move", SubResource("AnimationNodeStateMachineTransition_gl8cc"), "attack_light1", "move", SubResource("AnimationNodeStateMachineTransition_487ah"), "move", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_60mlk"), "attack_light1", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_i4ail"), "attack_light2", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_a38lo"), "attack_light3", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "move", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_ujl30"), "attack_light1", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_31cv2"), "attack_light2", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_md1ol"), "attack_light3", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_bj30b"), "attack_finisher", "move", SubResource("AnimationNodeStateMachineTransition_jc3p3"), "move", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_2dvfe"), "attack_light1", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_giy8y"), "attack_light2", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_fdfoy"), "attack_light3", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_hhpqf"), "heavy_gapcloser", "move", SubResource("AnimationNodeStateMachineTransition_g5jhy"), "jump", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_holxr"), "jump_double", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_mx1m4"), "attack_air_light1", "attack_air_light2", SubResource("AnimationNodeStateMachineTransition_4gjji"), "attack_air_light1", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_6e8lb"), "attack_air_light2", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_2gdjj"), "attack_air_light2", "attack_air_light3", SubResource("AnimationNodeStateMachineTransition_u2ulf"), "attack_air_light3", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_sc3ue"), "dash", "move", SubResource("AnimationNodeStateMachineTransition_lxlsd"), "jump", "fall", SubResource("AnimationNodeStateMachineTransition_hax0n"), "jump_double", "fall", SubResource("AnimationNodeStateMachineTransition_t4otl"), "fall", "move", SubResource("AnimationNodeStateMachineTransition_j2b1d"), "jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_cs1tg"), "jump_double", "wall_slide", SubResource("AnimationNodeStateMachineTransition_ha2mi"), "fall", "wall_slide", SubResource("AnimationNodeStateMachineTransition_apa73"), "wall_slide", "wall_jump", SubResource("AnimationNodeStateMachineTransition_74r1k"), "wall_jump", "fall", SubResource("AnimationNodeStateMachineTransition_8svfe"), "attack_finisher", "fall", SubResource("AnimationNodeStateMachineTransition_2a3c5"), "attack_air_light2", "fall", SubResource("AnimationNodeStateMachineTransition_42b1b"), "attack_air_light3", "fall", SubResource("AnimationNodeStateMachineTransition_h7ic4"), "attack_air_light1", "fall", SubResource("AnimationNodeStateMachineTransition_au7lq"), "attack_launcher", "fall", SubResource("AnimationNodeStateMachineTransition_nubpm")]
+transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_fulsm"), "move", "jump", SubResource("AnimationNodeStateMachineTransition_4ni07"), "jump", "jump_double", SubResource("AnimationNodeStateMachineTransition_l71n6"), "move", "attack_light1", SubResource("AnimationNodeStateMachineTransition_pf23h"), "attack_light1", "attack_light2", SubResource("AnimationNodeStateMachineTransition_dt7fs"), "attack_light2", "attack_light3", SubResource("AnimationNodeStateMachineTransition_wqfne"), "attack_light2", "move", SubResource("AnimationNodeStateMachineTransition_wnwbv"), "attack_light3", "move", SubResource("AnimationNodeStateMachineTransition_gl8cc"), "attack_light1", "move", SubResource("AnimationNodeStateMachineTransition_487ah"), "move", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_60mlk"), "attack_light1", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_i4ail"), "attack_light2", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_a38lo"), "attack_light3", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "move", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_ujl30"), "attack_light1", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_31cv2"), "attack_light2", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_md1ol"), "attack_light3", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_bj30b"), "attack_finisher", "move", SubResource("AnimationNodeStateMachineTransition_jc3p3"), "move", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_2dvfe"), "attack_light1", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_giy8y"), "attack_light2", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_fdfoy"), "attack_light3", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_hhpqf"), "heavy_gapcloser", "move", SubResource("AnimationNodeStateMachineTransition_g5jhy"), "jump", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_holxr"), "jump_double", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_mx1m4"), "attack_air_light1", "attack_air_light2", SubResource("AnimationNodeStateMachineTransition_4gjji"), "attack_air_light1", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_6e8lb"), "attack_air_light2", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_2gdjj"), "attack_air_light2", "attack_air_light3", SubResource("AnimationNodeStateMachineTransition_u2ulf"), "attack_air_light3", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_sc3ue"), "dash", "move", SubResource("AnimationNodeStateMachineTransition_lxlsd"), "jump", "fall", SubResource("AnimationNodeStateMachineTransition_hax0n"), "jump_double", "fall", SubResource("AnimationNodeStateMachineTransition_t4otl"), "fall", "move", SubResource("AnimationNodeStateMachineTransition_j2b1d"), "jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_cs1tg"), "jump_double", "wall_slide", SubResource("AnimationNodeStateMachineTransition_ha2mi"), "fall", "wall_slide", SubResource("AnimationNodeStateMachineTransition_apa73"), "wall_slide", "wall_jump", SubResource("AnimationNodeStateMachineTransition_74r1k"), "wall_jump", "fall", SubResource("AnimationNodeStateMachineTransition_8svfe"), "attack_finisher", "fall", SubResource("AnimationNodeStateMachineTransition_2a3c5"), "attack_air_light2", "fall", SubResource("AnimationNodeStateMachineTransition_42b1b"), "attack_air_light3", "fall", SubResource("AnimationNodeStateMachineTransition_h7ic4"), "attack_air_light1", "fall", SubResource("AnimationNodeStateMachineTransition_au7lq"), "attack_launcher", "fall", SubResource("AnimationNodeStateMachineTransition_nubpm"), "attack_launcher", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_launch_air1"), "attack_launcher", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_launch_fin"), "fall", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_fall_air1"), "fall", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_fall_fin"), "jump", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_jump_fin"), "jump_double", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_djump_fin"), "attack_air_light1", "move", SubResource("AnimationNodeStateMachineTransition_air1_move"), "attack_air_light2", "move", SubResource("AnimationNodeStateMachineTransition_air2_move"), "attack_air_light3", "move", SubResource("AnimationNodeStateMachineTransition_air3_move")]
 graph_offset = Vector2(101.52366, -452.63736)
 
 [sub_resource type="Resource" id="Resource_4n1va"]
 script = ExtResource("30_wqfne")
 knockback_force_x = 100.0
 knockback_force_y = 0.0
+hitstop_duration = 0.035
+shake_intensity = 2.5
+shake_duration = 0.1
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_wnwbv"]
 script = ExtResource("30_wqfne")
 knockback_force_x = 100.0
 knockback_force_y = 0.0
+hitstop_duration = 0.035
+shake_intensity = 2.5
+shake_duration = 0.1
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_gl8cc"]
 script = ExtResource("30_wqfne")
 knockback_force_x = 50.0
+hitstop_duration = 0.05
+shake_intensity = 3.5
+shake_duration = 0.12
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_487ah"]
 script = ExtResource("30_wqfne")
 knockback_force_x = 150.0
 knockback_force_y = -50.0
+hitstop_duration = 0.1
+shake_intensity = 8.5
+shake_duration = 0.18
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_wqfne"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 40.0
-knockback_force_y = -400.0
-hitstun_duration = 0.25
+knockback_force_x = 45.0
+knockback_force_y = -325.0
+hitstun_duration = 0.35
 enemy_gravity_multiplier = 0.0
+is_launcher = true
+hitstop_duration = 0.085
+shake_intensity = 7.0
+shake_duration = 0.16
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_jc3p3"]
 script = ExtResource("30_wqfne")
+damage = 14.0
+knockback_force_x = 260.0
+knockback_force_y = -45.0
+hitstop_duration = 0.07
+shake_intensity = 5.5
+shake_duration = 0.14
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_hax0n"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 50.0
-knockback_force_y = -30.0
+knockback_force_x = 95.0
+knockback_force_y = -25.0
 enemy_gravity_multiplier = 0.0
+hitstop_duration = 0.035
+shake_intensity = 2.5
+shake_duration = 0.1
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_t4otl"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 50.0
-knockback_force_y = -50.0
+knockback_force_x = 110.0
+knockback_force_y = -30.0
 enemy_gravity_multiplier = 0.0
+hitstop_duration = 0.035
+shake_intensity = 2.5
+shake_duration = 0.1
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_j2b1d"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 50.0
-knockback_force_y = -45.0
+knockback_force_x = 105.0
+knockback_force_y = -35.0
 enemy_gravity_multiplier = 0.0
+hitstop_duration = 0.05
+shake_intensity = 3.5
+shake_duration = 0.12
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_cs1tg"]
 script = ExtResource("30_wqfne")
-knockback_force_x = 150.0
+knockback_force_x = 280.0
+knockback_force_y = -35.0
+hitstop_duration = 0.1
+shake_intensity = 8.5
+shake_duration = 0.18
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mwghr"]
@@ -1769,9 +1822,10 @@ position = Vector2(0, 20)
 target_position = Vector2(15, 0)
 
 [node name="FrontRayCast" type="RayCast2D" parent="." unique_id=14868072]
-position = Vector2(-4, 22)
-target_position = Vector2(13, 0)
-collision_mask = 69
+position = Vector2(0, 22)
+target_position = Vector2(96, 0)
+collision_mask = 68
+collide_with_areas = true
 
 [node name="CharacterStateMachine" type="Node" parent="." unique_id=741203166 node_paths=PackedStringArray("current_state", "animation_tree", "character")]
 script = ExtResource("13_jej6c")
@@ -1869,8 +1923,9 @@ script = ExtResource("11_a8ls1")
 return_state = NodePath("../Fall")
 air_light_attack1 = NodePath("../AirLightAttack1")
 air_finisher_attack = NodePath("../AirHeavyFinisher")
-x_launching_velocity = 20.0
-y_launching_velocity = -150.0
+x_launching_velocity = 35.0
+y_launching_velocity = -270.0
+modifier = 0.35
 attack_data = SubResource("Resource_wqfne")
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
 

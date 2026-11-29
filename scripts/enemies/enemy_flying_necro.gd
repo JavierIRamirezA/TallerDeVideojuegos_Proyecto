@@ -103,9 +103,9 @@ func shoot():
 			sfx.finished.connect(sfx.queue_free)
 			sfx.play()
 
-func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult: float = 1.0) -> void:
+func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult: float = 1.0) -> bool:
 	if is_dead:
-		return
+		return false
 		
 	current_health -= int(amount)
 	
@@ -124,18 +124,22 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 	if current_health <= 0:
 		is_dead = true
 		is_hit = false
-		if anim.sprite_frames and anim.sprite_frames.has_animation("death"):
-			anim.play("death")
 		attack_timer.stop()
 		if has_node("CollisionShape2D"):
 			$CollisionShape2D.set_deferred("disabled", true)
-		await anim.animation_finished
-		queue_free()
+		if anim.sprite_frames and anim.sprite_frames.has_animation("death"):
+			anim.play("death")
+		else:
+			queue_free()
 	else:
 		if anim.sprite_frames and anim.sprite_frames.has_animation("hit"):
 			anim.play("hit")
+	return true
 
 func _on_anim_finished():
+	if is_dead:
+		queue_free()
+		return
 	if anim.animation == "hit" and not is_dead:
 		is_hit = false # Finaliza el aturdimiento y devuelve el control a la IA
 		if player_ref:

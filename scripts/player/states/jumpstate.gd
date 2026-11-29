@@ -85,6 +85,12 @@ func state_process(delta: float):
 	if character.velocity.y >= 0:
 		character.lock_movement = false # Liberar bloqueo al empezar a caer libremente
 		next_state = fall_state
+		return
+
+	if InputBuffer.has_action("light_attack") and air_light_attack1:
+		next_state = air_light_attack1
+	elif InputBuffer.has_action("heavy_attack") and air_heavy_finisher:
+		next_state = air_heavy_finisher
 
 func state_input(event: InputEvent):
 	# Salto variable

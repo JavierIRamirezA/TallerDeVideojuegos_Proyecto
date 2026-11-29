@@ -27,6 +27,11 @@ func state_process(delta):
 			next_state = wall_slide_state
 			return
 
+	if InputBuffer.has_action("light_attack") and air_light_attack1:
+		next_state = air_light_attack1
+	elif InputBuffer.has_action("heavy_attack") and air_heavy_finisher:
+		next_state = air_heavy_finisher
+
 func state_input(event: InputEvent):
 	if event.is_action_pressed("jump") && !has_double_jumped:
 		character.gravity_mult = 1

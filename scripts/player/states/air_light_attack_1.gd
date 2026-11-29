@@ -17,15 +17,13 @@ var safety_timer: float = 0.0
 
 func on_enter():
 	character.direction_locked = true
+	character.lock_movement = true
 	playback.travel("attack_air_light1")
 	safety_timer = 0.6
-	
-	if character and character.has_node("AttackHitbox"):
-		var hitbox = character.get_node("AttackHitbox")
-		hitbox.current_attack = attack_data
-		hitbox.monitoring = true
+	begin_attack_hitbox(attack_data)
 	
 func state_process(delta: float):
+	character.apply_attack_braking(delta, 520.0, 22.0)
 	if character.is_on_floor():
 		character.gravity_mult = 1
 		next_state = ground_state
@@ -54,17 +52,16 @@ func alter_gravity(modifier: float):
 	character.gravity_mult = modifier
 	
 func alter_velocity(new_velocity_x: float, new_velocity_y: float):
-	character.velocity.x = new_velocity_x
-	character.velocity.y = new_velocity_y
+	var vel: Vector2 = character.compute_air_tracking_velocity(character.facing_direction, new_velocity_x, new_velocity_y)
+	character.velocity.x = vel.x
+	character.velocity.y = vel.y
 	
 func on_exit():
 	character.direction_locked = false
+	character.lock_movement = false
 	set_cancel_window("all", false)
 	
 	if next_state and next_state.has_method("on_enter") and ground_state and next_state == ground_state:
 		playback.travel("move")
 	
-	if character and character.has_node("AttackHitbox"):
-		var hitbox = character.get_node("AttackHitbox")
-		hitbox.current_attack = null
-		hitbox.monitoring = false
+	end_attack_hitbox()

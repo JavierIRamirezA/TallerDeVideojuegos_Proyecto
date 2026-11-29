@@ -73,4 +73,4 @@ func _activar_musica_y_jefe(player: Node2D) -> void:
 	if not boss_node:
 		boss_node = get_tree().get_first_node_in_group("boss") as Node2D
 	if boss_node and boss_node.has_method("activar_boss"):
-		boss_node.activar_boss(player, float(x_inicio), float(x_inicio + 512))
+		boss_node.activar_boss(player, float(x_inicio), float(x_inicio + 512), float(y_inicio))

@@ -21,13 +21,10 @@ func on_enter():
 	playback.travel("attack_air_light2")
 	character.lock_movement = true
 	safety_timer = 0.6
-	
-	if character and character.has_node("AttackHitbox"):
-		var hitbox = character.get_node("AttackHitbox")
-		hitbox.current_attack = attack_data
-		hitbox.monitoring = true
+	begin_attack_hitbox(attack_data)
 
 func state_process(delta: float):
+	character.apply_attack_braking(delta, 520.0, 22.0)
 	if character.is_on_floor():
 		character.gravity_mult = 1
 		next_state = ground_state
@@ -56,35 +53,14 @@ func alter_gravity(modifier: float):
 	character.gravity_mult = modifier
 	
 func alter_velocity(new_velocity_x: float, new_velocity_y: float):
-	var dir = -1 if character.sprite.flip_h else 1
-	var final_velocity_x = new_velocity_x
-	
-	if character and character.has_node("FrontRayCast"):
-		var ray = character.get_node("FrontRayCast")
-		ray.target_position.x = abs(ray.target_position.x) * dir
-		ray.force_raycast_update()
-		
-		if ray.is_colliding():
-			var origin = ray.global_position.x
-			var collision_point = ray.get_collision_point().x
-			var distance = abs(collision_point - origin)
-			
-			# Si el enemigo está pegado (< 15px), recortamos el avance aéreo a un valor mínimo seguro
-			if distance < 15.0:
-				final_velocity_x = target_vel
-			else:
-				# Si hay espacio, permitimos un deslízate progresivo adaptado a la distancia disponible
-				final_velocity_x = clamp(distance * 3.0, 60.0, new_velocity_x)
-			
-	character.velocity.x = final_velocity_x * dir
-	character.velocity.y = new_velocity_y
+	var vel: Vector2 = character.compute_air_tracking_velocity(character.facing_direction, new_velocity_x, new_velocity_y)
+	character.velocity.x = vel.x
+	character.velocity.y = vel.y
 
 func on_exit():
 	set_cancel_window("all", false)
 	character.direction_locked = false
 	character.lock_movement = false
-	
-	if character and character.has_node("AttackHitbox"):
-		var hitbox = character.get_node("AttackHitbox")
-		hitbox.current_attack = null
-		hitbox.monitoring = false
+	if ground_state and next_state == ground_state:
+		playback.travel("move")
+	end_attack_hitbox()

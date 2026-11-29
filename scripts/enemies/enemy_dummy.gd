@@ -16,7 +16,7 @@ func _ready() -> void:
 	
 	float_timer = Timer.new()
 	float_timer.one_shot = true
-	float_timer.wait_time = 0.125
+	float_timer.wait_time = 0.28
 	float_timer.timeout.connect(_on_float_timer_timeout)
 	add_child(float_timer)
 
@@ -38,7 +38,9 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-func take_damage(amount: float, knockback_vector: Vector2, new_gravity_mult: float = 1.0) -> void:
+func take_damage(amount: float, knockback_vector: Vector2, new_gravity_mult: float = 1.0) -> bool:
+	if current_health <= 0.0:
+		return false
 	current_health -= amount
 	print("Enemigo RECIBIÓ gravedad: ", new_gravity_mult)
 	
@@ -57,6 +59,7 @@ func take_damage(amount: float, knockback_vector: Vector2, new_gravity_mult: flo
 	
 	if current_health <= 0:
 		die()
+	return true
 
 func _on_float_timer_timeout() -> void:
 	gravity_multiplier = 1.0

@@ -163,7 +163,96 @@ func update_facing():
 		attack_hitbox.scale.x = facing_direction
 		
 	if front_ray_cast:
+		front_ray_cast.position.x = abs(front_ray_cast.position.x) * facing_direction
 		front_ray_cast.target_position.x = abs(front_ray_cast.target_position.x) * facing_direction
+
+func find_tracking_target(max_range_x: float = 105.0, max_range_y: float = 64.0) -> Dictionary:
+	if not is_inside_tree():
+		return {"found": false}
+	var sx := maxf(absf(global_scale.x), 0.1)
+	var sy := maxf(absf(global_scale.y), 0.1)
+	var dir := facing_direction
+	var origin := global_position + Vector2(0.0, 26.0 * sy)
+	var best_dist := INF
+	var best_result := {"found": false}
+	var space_state := get_world_2d().direct_space_state if get_world_2d() else null
+
+	for node in get_tree().get_nodes_in_group("enemy_hurtbox"):
+		if not (node is Area2D) or not is_instance_valid(node):
+			continue
+		if node.has_method("esta_objetivo_activo") and not node.esta_objetivo_activo():
+			continue
+		var col := node.get_node_or_null("CollisionShape2D") as Node2D
+		var target_pos: Vector2 = col.global_position if col else (node as Node2D).global_position
+		var dx := (target_pos.x - origin.x) * dir
+		var dy := target_pos.y - origin.y
+		if dx < -10.0 * sx or dx > max_range_x * sx or absf(dy) > max_range_y * sy:
+			continue
+		if space_state:
+			var query := PhysicsRayQueryParameters2D.create(origin, target_pos, 1)
+			var wall_hit := space_state.intersect_ray(query)
+			if not wall_hit.is_empty():
+				continue
+		var dist := maxf(dx, 0.0) + absf(dy) * 0.5
+		if dist < best_dist:
+			best_dist = dist
+			best_result = {
+				"found": true,
+				"hurtbox": node,
+				"dx": dx,
+				"dy": dy,
+				"pos": target_pos,
+				"scale_x": sx,
+				"scale_y": sy
+			}
+	return best_result
+
+func compute_tracking_velocity_x(
+	dir: float,
+	ideal_stop_dist: float = 24.0,
+	whiff_vel: float = 55.0,
+	min_track_vel: float = 70.0,
+	max_track_vel: float = 220.0,
+	max_range_x: float = 105.0,
+	max_range_y: float = 54.0
+) -> float:
+	var sx := maxf(absf(global_scale.x), 0.1)
+	var target := find_tracking_target(max_range_x, max_range_y)
+	if not target.get("found", false):
+		return whiff_vel * sx * dir
+	var gap := maxf(float(target["dx"]) - ideal_stop_dist * sx, 0.0)
+	if gap <= 2.0 * sx:
+		return 15.0 * sx * dir
+	return clampf(gap * 6.5, min_track_vel * sx, max_track_vel * sx) * dir
+
+func compute_air_tracking_velocity(
+	dir: float,
+	default_vx: float,
+	default_vy: float,
+	ideal_stop_dist: float = 24.0,
+	max_range_x: float = 115.0,
+	max_range_y: float = 95.0
+) -> Vector2:
+	var sx := maxf(absf(global_scale.x), 0.1)
+	var sy := maxf(absf(global_scale.y), 0.1)
+	var target := find_tracking_target(max_range_x, max_range_y)
+	if not target.get("found", false):
+		return Vector2(default_vx * sx * dir, default_vy * sy)
+	var gap := maxf(float(target["dx"]) - ideal_stop_dist * sx, 0.0)
+	var vx: float = 12.0 * sx * dir if gap <= 2.0 * sx else clampf(gap * 6.0, maxf(default_vx, 75.0) * sx, 220.0 * sx) * dir
+	var dy: float = float(target["dy"])
+	var vy := default_vy * sy
+	if absf(dy) > 6.0 * sy:
+		vy = clampf(dy * 5.0, -220.0 * sy, 130.0 * sy)
+	return Vector2(vx, vy)
+
+func apply_attack_braking(delta: float, decel: float = 750.0, stop_dist: float = 22.0) -> void:
+	var sx := maxf(absf(global_scale.x), 0.1)
+	var effective_decel := decel * sx
+	var target := find_tracking_target(stop_dist + 16.0, 60.0)
+	if target.get("found", false) and float(target["dx"]) <= stop_dist * sx:
+		effective_decel *= 2.8
+	velocity.x = move_toward(velocity.x, 0.0, effective_decel * delta)
 
 func is_touching_wall() -> float:
 	if wall_ray_right and wall_ray_right.is_colliding():
@@ -184,6 +273,13 @@ func _on_damage_accepted() -> void:
 		
 	# Forzamos la interrupción al estado Hurt de manera limpia
 	play_sfx("res://SFX/impactPlate_medium_000.ogg", randf_range(0.9, 1.05), -2.0)
+	var hit_dir := signf(global_position.x - last_attacker_position.x)
+	if hit_dir == 0.0:
+		hit_dir = -facing_direction
+	HitFeedback.trigger_hitstop(0.06, 0.05)
+	HitFeedback.trigger_shake(5.5, 0.16, Vector2(hit_dir, 0.0))
+	if get_tree() and get_tree().current_scene:
+		HitFeedback.spawn_hit_spark(get_tree().current_scene, global_position + Vector2(0.0, 20.0), hit_dir, true)
 	if state_machine:
 		state_machine.force_interrupt("Hurt")
 		print("¡Entrando al estado Hurt con éxito!")

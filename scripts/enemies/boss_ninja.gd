@@ -8,6 +8,8 @@ extends EnemyBase
 @export var arena_center_x: float = 3328.0
 @export var arena_min_x: float = 3104.0
 @export var arena_max_x: float = 3552.0
+var arena_top_y: float = 0.0
+var arena_floor_y: float = 250.0
 @export var slash_scene: PackedScene # Proyectil de corte
 @export var screen_cut_scene: PackedScene # Proyectil del desperation
 @export var activo: bool = false
@@ -15,7 +17,7 @@ extends EnemyBase
 
 # --- SISTEMA ANTI-COMBO E INVULNERABILIDAD ---
 @export_group("Anti-Combo")
-@export var max_hits_before_invuln: int = 5 # Golpes seguidos antes de activar escudo/escape
+@export var max_hits_before_invuln: int = 12 # Golpes seguidos antes de activar escudo/escape
 @export var max_damage_before_invuln: float = 85.0 # Daño seguido antes de activar invulnerabilidad
 @export var invuln_duration: float = 5.0 # Segundos de invulnerabilidad
 @export var combo_reset_delay: float = 2.2 # Tiempo sin recibir golpes para reiniciar contador
@@ -52,6 +54,8 @@ var hurt_stun_timer: float = 0.0
 
 func _ready():
 	max_health = boss_max_health
+	arena_floor_y = global_position.y
+	arena_top_y = maxf(0.0, arena_floor_y - 250.0)
 	super._ready()
 	
 	add_to_group("boss")
@@ -222,6 +226,11 @@ func _physics_process(delta):
 
 	_actualizar_sincronizacion_hitbox()
 	move_and_slide()
+	if activo:
+		global_position.x = clampf(global_position.x, arena_min_x, arena_max_x)
+		if global_position.y < arena_top_y + 24.0:
+			global_position.y = arena_top_y + 24.0
+			velocity.y = maxf(velocity.y, 0.0)
 
 func _actualizar_sincronizacion_hitbox() -> void:
 	if not hitbox_col:
@@ -432,9 +441,10 @@ func start_teleport(type: String, mid_combo: bool = false):
 	
 	if type == "retreat":
 		teleport_target_pos.x = arena_max_x - 40.0 if global_position.x < arena_center_x else arena_min_x + 40.0
-		teleport_target_pos.y = global_position.y
+		teleport_target_pos.y = arena_floor_y
 		
-	teleport_target_pos.x = clamp(teleport_target_pos.x, arena_min_x, arena_max_x)
+	teleport_target_pos.x = clampf(teleport_target_pos.x, arena_min_x + 12.0, arena_max_x - 12.0)
+	teleport_target_pos.y = clampf(teleport_target_pos.y, arena_top_y + 48.0, arena_floor_y)
 	next_state_after_teleport = State.COMBO if mid_combo else State.IDLE
 
 # --- DESPERATION MOVE ---
@@ -446,7 +456,8 @@ func trigger_desperation():
 	hitbox_col.set_deferred("disabled", true)
 	activate_invulnerability(6.0)
 	
-	global_position = Vector2(arena_center_x, global_position.y - 140)
+	var hover_y := clampf(arena_floor_y - 140.0, arena_top_y + 64.0, arena_floor_y - 60.0)
+	global_position = Vector2(arena_center_x, hover_y)
 	velocity = Vector2.ZERO
 	if anim_tree and not anim_tree.active:
 		anim_tree.active = true
@@ -496,10 +507,10 @@ func _on_sword_hit(body):
 	if body.is_in_group("player") and body.has_method("take_damage"):
 		body.take_damage(20)
 
-func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult: float = 1.0) -> void:
+func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult: float = 1.0) -> bool:
 	# Ignorar daño si está invulnerable, teletransportándose, en ultimate o muerto
 	if is_invulnerable or current_state in [State.TELEPORT_OUT, State.TELEPORT_IN, State.DESPERATION, State.DEAD]:
-		return
+		return false
 		
 	current_health = max(0, current_health - int(amount))
 	
@@ -537,7 +548,7 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 	# Fase Desperation al bajar del 30% de vida
 	if current_health <= (max_health * 0.3) and not desperation_triggered and current_health > 0:
 		trigger_desperation()
-		return
+		return true
 		
 	if current_health <= 0:
 		_ejecutar_muerte()
@@ -559,6 +570,7 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 			anim_tree.active = true
 		playback.start("hurt", true)
 		anim_tree.advance(0.0)
+	return true
 	
 func _ejecutar_muerte() -> void:
 	get_tree().call_group("luz_boss", "restaurar_luz")
@@ -608,11 +620,15 @@ func _ejecutar_muerte() -> void:
 		queue_free()
 
 # --- DETECCIÓN Y ACTIVACIÓN DEL JEFE ---
-func activar_boss(p_ref: Node2D = null, x_min: float = -1.0, x_max: float = -1.0) -> void:
+func activar_boss(p_ref: Node2D = null, x_min: float = -1.0, x_max: float = -1.0, y_min: float = -1.0) -> void:
 	if x_min > 0 and x_max > 0:
 		arena_min_x = x_min + 32.0
 		arena_max_x = x_max - 32.0
 		arena_center_x = (x_min + x_max) * 0.5
+	if y_min >= 0.0:
+		arena_top_y = y_min
+	if is_on_floor():
+		arena_floor_y = global_position.y
 
 	activo = true
 	if boss_hud:

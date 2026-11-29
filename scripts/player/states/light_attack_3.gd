@@ -16,40 +16,23 @@ var horizontal_input: float
 var safety_timer: float = 0.0
 
 func on_enter():
+	var input_axis := Input.get_axis("left", "right")
+	if input_axis != 0.0:
+		character.sprite.flip_h = input_axis < 0.0
+		character.update_facing()
+
 	character.lock_movement = true
-	var dir = -1 if character.sprite.flip_h else 1
-	
-	# --- IMPULSO INCREMENTADO PARA FINALIZADOR ---
-	var base_velocity = 50.0 # Subido de 185 a 220 para mayor alcance
-	var target_vel_x = base_velocity
-	
-	if character and character.has_node("FrontRayCast"):
-		var ray = character.get_node("FrontRayCast")
-		ray.target_position.x = abs(ray.target_position.x) * dir
-		ray.force_raycast_update()
-		
-		if ray.is_colliding():
-			var origin = ray.global_position.x
-			var collision_point = ray.get_collision_point().x
-			var distance = abs(collision_point - origin)
-			
-			# Subimos la velocidad mínima de cierre a 75 para que nunca se quede corto en corto
-			if distance < 15.0:
-				target_vel_x = target_vel
-			else:
-				target_vel_x = clamp(distance * 5.0, 110.0, base_velocity)
-			
-	character.velocity.x = target_vel_x * dir
 	character.direction_locked = true
+	var dir: float = character.facing_direction
+	character.velocity.x = character.compute_tracking_velocity_x(dir, 24.0, 65.0, 90.0, 235.0, 115.0, 64.0)
+
 	playback.travel("attack_light3")
 	safety_timer = 0.7
-	
-	if character and character.has_node("AttackHitbox"):
-		var hitbox = character.get_node("AttackHitbox")
-		hitbox.current_attack = attack_data
-		hitbox.monitoring = true
+	begin_attack_hitbox(attack_data)
 	
 func state_process(delta: float):
+	character.apply_attack_braking(delta, 680.0, 22.0)
+
 	safety_timer -= delta
 	if safety_timer <= 0:
 		next_state = return_state
@@ -58,15 +41,7 @@ func state_process(delta: float):
 
 	if can_combo_cancel:
 		if InputBuffer.has_action("heavy_attack"):
-			vertical_input = Input.get_axis("up", "down")
-			horizontal_input = Input.get_axis("left", "right")
-		
-			if vertical_input < 0:
-				next_state = heavy_launcher
-			elif horizontal_input != 0 and horizontal_input == character.facing_direction:
-				next_state = heavy_gapcloser
-			else:
-				next_state = heavy_finisher
+			next_state = resolve_heavy_ground_branch(heavy_launcher, heavy_gapcloser, heavy_finisher)
 
 func _on_animation_tree_animation_finished(anim_name: StringName):
 	if(anim_name == "attack_light3"):
@@ -77,8 +52,4 @@ func on_exit():
 	character.lock_movement = false
 	character.direction_locked = false
 	set_cancel_window("all", false)
-	
-	if character and character.has_node("AttackHitbox"):
-		var hitbox = character.get_node("AttackHitbox")
-		hitbox.current_attack = null
-		hitbox.monitoring = false
+	end_attack_hitbox()

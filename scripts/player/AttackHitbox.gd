@@ -49,11 +49,22 @@ func _disparar_whiff_si_falla(token: int, ruta: String, pitch: float, vol_db: fl
 	if owner and owner.has_method("play_swing_sfx"):
 		owner.play_swing_sfx(ruta, pitch, vol_db)
 
-func enable_hitbox() -> void:
+func enable_hitbox(attack: AttackData = null) -> void:
+	if attack != null:
+		current_attack = attack
+	hit_registered = false
+	if collision_shape:
+		collision_shape.disabled = true
+	_was_shape_active = false
 	monitoring = true
 
 func disable_hitbox() -> void:
 	monitoring = false
+	if collision_shape:
+		collision_shape.disabled = true
+	_was_shape_active = false
+	current_attack = null
+	limpiar_whiff()
 
 func _on_area_entered(area: Area2D) -> void:
 	if not monitoring:

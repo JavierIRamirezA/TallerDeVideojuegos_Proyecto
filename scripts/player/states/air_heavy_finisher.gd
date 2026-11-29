@@ -11,12 +11,17 @@ class_name AirHeavyFinisher
 @export var damage_per_combo: float = 6.0
 
 var active_attack_data: AttackData
+var safety_timer: float = 0.0
+var windup_track_timer: float = 0.0
 
 func on_enter():
 	character.direction_locked = true
+	character.lock_movement = true
 	playback.travel("attack_finisher")
 	character.velocity.y = 10
 	character.gravity_mult = modifier
+	safety_timer = 0.85
+	windup_track_timer = 0.36
 	
 	if attack_data:
 		active_attack_data = attack_data.duplicate()
@@ -26,11 +31,29 @@ func on_enter():
 			current_combo = character.combo_count
 			
 		active_attack_data.damage = base_damage + (current_combo * damage_per_combo)
+		active_attack_data.hitstop_duration += minf(current_combo * 0.008, 0.04)
+		active_attack_data.shake_intensity += minf(current_combo * 0.6, 3.5)
 		print("¡Finisher Aéreo! Daño escalado a: ", active_attack_data.damage)
 	
-	if character and character.has_node("AttackHitbox"):
-		var hitbox = character.get_node("AttackHitbox")
-		hitbox.current_attack = active_attack_data
+	begin_attack_hitbox(active_attack_data)
+
+func state_process(delta: float):
+	if windup_track_timer > 0.0:
+		windup_track_timer -= delta
+		var desired: Vector2 = character.compute_air_tracking_velocity(character.facing_direction, 0.0, 0.0, 22.0, 165.0, 115.0)
+		character.velocity.x = move_toward(character.velocity.x, desired.x, 1400.0 * delta)
+		character.velocity.y = move_toward(character.velocity.y, desired.y, 900.0 * delta)
+	else:
+		character.apply_attack_braking(delta, 520.0, 22.0)
+	if character.is_on_floor():
+		character.gravity_mult = 1.0
+		next_state = return_state
+		return
+	safety_timer -= delta
+	if safety_timer <= 0.0:
+		character.gravity_mult = 1.0
+		next_state = return_state
+		playback.travel(return_animation_node)
 	
 func _on_animation_tree_animation_finished(anim_name: StringName):
 	if(anim_name == "attack_finisher"):
@@ -38,16 +61,22 @@ func _on_animation_tree_animation_finished(anim_name: StringName):
 		next_state = return_state
 		playback.travel(return_animation_node)
 		
-func alter_gravity(modifier: float):
-	character.gravity_mult = modifier
+func alter_gravity(new_modifier: float):
+	if character and character.state_machine and character.state_machine.current_state == self:
+		character.gravity_mult = new_modifier
 	
 func alter_velocity(new_velocity_x: float, new_velocity_y: float):
-	character.velocity.x = new_velocity_x
-	character.velocity.y = new_velocity_y
+	if character and character.state_machine and character.state_machine.current_state == self:
+		var vel: Vector2 = character.compute_air_tracking_velocity(character.facing_direction, new_velocity_x, new_velocity_y, 22.0, 165.0, 115.0)
+		character.velocity.x = vel.x
+		character.velocity.y = vel.y
 		
 func on_exit():
 	set_cancel_window("all", false)
+	character.gravity_mult = 1.0
+	character.lock_movement = false
 	character.direction_locked = false
+	end_attack_hitbox()
 	
 	if character and character.has_method("reset_combo"):
 		character.reset_combo()
