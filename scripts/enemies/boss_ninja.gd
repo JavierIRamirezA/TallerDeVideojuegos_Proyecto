@@ -267,7 +267,7 @@ func _configurar_estilo_barra_vida() -> void:
 	
 	var bar_box = health_bar.get_parent() as Control
 	var pixel_font: Font = null
-	var font_path := "res://Fuentes/PressStart2P - Regular.ttf"
+	var font_path := "res://Fuentes/PressStart2P-Regular.ttf"
 	if ResourceLoader.exists(font_path):
 		pixel_font = load(font_path) as Font
 	
@@ -598,7 +598,8 @@ func trigger_desperation():
 		t_mat.set_shader_parameter("top_color", Color(1.0, 0.85, 0.25, 1.0))
 		t_mat.set_shader_parameter("bottom_color", Color(0.92, 0.12, 0.18, 1.0))
 	
-	global_position = Vector2(arena_center_x, global_position.y - 140)
+	var hover_y := clampf(arena_floor_y - 140.0, arena_top_y + 64.0, arena_floor_y - 60.0)
+	global_position = Vector2(arena_center_x, hover_y)
 	velocity = Vector2.ZERO
 	if anim_tree and not anim_tree.active:
 		anim_tree.active = true
@@ -678,7 +679,7 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 		
 	if current_health <= 0:
 		_ejecutar_muerte()
-		return
+		return true
 	
 	if combo_limit_reached:
 		# Reinicia contadores y activa invulnerabilidad con hiper-armadura
@@ -706,7 +707,7 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 			start_jump_attack()
 		else:
 			start_combo()
-		return
+		return true
 	
 	# Si aún no llega al límite del combo, aplica knockback normal y estado HURT
 	if knockback != Vector2.ZERO:
@@ -720,16 +721,17 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 	if gravity_mult < 1.0:
 		float_timer.start()
 	else:
-		# Siempre es interrumpible (sin super armadura); el anti-combo sigue controlando el escape
-		current_state = State.HURT
-		hurt_stun_timer = 0.35
-		combo_timer.stop()
-		hitbox_col.disabled = true
-		hitbox_col.set_deferred("disabled", true)
-		if anim_tree and not anim_tree.active:
-			anim_tree.active = true
-		playback.start("hurt", true)
-		anim_tree.advance(0.0)
+		float_timer.stop()
+	
+	# Siempre es interrumpible (sin super armadura); el anti-combo sigue controlando el escape
+	current_state = State.HURT
+	hurt_stun_timer = 0.35
+	combo_timer.stop()
+	hitbox_col.set_deferred("disabled", true)
+	if anim_tree and not anim_tree.active:
+		anim_tree.active = true
+	playback.start("hurt", true)
+	anim_tree.advance(0.0)
 	return true
 	
 func _ejecutar_muerte() -> void:

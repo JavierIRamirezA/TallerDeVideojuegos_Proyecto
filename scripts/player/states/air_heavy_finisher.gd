@@ -78,5 +78,5 @@ func on_exit():
 	character.direction_locked = false
 	end_attack_hitbox()
 	
-	if character and character.has_method("reset_combo"):
+	if character and character.has_method("reset_combo") and not character.get("is_finisher_state"):
 		character.reset_combo()

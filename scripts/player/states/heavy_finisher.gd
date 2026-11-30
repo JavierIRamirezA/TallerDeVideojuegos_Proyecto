@@ -53,6 +53,6 @@ func on_exit():
 	set_cancel_window("all", false)
 	end_attack_hitbox()
 	
-	# Reiniciamos el combo al terminar el finisher
-	if character and character.has_method("reset_combo"):
+	# Reiniciamos el combo al terminar el finisher (salvo si el HUD está mostrando FINISH!)
+	if character and character.has_method("reset_combo") and not character.get("is_finisher_state"):
 		character.reset_combo()
