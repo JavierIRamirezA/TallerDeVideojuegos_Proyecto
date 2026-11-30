@@ -501,7 +501,11 @@ func start_jump_attack():
 	current_state = State.JUMP_ATTACK
 	if hitbox_col:
 		hitbox_col.disabled = false
-	velocity.y = -500.0
+	var jump_vy: float = -450.0
+	if player_ref:
+		var height_diff := maxf(global_position.y - player_ref.global_position.y, 0.0)
+		jump_vy = clampf(-340.0 - height_diff * 2.2, -620.0, -340.0)
+	velocity.y = jump_vy
 	if anim_tree and not anim_tree.active:
 		anim_tree.active = true
 	playback.start("attack2", true)

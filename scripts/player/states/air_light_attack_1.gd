@@ -84,6 +84,7 @@ func alter_velocity(new_velocity_x: float, new_velocity_y: float):
 	
 func on_exit():
 	_en_recuperacion = false
+	character.gravity_mult = 1.0
 	character.direction_locked = false
 	character.lock_movement = false
 	set_cancel_window("all", false)

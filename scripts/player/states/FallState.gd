@@ -11,6 +11,7 @@ class_name FallState
 var has_double_jumped: bool = false
 
 func on_enter():
+	character.gravity_mult = 1.0
 	playback.travel("fall")
 	
 func state_process(delta):
