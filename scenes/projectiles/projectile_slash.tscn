@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cy8efpidhjtap"]
+
+[ext_resource type="Script" uid="uid://c4n275fksrj75" path="res://scripts/projectiles/projectile_slash.gd" id="1_8obsd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j5c2p"]
+size = Vector2(22, 92)
+
+[node name="Area2D" type="Area2D" unique_id=760179375 groups=["hitbox", "proyectil_enemigo"]]
+collision_layer = 32
+collision_mask = 22
+script = ExtResource("1_8obsd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=8797696]
+position = Vector2(0, -38)
+shape = SubResource("RectangleShape2D_j5c2p")

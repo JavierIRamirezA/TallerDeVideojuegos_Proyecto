@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://c6l2u03m0idse"]
 
-[ext_resource type="Script" uid="uid://bwvi1bvvx3ijm" path="res://scripts/LevelGenerator.gd" id="2_d7wnr"]
-[ext_resource type="PackedScene" uid="uid://ccef7mi05ao6w" path="res://scenes/player.tscn" id="3_d7wnr"]
-[ext_resource type="PackedScene" uid="uid://dmgukvm2jm6qo" path="res://scenes/enemy_flying_necro.tscn" id="4_7hpti"]
+[ext_resource type="Script" uid="uid://bwvi1bvvx3ijm" path="res://scripts/world/LevelGenerator.gd" id="2_d7wnr"]
+[ext_resource type="PackedScene" uid="uid://ccef7mi05ao6w" path="res://scenes/player/player.tscn" id="3_d7wnr"]
+[ext_resource type="PackedScene" uid="uid://dmgukvm2jm6qo" path="res://scenes/enemies/enemy_flying_necro.tscn" id="4_7hpti"]
 
 [node name="Node2D" type="Node2D" unique_id=1489848565]
 
