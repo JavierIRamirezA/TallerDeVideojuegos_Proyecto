@@ -21,8 +21,11 @@ var last_attacker_position: Vector2 = Vector2.ZERO
 
 # --- CONTADOR DE COMBO Y TEMPORIZADOR ---
 var combo_count: int = 0
-@export var combo_timeout: float = 2.5   
+@export var combo_timeout: float = 2.5
 var combo_timer: float = 0.0
+var is_finisher_state: bool = false
+var ultimo_input_heavy: bool = false
+var _finisher_frame: int = -1
 var step_timer: float = 0.0
 const STEP_INTERVAL: float = 0.28
 const SFX_PASOS: Array[String] = [
@@ -34,6 +37,7 @@ const SFX_PASOS: Array[String] = [
 ]
 
 signal combo_updated(count: int, time_left: float)
+signal combo_finished(final_count: int)
 
 func play_sfx(ruta: String, pitch: float = 1.0, vol_db: float = -4.0) -> void:
 	if not ResourceLoader.exists(ruta):
@@ -49,16 +53,43 @@ func play_sfx(ruta: String, pitch: float = 1.0, vol_db: float = -4.0) -> void:
 	sfx.play()
 
 func add_combo():
+	if _finisher_frame == Engine.get_process_frames():
+		return
+	
+	# Si el combo anterior ya había terminado en FINISH!, empezar una cadena nueva desde 0
+	if is_finisher_state:
+		combo_count = 0
+		is_finisher_state = false
+	
+	# Solo si se presionó heavy_attack (tecla I) con un combo ya activo (>= 1) se dispara FINISH!
+	if ultimo_input_heavy and combo_count >= 1:
+		trigger_finisher_combo()
+		return
+	
+	ultimo_input_heavy = false
 	combo_count += 1
-	combo_timer = combo_timeout  
+	combo_timer = combo_timeout
 	emit_signal("combo_updated", combo_count, combo_timer)
-	print("Combo actual: ", combo_count)
+
+func trigger_finisher_combo():
+	if _finisher_frame == Engine.get_process_frames():
+		return
+	if is_finisher_state:
+		return
+	
+	_finisher_frame = Engine.get_process_frames()
+	ultimo_input_heavy = false
+	combo_count += 1
+	is_finisher_state = true
+	combo_timer = 2.8
+	emit_signal("combo_finished", combo_count)
 
 func reset_combo():
 	combo_count = 0
 	combo_timer = 0.0
+	is_finisher_state = false
+	ultimo_input_heavy = false
 	emit_signal("combo_updated", combo_count, combo_timer)
-	print("¡Combo expirado o finalizado!")
 # -----------------------------------------
 
 var facing_direction: float:
@@ -70,7 +101,6 @@ func _ready():
 	health.died.connect(_on_player_died)
 	health.health_changed.connect(_on_health_changed)
 	
-	# --- CONEXIÓN DE LA SEÑAL DE DAÑO ACEPTADO ---
 	if health.has_signal("damage_accepted"):
 		health.damage_accepted.connect(_on_damage_accepted)
 	
@@ -80,8 +110,10 @@ func _ready():
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("light_attack"):
+		ultimo_input_heavy = false
 		InputBuffer.buffer_action("light_attack")
 	elif event.is_action_pressed("heavy_attack"):
+		ultimo_input_heavy = true
 		InputBuffer.buffer_action("heavy_attack")
 
 func _physics_process(delta: float) -> void:
@@ -89,7 +121,7 @@ func _physics_process(delta: float) -> void:
 		combo_timer -= delta
 		if combo_timer <= 0:
 			reset_combo()
-		else:
+		elif not is_finisher_state:
 			emit_signal("combo_updated", combo_count, combo_timer)
 
 	if not is_on_floor():
@@ -121,7 +153,6 @@ func _physics_process(delta: float) -> void:
 	update_animation_parameters()
 	update_facing()
 	
-	# Sonido de pasos al caminar/correr en el suelo
 	if is_on_floor() and not lock_movement and abs(velocity.x) > 25.0 and state_machine and state_machine.current_state and state_machine.current_state.name == "Ground":
 		step_timer -= delta
 		if step_timer <= 0.0:
@@ -152,22 +183,17 @@ func is_touching_wall() -> float:
 	elif wall_ray_left and wall_ray_left.is_colliding():
 		return -1.0
 	return 0.0
-	
-# --- GESTIÓN DE DAÑO, IFRAMES Y MUERTE ---
 
 func _on_damage_accepted() -> void:
 	if (state_machine and state_machine.current_state.name == "Dead") or (health and health.current_health <= 0):
 		return
 
-	# Apagamos la hitbox de ataque para cancelar el combo ofensivo al recibir daño
 	if attack_hitbox:
 		attack_hitbox.monitoring = false
 		
-	# Forzamos la interrupción al estado Hurt de manera limpia
 	play_sfx("res://SFX/impactPlate_medium_000.ogg", randf_range(0.9, 1.05), -2.0)
 	if state_machine:
 		state_machine.force_interrupt("Hurt")
-		print("¡Entrando al estado Hurt con éxito!")
 
 func _on_health_changed(current: int, max_h: int) -> void:
 	pass

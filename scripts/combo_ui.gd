@@ -7,7 +7,11 @@ extends Control
 const BORDER_PX := 2
 
 var ultimo_combo: int = 0
+var en_finisher: bool = false
 var punch_tween: Tween
+var shake_tween: Tween
+var container_base_pos: Vector2 = Vector2.ZERO
+var base_pos_registrada: bool = false
 var grad_material: ShaderMaterial
 var bar_gradient: Gradient
 
@@ -33,7 +37,6 @@ func _configurar_barra_pixel() -> void:
 	combo_progress.custom_minimum_size = Vector2(185, 12)
 	combo_progress.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	
-	# Contorno negro puro + sombra desplazada arcade idéntica al texto COMBO
 	var bg_style := StyleBoxFlat.new()
 	bg_style.bg_color = Color(0.05, 0.05, 0.08, 0.55)
 	bg_style.border_color = Color(0.0, 0.0, 0.0, 1.0)
@@ -76,22 +79,54 @@ func setup(p: CharacterBody2D) -> void:
 		return
 	if not player.combo_updated.is_connected(_on_combo_updated):
 		player.combo_updated.connect(_on_combo_updated)
+	if player.has_signal("combo_finished") and not player.combo_finished.is_connected(_on_combo_finished):
+		player.combo_finished.connect(_on_combo_finished)
 	if "combo_timeout" in player:
 		combo_progress.max_value = player.combo_timeout
 
+func _asegurar_posicion_base() -> void:
+	if not base_pos_registrada:
+		container_base_pos = position
+		base_pos_registrada = true
+
 func _on_combo_updated(count: int, time_left: float) -> void:
 	if count > 0:
+		_asegurar_posicion_base()
+		en_finisher = false
 		visible = true
+		combo_progress.visible = true
 		combo_progress.value = time_left
 		
 		if count != ultimo_combo:
 			ultimo_combo = count
 			combo_label.text = "[b][font_size=16]COMBO [/font_size][font_size=34]X%d![/font_size][/b]" % count
 			_aplicar_degradado_rango(count)
-			_animar_golpe_arcade()
+			_animar_golpe_arcade(1.4)
+			_sacudir_conjunto(4.5, 0.028)
 	else:
 		ultimo_combo = 0
+		en_finisher = false
+		if base_pos_registrada:
+			position = container_base_pos
 		visible = false
+
+func _on_combo_finished(final_count: int) -> void:
+	_asegurar_posicion_base()
+	en_finisher = true
+	ultimo_combo = final_count
+	visible = true
+	combo_progress.visible = false
+	
+	combo_label.text = "[b][font_size=13]COMBO X%d[/font_size]\n[font_size=30]FINISH![/font_size][/b]" % final_count
+	
+	if grad_material:
+		grad_material.set_shader_parameter("top_color", Color(1.0, 0.96, 0.30))
+		grad_material.set_shader_parameter("bottom_color", Color(0.96, 0.12, 0.18))
+	else:
+		combo_label.add_theme_color_override("default_color", Color(1.0, 0.92, 0.25))
+	
+	_animar_golpe_arcade(1.75)
+	_sacudir_conjunto(8.0, 0.035)
 
 func _aplicar_degradado_rango(cantidad: int) -> void:
 	var top_col: Color
@@ -124,15 +159,31 @@ func _aplicar_degradado_rango(cantidad: int) -> void:
 			bot_col
 		])
 
-func _animar_golpe_arcade() -> void:
+func _animar_golpe_arcade(escala_pico: float = 1.4) -> void:
 	combo_label.pivot_offset = Vector2(combo_label.size.x * 0.35, combo_label.size.y * 0.5)
 	if punch_tween and punch_tween.is_valid():
 		punch_tween.kill()
 	
-	combo_label.scale = Vector2(1.4, 1.4)
-	combo_label.rotation_degrees = randf_range(-5.0, 5.0)
+	combo_label.scale = Vector2(escala_pico, escala_pico)
+	combo_label.rotation_degrees = randf_range(-6.0, 6.0)
 	
 	punch_tween = create_tween().set_parallel(true)
 	punch_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	punch_tween.tween_property(combo_label, "scale", Vector2.ONE, 0.2)
-	punch_tween.tween_property(combo_label, "rotation_degrees", 0.0, 0.2)
+	punch_tween.tween_property(combo_label, "scale", Vector2.ONE, 0.28)
+	punch_tween.tween_property(combo_label, "rotation_degrees", 0.0, 0.28)
+
+func _sacudir_conjunto(intensidad: float, paso_tiempo: float) -> void:
+	if shake_tween and shake_tween.is_valid():
+		shake_tween.kill()
+	
+	shake_tween = create_tween()
+	var desplazamientos: Array[Vector2] = [
+		Vector2(intensidad, -intensidad * 0.6),
+		Vector2(-intensidad * 0.85, intensidad * 0.5),
+		Vector2(intensidad * 0.65, intensidad * 0.4),
+		Vector2(-intensidad * 0.45, -intensidad * 0.35),
+		Vector2(intensidad * 0.25, intensidad * 0.2),
+		Vector2.ZERO
+	]
+	for offset in desplazamientos:
+		shake_tween.tween_property(self, "position", container_base_pos + offset, paso_tiempo)
