@@ -1,8 +1,10 @@
 extends Area2D
 
-@export var speed: float = 420.0
+@export var speed: float = 375.0
 @export var damage: int = 18
 @export var lifetime: float = 1.6
+@export var altura_proyectil: float = 104.0
+@export var desplazamiento_vertical: float = -38.0
 
 var direction: int = 1
 var hit_targets: Array = []
@@ -28,10 +30,12 @@ func _physics_process(delta: float) -> void:
 func _draw() -> void:
 	# Dibuja una media luna cortante morada si no hay un Sprite2D hijo
 	if get_node_or_null("Sprite2D") == null and get_node_or_null("AnimatedSprite2D") == null:
+		var h: float = altura_proyectil * 0.5
+		var y_c: float = desplazamiento_vertical
 		var outer_pts := PackedVector2Array([
-			Vector2(-6, -24), Vector2(10, -14), Vector2(16, 0),
-			Vector2(10, 14), Vector2(-6, 24), Vector2(4, 10),
-			Vector2(7, 0), Vector2(4, -10)
+			Vector2(-8, y_c - h), Vector2(12, y_c - h * 0.58), Vector2(20, y_c),
+			Vector2(12, y_c + h * 0.58), Vector2(-8, y_c + h), Vector2(4, y_c + h * 0.42),
+			Vector2(8, y_c), Vector2(4, y_c - h * 0.42)
 		])
 		draw_colored_polygon(outer_pts, Color(0.68, 0.2, 0.95, 0.9))
 		draw_polyline(outer_pts + PackedVector2Array([outer_pts[0]]), Color(0.92, 0.7, 1.0, 1.0), 2.0)

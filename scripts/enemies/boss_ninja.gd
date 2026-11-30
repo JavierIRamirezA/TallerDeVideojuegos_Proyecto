@@ -1,8 +1,10 @@
 extends EnemyBase
 
 # --- CONFIGURACIÓN ---
-@export var dash_speed: float = 600.0
-@export var boss_max_health: int = 500 # Vida específica del jefe
+@export var dash_speed: float = 1000.0
+@export var dash_windup_duration: float = 0.40
+@export var teleport_contact_damage: int = 15
+@export var boss_max_health: int = 750 # Vida específica del jefe
 
 # Límites de la arena del jefe
 @export var arena_center_x: float = 3328.0
@@ -29,7 +31,9 @@ var teleport_target_pos: Vector2 = Vector2.ZERO
 var combo_step: int = 0
 var next_state_after_teleport = State.IDLE
 var dash_attack_timer: float = 0.0
+var dash_windup_timer: float = 0.0
 var projectile_spawned: bool = false
+var _teleport_contact_hit: bool = false
 
 # Variables de control anti-combo
 var is_invulnerable: bool = false
@@ -186,6 +190,15 @@ func _physics_process(delta):
 					
 		State.DASH_WINDUP:
 			velocity.x = move_toward(velocity.x, 0, speed)
+			dash_windup_timer -= delta
+			if dash_windup_timer <= 0.0:
+				_iniciar_dash_attack()
+
+		State.TELEPORT_IN:
+			_verificar_dano_contacto_teleport()
+			dash_windup_timer -= delta
+			if dash_windup_timer <= 0.0:
+				_iniciar_dash_attack()
 			
 		State.DASH_ATTACK:
 			velocity.x = facing_direction * dash_speed
@@ -295,8 +308,7 @@ func decide_next_action():
 		elif rand < 0.65:
 			start_dash_attack()
 		else:
-			# 50% de probabilidad de aparecer detrás y atacar al instante
-			start_teleport("behind", randf() < 0.5)
+			start_teleport("behind", true)
 	elif distance > 42:
 		if rand < 0.35:
 			start_jump_attack()
@@ -384,6 +396,7 @@ func start_jump_attack():
 
 func start_dash_attack():
 	current_state = State.DASH_WINDUP
+	dash_windup_timer = dash_windup_duration
 	hitbox_col.disabled = true
 	velocity.x = 0
 	playback.start("defend", true)
@@ -435,9 +448,9 @@ func start_teleport(type: String, mid_combo: bool = false):
 		if dir_to_player == 0:
 			dir_to_player = 1
 		if type == "behind":
-			teleport_target_pos = Vector2(player_ref.global_position.x - dir_to_player * 45.0, global_position.y)
+			teleport_target_pos = Vector2(player_ref.global_position.x + dir_to_player * 40.0, global_position.y)
 		elif type == "front":
-			teleport_target_pos = Vector2(player_ref.global_position.x + dir_to_player * 45.0, global_position.y)
+			teleport_target_pos = Vector2(player_ref.global_position.x - dir_to_player * 40.0, global_position.y)
 	
 	if type == "retreat":
 		teleport_target_pos.x = arena_max_x - 40.0 if global_position.x < arena_center_x else arena_min_x + 40.0
@@ -662,12 +675,16 @@ func animation_event_finished():
 	elif current_state == State.TELEPORT_OUT:
 		global_position = teleport_target_pos
 		current_state = State.TELEPORT_IN
+		_teleport_contact_hit = false
+		_orientar_hacia_jugador()
 		hitbox_col.disabled = true
 		playback.start("teleport2", true)
 		anim_tree.advance(0.0)
 		play_enemy_sfx("res://SFX/15_human_dash_1.wav", 1.35, -5.5)
+		_verificar_dano_contacto_teleport()
 	elif current_state == State.TELEPORT_IN:
 		if next_state_after_teleport == State.COMBO:
+			_orientar_hacia_jugador()
 			current_state = State.COMBO
 			combo_step = 1
 			hitbox_col.disabled = true
@@ -705,6 +722,24 @@ func _iniciar_dash_attack() -> void:
 		anim.offset = Vector2(23.6, -3.415)
 	hitbox_col.disabled = false
 	play_enemy_sfx("res://SFX/MOVEActv_Medium_HA_WHOOSH_17.wav", 0.68, -1.0)
+
+func _orientar_hacia_jugador() -> void:
+	if player_ref:
+		var dx: float = player_ref.global_position.x - global_position.x
+		facing_direction = -1 if dx < 0.0 else 1
+		if pivot:
+			pivot.scale.x = facing_direction
+
+func _verificar_dano_contacto_teleport() -> void:
+	if _teleport_contact_hit or not player_ref or not is_instance_valid(player_ref):
+		return
+	var dx: float = absf(player_ref.global_position.x - global_position.x)
+	var dy: float = absf((player_ref.global_position.y + 31.0) - global_position.y)
+	if dx <= 25.0 and dy <= 20.0 and player_ref.has_method("take_damage"):
+		_teleport_contact_hit = true
+		if "last_attacker_position" in player_ref:
+			player_ref.last_attacker_position = global_position
+		player_ref.take_damage(teleport_contact_damage)
 
 func _on_player_detector_body_exited(body):
 	if body.is_in_group("player") and not activo:

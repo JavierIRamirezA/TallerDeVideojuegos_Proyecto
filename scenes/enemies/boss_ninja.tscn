@@ -100,6 +100,7 @@
 [ext_resource type="Texture2D" uid="uid://c8hueavw6byfu" path="res://assets/sprites/boss ninja/Teleport2/14.png" id="97_n8mpa"]
 [ext_resource type="Script" uid="uid://cj7j5q86dvp1y" path="res://scripts/enemies/enemy_hurtbox.gd" id="99_3b2hj"]
 [ext_resource type="Script" uid="uid://d30cyb2f1dl3h" path="res://scripts/enemies/enemy_attack_hitbox.gd" id="100_hitbox"]
+[ext_resource type="Script" uid="uid://qsooc81sjeiw" path="res://scripts/world/character_halo_light.gd" id="101_tgsyb"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_so3jl"]
 animation = &"attack1"
@@ -1462,6 +1463,16 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_bosshud_fill")
 max_value = 500.0
 value = 500.0
 show_percentage = false
+
+[node name="HaloLuz" type="PointLight2D" parent="." unique_id=971565415]
+position = Vector2(0, -2)
+color = Color(0.76862746, 0.61960787, 1, 1)
+energy = 0.8
+texture_scale = 0.75
+script = ExtResource("101_tgsyb")
+color_halo = Color(0.76862746, 0.61960787, 1, 1)
+intensidad_max = 0.8
+radio_px = 96.0
 
 [connection signal="body_entered" from="PlayerDetector" to="." method="_on_player_detector_body_entered"]
 [connection signal="body_exited" from="PlayerDetector" to="." method="_on_player_detector_body_exited"]

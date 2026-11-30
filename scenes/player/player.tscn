@@ -36,6 +36,7 @@
 [ext_resource type="Script" uid="uid://jg12cv48p6xa" path="res://scripts/player/AttackHitbox.gd" id="30_wnwbv"]
 [ext_resource type="Script" uid="uid://g62pub36gyw4" path="res://scripts/player/AttackData.gd" id="30_wqfne"]
 [ext_resource type="Script" uid="uid://ck0rqlmwokik4" path="res://scripts/player/player_hurtbox.gd" id="32_gl8cc"]
+[ext_resource type="Script" uid="uid://qsooc81sjeiw" path="res://scripts/world/character_halo_light.gd" id="37_8qxvo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4mpuw"]
 size = Vector2(20, 67)
@@ -1709,7 +1710,6 @@ script = ExtResource("30_wqfne")
 knockback_force_x = 50.0
 hitstop_duration = 0.05
 shake_intensity = 3.5
-shake_duration = 0.12
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_487ah"]
@@ -1770,7 +1770,6 @@ knockback_force_y = -35.0
 enemy_gravity_multiplier = 0.0
 hitstop_duration = 0.05
 shake_intensity = 3.5
-shake_duration = 0.12
 metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_cs1tg"]
@@ -1787,6 +1786,18 @@ size = Vector2(55.5, 44)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hgk2n"]
 size = Vector2(20, 67)
+
+[sub_resource type="Gradient" id="Gradient_8qxvo"]
+offsets = PackedFloat32Array(0.1, 0.37630662, 0.5156794, 0.6968641, 0.87456447)
+colors = PackedColorArray(1, 1, 1, 1, 0.90609646, 0.90609646, 0.90609646, 0.90609646, 0.84716654, 0.84716654, 0.84716654, 0.84716654, 0.79752225, 0.79752225, 0.79752225, 0.79752225, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5q8fn"]
+gradient = SubResource("Gradient_8qxvo")
+width = 114
+height = 175
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
 
 [node name="Player" type="CharacterBody2D" unique_id=1100625667 groups=["player"]]
 collision_layer = 4
@@ -2023,6 +2034,18 @@ health_component = NodePath("../HealthManager")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHurtbox" unique_id=551872020]
 position = Vector2(-1, 30.5)
 shape = SubResource("RectangleShape2D_hgk2n")
+
+[node name="HaloLuz" type="PointLight2D" parent="." unique_id=1136000064]
+position = Vector2(0, 26)
+color = Color(0.8784314, 0.9254902, 1, 1)
+energy = 1.25
+texture = SubResource("GradientTexture2D_5q8fn")
+texture_scale = 0.875
+script = ExtResource("37_8qxvo")
+color_halo = Color(0.8784314, 0.9254902, 1, 1)
+intensidad_max = 1.25
+radio_px = 112.0
+nucleo_suave = 0.1
 
 [connection signal="animation_finished" from="AnimationTree" to="CharacterStateMachine/GroundDash" method="_on_animation_tree_animation_finished"]
 [connection signal="animation_finished" from="AnimationTree" to="CharacterStateMachine/LightAttack1" method="_on_animation_tree_animation_finished"]

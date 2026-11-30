@@ -32,7 +32,7 @@ func esta_objetivo_activo() -> bool:
 	return true
 
 func receive_attack(attack: AttackData, hitbox: Area2D) -> void:
-	if not enemy:
+	if not enemy or not esta_objetivo_activo():
 		return
 	# Si estamos en ventana de inmunidad por el mismo ataque, lo ignoramos por completo
 	if is_invulnerable and last_attack_received == attack:

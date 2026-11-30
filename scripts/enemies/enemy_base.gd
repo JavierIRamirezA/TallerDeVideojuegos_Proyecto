@@ -101,13 +101,26 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 	
 	if current_health <= 0:
 		current_state = State.DEAD
-		if anim.sprite_frames and anim.sprite_frames.has_animation("death"):
+		_desactivar_colisiones_muerte()
+		if anim and anim.sprite_frames and anim.sprite_frames.has_animation("death"):
 			anim.play("death")
+		else:
+			if anim and anim.sprite_frames and anim.sprite_frames.has_animation("hit"):
+				anim.play("hit")
+			var tw := create_tween()
+			tw.tween_property(self, "modulate:a", 0.0, 0.35)
+			tw.tween_callback(queue_free)
 	else:
 		current_state = State.HIT
 		if anim.sprite_frames and anim.sprite_frames.has_animation("hit"):
 			anim.play("hit")
 	return true
+
+func _desactivar_colisiones_muerte() -> void:
+	for ruta in ["AttackHitbox/CollisionShape2D", "Hurtbox/CollisionShape2D"]:
+		var col := get_node_or_null(ruta) as CollisionShape2D
+		if col:
+			col.set_deferred("disabled", true)
 
 func _on_float_timer_timeout() -> void:
 	gravity_multiplier = 1.0
