@@ -18,6 +18,10 @@ extends EnemyBase
 @export_range(0.0, 3.0, 0.01, "suffix:s") var proj_sfx_inicio: float = 0.0
 @export_range(0.0, 3.0, 0.01, "suffix:s") var proj_sfx_fin: float = 0.0
 
+@export_group("Audio Muerte")
+@export_range(0.0, 6.0, 0.01, "suffix:s") var muerte_sfx_inicio: float = 0.0
+@export_range(0.0, 6.0, 0.01, "suffix:s") var muerte_sfx_fin: float = 0.0
+
 # Límites de la arena del jefe
 @export var arena_center_x: float = 3328.0
 @export var arena_min_x: float = 3104.0
@@ -808,7 +812,7 @@ func _ejecutar_muerte() -> void:
 	elif anim:
 		anim.play("hurt")
 	
-	play_enemy_sfx("res://SFX/Blade Metal Impact Recoil 01.wav", 0.75, -1.0)
+	_reproducir_sfx_muerte_boss("res://SFX/phatphrogstudio-monster-demon-voice-death-defeat-scream-582531-boss.mp3", muerte_sfx_inicio, muerte_sfx_fin, 1.0, -1.0)
 	
 	# Espera a que termine la animación de golpe y lo deja arrodillado en el último frame mientras se desvanece
 	await get_tree().create_timer(0.35).timeout
@@ -955,6 +959,26 @@ func _reproducir_sfx_recortado(ruta: String, inicio_seg: float, fin_seg: float, 
 	sfx.play(maxf(inicio_seg, 0.0))
 	if fin_seg > inicio_seg:
 		get_tree().create_timer(fin_seg - maxf(inicio_seg, 0.0)).timeout.connect(func():
+			if is_instance_valid(sfx):
+				sfx.stop()
+				sfx.queue_free()
+		)
+
+func _reproducir_sfx_muerte_boss(ruta: String, inicio_seg: float, fin_seg: float, pitch: float = 1.0, vol_db: float = -1.0) -> void:
+	if not ResourceLoader.exists(ruta):
+		return
+	AudioSettings.asegurar_buses()
+	var sfx := AudioStreamPlayer.new()
+	sfx.process_mode = Node.PROCESS_MODE_ALWAYS
+	sfx.bus = &"SFX"
+	sfx.stream = load(ruta)
+	sfx.pitch_scale = pitch
+	sfx.volume_db = vol_db
+	get_tree().root.add_child(sfx)
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play(maxf(inicio_seg, 0.0))
+	if fin_seg > inicio_seg:
+		get_tree().create_timer(fin_seg - maxf(inicio_seg, 0.0), true, false, true).timeout.connect(func():
 			if is_instance_valid(sfx):
 				sfx.stop()
 				sfx.queue_free()

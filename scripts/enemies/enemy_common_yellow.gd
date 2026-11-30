@@ -86,7 +86,7 @@ func _on_anim_finished():
 		else:
 			current_state = State.IDLE
 			
-	elif current_state == State.DEAD:
+	elif current_state == State.DEAD and anim.animation == "death":
 		queue_free()
 
 func _on_jump_cooldown_timeout():

@@ -102,13 +102,15 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 	if current_health <= 0:
 		current_state = State.DEAD
 		_desactivar_colisiones_muerte()
+		play_enemy_death_sfx("res://SFX/universfield-character-fall-impact-352287-enemies.mp3", randf_range(0.95, 1.05), -2.5)
 		if anim and anim.sprite_frames and anim.sprite_frames.has_animation("death"):
 			anim.play("death")
 		else:
 			if anim and anim.sprite_frames and anim.sprite_frames.has_animation("hit"):
+				anim.stop()
 				anim.play("hit")
 			var tw := create_tween()
-			tw.tween_property(self, "modulate:a", 0.0, 0.55)
+			tw.tween_property(self, "modulate:a", 0.0, 1.0)
 			tw.tween_callback(queue_free)
 	else:
 		current_state = State.HIT
@@ -135,6 +137,21 @@ func play_enemy_sfx(ruta: String, pitch: float = 1.0, vol_db: float = -4.0) -> v
 	sfx.pitch_scale = pitch
 	sfx.volume_db = vol_db
 	add_child(sfx)
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play()
+
+func play_enemy_death_sfx(ruta: String, pitch: float = 1.0, vol_db: float = -2.5) -> void:
+	if not ResourceLoader.exists(ruta):
+		return
+	AudioSettings.asegurar_buses()
+	var sfx := AudioStreamPlayer2D.new()
+	sfx.bus = &"SFX"
+	sfx.stream = load(ruta)
+	sfx.pitch_scale = pitch
+	sfx.volume_db = vol_db + 6
+	sfx.global_position = global_position
+	var parent_node: Node = get_tree().current_scene if get_tree().current_scene else get_tree().root
+	parent_node.add_child(sfx)
 	sfx.finished.connect(sfx.queue_free)
 	sfx.play()
 

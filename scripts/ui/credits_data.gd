@@ -45,7 +45,11 @@ static func obtener_texto_creditos() -> String:
 		"- Player Death Scream (male-scream-121085) -\n" +
 		"Universfield (Freesound)\n" +
 		"- Player Damage (male_hurt7-48124) -\n" +
-		"micahlg (Freesound)\n\n" +
+		"micahlg (Freesound)\n" +
+		"- Enemy Death Fall Impact (character-fall-impact-352287) -\n" +
+		"Universfield (Freesound / Pixabay)\n" +
+		"- Boss Death Scream (monster-demon-voice-death-defeat-scream-582531) -\n" +
+		"Phat Phrog Studio\n\n" +
 		"INTERFAZ DE USUARIO (UI) Y TIPOGRAFÍA\n" +
 		"- Input Prompts Pixel (1.0) -\n" +
 		"Kenney (www.kenney.nl - Licencia CC0)\n" +

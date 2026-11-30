@@ -125,6 +125,7 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 		is_dead = true
 		is_hit = false
 		attack_timer.stop()
+		_reproducir_sfx_muerte()
 		if has_node("CollisionShape2D"):
 			$CollisionShape2D.set_deferred("disabled", true)
 		if anim.sprite_frames and anim.sprite_frames.has_animation("death"):
@@ -151,3 +152,19 @@ func _on_anim_finished():
 				anim.play("idle")
 	elif anim.animation.begins_with("attack"):
 		is_attacking = false
+
+func _reproducir_sfx_muerte() -> void:
+	var ruta := "res://SFX/universfield-character-fall-impact-352287-enemies.mp3"
+	if not ResourceLoader.exists(ruta):
+		return
+	AudioSettings.asegurar_buses()
+	var sfx := AudioStreamPlayer2D.new()
+	sfx.bus = &"SFX"
+	sfx.stream = load(ruta)
+	sfx.pitch_scale = randf_range(0.95, 1.05)
+	sfx.volume_db = -2.5
+	sfx.global_position = global_position
+	var parent_node: Node = get_tree().current_scene if get_tree().current_scene else get_tree().root
+	parent_node.add_child(sfx)
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play()
