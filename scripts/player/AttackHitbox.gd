@@ -5,6 +5,7 @@ extends Area2D
 
 @onready var collision_shape: CollisionShape2D = get_node_or_null("CollisionShape2D")
 
+var swing_id: int = 0
 var hit_registered: bool = false
 var _golpes_en_swing: Array[Node] = []
 var _whiff_pending: bool = false
@@ -54,6 +55,7 @@ func _disparar_whiff_si_falla(token: int, ruta: String, pitch: float, vol_db: fl
 		owner.play_swing_sfx(ruta, pitch, vol_db)
 
 func enable_hitbox(attack: AttackData = null) -> void:
+	swing_id += 1
 	if attack != null:
 		current_attack = attack
 	hit_registered = false
@@ -72,6 +74,14 @@ func disable_hitbox() -> void:
 	current_attack = null
 	limpiar_whiff()
 
+func registrar_impacto(hurtbox: Area2D) -> void:
+	if not (hurtbox in _golpes_en_swing):
+		_golpes_en_swing.append(hurtbox)
+	hit_registered = true
+	_whiff_pending = false
+	if owner and owner.has_method("cancel_swing_sfx"):
+		owner.cancel_swing_sfx()
+
 func _on_area_entered(area: Area2D) -> void:
 	if not monitoring:
 		return
@@ -81,41 +91,6 @@ func _on_area_entered(area: Area2D) -> void:
 			return
 		if area.has_method("esta_objetivo_activo") and not area.esta_objetivo_activo():
 			return
-		_golpes_en_swing.append(area)
-
 		if area.has_method("receive_attack") and current_attack:
-			var p := get_parent()
-			var estaba_en_finisher: bool = bool(p.get("is_finisher_state")) if (p and "is_finisher_state" in p) else false
-			var prev_count: int = 0 if estaba_en_finisher else (int(p.get("combo_count")) if (p and "combo_count" in p) else 0)
-			var es_finisher := _es_golpe_finisher(p, prev_count)
-
-			hit_registered = true
-			_whiff_pending = false
-			if owner and owner.has_method("cancel_swing_sfx"):
-				owner.cancel_swing_sfx()
-
+			registrar_impacto(area)
 			area.receive_attack(current_attack, self)
-
-			if not p:
-				return
-
-			if estaba_en_finisher:
-				p.set("is_finisher_state", false)
-				p.set("combo_count", 0)
-
-			if es_finisher:
-				if int(p.get("combo_count")) > prev_count:
-					p.set("combo_count", prev_count)
-				if p.has_method("trigger_finisher_combo"):
-					p.trigger_finisher_combo()
-			elif int(p.get("combo_count")) == prev_count and p.has_method("add_combo"):
-				p.add_combo()
-
-func _es_golpe_finisher(p: Node, prev_count: int) -> bool:
-	if p and "ultimo_input_heavy" in p and bool(p.get("ultimo_input_heavy")) and prev_count >= 1:
-		return true
-	if current_attack and prev_count >= 1:
-		for prop in ["is_finisher", "finisher", "ends_combo", "is_last_hit", "combo_finisher"]:
-			if prop in current_attack and bool(current_attack.get(prop)):
-				return true
-	return false

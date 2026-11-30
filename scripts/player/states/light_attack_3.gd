@@ -27,7 +27,7 @@ func on_enter():
 	character.velocity.x = character.compute_tracking_velocity_x(dir, 24.0, 65.0, 90.0, 235.0, 115.0, 64.0)
 
 	playback.travel("attack_light3")
-	safety_timer = 0.7
+	safety_timer = 1.0
 	begin_attack_hitbox(attack_data)
 	
 func state_process(delta: float):
@@ -44,7 +44,7 @@ func state_process(delta: float):
 			next_state = resolve_heavy_ground_branch(heavy_launcher, heavy_gapcloser, heavy_finisher)
 
 func _on_animation_tree_animation_finished(anim_name: StringName):
-	if(anim_name == "attack_light3"):
+	if (anim_name == "attack_light3"):
 		next_state = return_state
 		playback.travel(return_animation_node)
 		

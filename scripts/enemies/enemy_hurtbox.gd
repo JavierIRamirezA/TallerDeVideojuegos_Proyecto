@@ -5,6 +5,7 @@ extends Area2D
 
 # Candados para evitar multi-hits por físicas sin romper los launchers ni el gap closer
 var last_attack_received: AttackData = null
+var _last_swing_id: int = -1
 var is_invulnerable: bool = false
 var _enemy_sprite: CanvasItem = null
 var _base_sprite_scale: Vector2 = Vector2.ONE
@@ -34,7 +35,10 @@ func esta_objetivo_activo() -> bool:
 func receive_attack(attack: AttackData, hitbox: Area2D) -> void:
 	if not enemy or not esta_objetivo_activo():
 		return
-	# Si estamos en ventana de inmunidad por el mismo ataque, lo ignoramos por completo
+	var swing_id: int = int(hitbox.get("swing_id")) if (hitbox and "swing_id" in hitbox) else -1
+	if swing_id > 0 and _last_swing_id == swing_id:
+		return
+	# Respaldo para ataques sin swing_id
 	if is_invulnerable and last_attack_received == attack:
 		return
 
@@ -60,6 +64,10 @@ func receive_attack(attack: AttackData, hitbox: Area2D) -> void:
 	# Activamos el bloqueo para este swing específico solo si el golpe entró
 	is_invulnerable = true
 	last_attack_received = attack
+	if swing_id > 0:
+		_last_swing_id = swing_id
+	if hitbox and hitbox.has_method("registrar_impacto"):
+		hitbox.registrar_impacto(self)
 
 	# 2. Registrar el combo en el jugador estrictamente una vez
 	if hitbox and hitbox.owner and hitbox.owner.has_method("add_combo"):

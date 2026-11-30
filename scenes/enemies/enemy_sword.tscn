@@ -159,16 +159,16 @@ region = Rect2(1440, 0, 96, 96)
 [sub_resource type="SpriteFrames" id="SpriteFrames_u72n8"]
 animations = [{
 "frames": [{
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_g4vdj")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_xfq5k")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_dxegh")
 }, {
-"duration": 1.0,
+"duration": 2.0,
 "texture": SubResource("AtlasTexture_ayatv")
 }, {
 "duration": 1.0,
@@ -294,7 +294,7 @@ animations = [{
 radius = 100.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j5c2p"]
-size = Vector2(30, 29)
+size = Vector2(52, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rul56"]
 size = Vector2(20, 31)
@@ -311,6 +311,8 @@ run_speed = 150.0
 position = Vector2(-10, -18)
 sprite_frames = SubResource("SpriteFrames_u72n8")
 animation = &"attack"
+frame = 6
+frame_progress = 1.0
 
 [node name="PlayerDetector" parent="." index="1" unique_id=477951783]
 collision_mask = 2
@@ -325,7 +327,7 @@ collision_layer = 32
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" index="0" unique_id=894387986]
-position = Vector2(24, 1)
+position = Vector2(13, 1)
 shape = SubResource("RectangleShape2D_j5c2p")
 disabled = true
 

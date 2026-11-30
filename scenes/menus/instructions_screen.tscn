@@ -8,7 +8,6 @@
 [ext_resource type="Texture2D" uid="uid://dmdggbq16hmff" path="res://Backgrounds/Parallax/bamboo_forest/640x360/layer_5_foreground.png" id="6_jfwp2"]
 [ext_resource type="Texture2D" uid="uid://c0gnn8th4hg1w" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0086.png" id="7_cm4e7"]
 [ext_resource type="FontFile" uid="uid://dl21udygjbjqb" path="res://Fuentes/PressStart2P-Regular.ttf" id="7_yc8uw"]
-[ext_resource type="Texture2D" uid="uid://brhdu73v0c7ms" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0062.png" id="8_3ij3f"]
 [ext_resource type="Texture2D" uid="uid://78yc4k1qy826" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0120.png" id="8_toeg4"]
 [ext_resource type="Texture2D" uid="uid://be8nsp8s4ci5n" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0092.png" id="9_s56is"]
 [ext_resource type="Texture2D" uid="uid://c58m4xrermvhp" path="res://assets/sprites/botones/kenney_input-prompts-pixel/Tiles/tile_0122.png" id="10_nan8s"]
@@ -157,28 +156,7 @@ theme_override_constants/margin_left = 33
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=1066406711]
 propagate_maximum_size = false
 layout_mode = 2
-theme_override_constants/separation = 9
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1957455379]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1301011465]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = ExtResource("7_cm4e7")
-stretch_mode = 5
-
-[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=2042395271]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = ExtResource("8_3ij3f")
-stretch_mode = 5
-
-[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1416805028]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-texture = ExtResource("9_s56is")
-stretch_mode = 5
+theme_override_constants/separation = 1
 
 [node name="TextureRect2" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=818187694]
 custom_minimum_size = Vector2(32, 32)
@@ -216,30 +194,59 @@ layout_mode = 2
 texture = ExtResource("13_il080")
 stretch_mode = 5
 
+[node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=87172354]
+propagate_maximum_size = false
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=1856009089]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("18_upaor")
+stretch_mode = 5
+
+[node name="TextureRect7" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=483791482]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("19_kq85f")
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=136586947]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("9_s56is")
+stretch_mode = 5
+
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=924732760]
 layout_mode = 2
 theme_override_constants/margin_left = 25
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=573438147]
 layout_mode = 2
-theme_override_constants/separation = 27
+theme_override_constants/separation = 19
+
+[node name="Label6" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=484300158]
+layout_mode = 2
+text = "Mov. Izquierda"
 
 [node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=244922300]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "Launcher"
+text = "Mov. Derecha"
 
 [node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=1835632112]
 layout_mode = 2
-text = "Izquierda"
-
-[node name="Label4" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=1791579989]
-layout_mode = 2
-text = "Derecha"
+text = "Salto/Doble salto"
 
 [node name="Label5" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=766646618]
 layout_mode = 2
-text = "Salto/ Doble Salto"
+text = "Dash"
+
+[node name="Label4" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer2" unique_id=1791579989]
+layout_mode = 2
+text = "Combo Ligero"
 
 [node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=1493430640]
 layout_mode = 2
@@ -248,7 +255,8 @@ theme_override_constants/margin_left = 42
 [node name="VBoxContainer5" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=599080669]
 propagate_maximum_size = false
 layout_mode = 2
-theme_override_constants/separation = 9
+theme_override_constants/separation = 10
+alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=839902138]
 custom_minimum_size = Vector2(32, 32)
@@ -256,32 +264,70 @@ layout_mode = 2
 texture = ExtResource("16_xedx3")
 stretch_mode = 5
 
-[node name="TextureRect2" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=136586947]
+[node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=1957455379]
+layout_mode = 2
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer3" unique_id=1301011465]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("7_cm4e7")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer3" unique_id=981108149]
+layout_mode = 2
+text = "+"
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer3" unique_id=1416805028]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("9_s56is")
 stretch_mode = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=87172354]
-propagate_maximum_size = false
+[node name="HBoxContainer4" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=1860636475]
 layout_mode = 2
-offset_transform_enabled = true
-theme_override_constants/separation = 0
+alignment = 1
 
-[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer" unique_id=1856009089]
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer4" unique_id=227622890]
+layout_mode = 2
+text = "("
+
+[node name="TextureRect6" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer4" unique_id=2090256252]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-texture = ExtResource("18_upaor")
+texture = ExtResource("8_toeg4")
 stretch_mode = 5
 
-[node name="TextureRect7" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer" unique_id=483791482]
+[node name="Label3" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer4" unique_id=710503503]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 9.015)
+text = "/
+"
+
+[node name="TextureRect7" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer4" unique_id=1320201216]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-texture = ExtResource("19_kq85f")
+texture = ExtResource("10_nan8s")
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer4" unique_id=1820923402]
+layout_mode = 2
+text = ")"
+
+[node name="Label4" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer4" unique_id=721161032]
+layout_mode = 2
+text = "+"
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer4" unique_id=1840301062]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("9_s56is")
 stretch_mode = 5
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=1112721441]
 layout_mode = 2
+alignment = 1
 
 [node name="TextureRect4" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5/HBoxContainer2" unique_id=1866980135]
 custom_minimum_size = Vector2(32, 32)
@@ -301,19 +347,21 @@ theme_override_constants/margin_left = 25
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=248965063]
 layout_mode = 2
-theme_override_constants/separation = 27
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 3.285)
+theme_override_constants/separation = 29
 
 [node name="Label" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer3" unique_id=2043361283]
 layout_mode = 2
-text = "Ataque ligero"
+text = "Combo Finisher"
 
 [node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer3" unique_id=669098372]
 layout_mode = 2
-text = "Combo Finisher"
+text = "Launcher"
 
 [node name="Label4" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer3" unique_id=1288908378]
 layout_mode = 2
-text = "Dash"
+text = "Gap Closer"
 
 [node name="Label5" type="Label" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer3" unique_id=1421781251]
 layout_mode = 2
@@ -324,7 +372,7 @@ layout_mode = 2
 
 [node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=1628819876]
 layout_mode = 2
-theme_override_constants/margin_top = 21
+theme_override_constants/margin_top = 12
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=103820188]
 layout_mode = 2

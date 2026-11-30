@@ -13,6 +13,7 @@ var horizontal_input: float
 
 func on_enter():
 	character.gravity_mult = 1
+	character.air_light_combo_used = false
 	character.lock_movement = false
 	character.direction_locked = false
 	playback.travel("move")

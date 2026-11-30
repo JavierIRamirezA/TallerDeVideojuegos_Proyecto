@@ -21,11 +21,12 @@ var last_attacker_position: Vector2 = Vector2.ZERO
 
 # --- CONTADOR DE COMBO Y TEMPORIZADOR ---
 var combo_count: int = 0
-@export var combo_timeout: float = 2.5
+@export var combo_timeout: float = 0.9
 var combo_timer: float = 0.0
 var is_finisher_state: bool = false
 var ultimo_input_heavy: bool = false
 var _finisher_frame: int = -1
+var air_light_combo_used: bool = false
 var step_timer: float = 0.0
 const STEP_INTERVAL: float = 0.28
 var _swing_sfx_player: AudioStreamPlayer = null
@@ -71,6 +72,9 @@ func cancel_swing_sfx() -> void:
 	if _swing_sfx_player and is_instance_valid(_swing_sfx_player) and _swing_sfx_player.playing:
 		_swing_sfx_player.stop()
 
+func es_estado_finisher() -> bool:
+	return state_machine != null and (state_machine.current_state is HeavyFinisher or state_machine.current_state is AirHeavyFinisher)
+
 func add_combo():
 	if _finisher_frame == Engine.get_process_frames():
 		return
@@ -80,8 +84,8 @@ func add_combo():
 		combo_count = 0
 		is_finisher_state = false
 	
-	# Solo si se presionó heavy_attack (tecla I) con un combo ya activo (>= 1) se dispara FINISH!
-	if ultimo_input_heavy and combo_count >= 1:
+	# Solo dispara FINISH! cuando el estado actual es realmente el finisher (no launcher ni gapcloser)
+	if es_estado_finisher() and combo_count >= 1:
 		trigger_finisher_combo()
 		return
 	
@@ -145,6 +149,8 @@ func _physics_process(delta: float) -> void:
 
 	if not is_on_floor():
 		velocity += get_gravity() * gravity_mult * delta
+	elif not (state_machine and state_machine.current_state is AirLightAttack3):
+		air_light_combo_used = false
 		
 	direction = Input.get_vector("left", "right", "up", "down")
 	
@@ -302,7 +308,7 @@ func _on_damage_accepted() -> void:
 	play_sfx("res://SFX/impactPlate_medium_000.ogg", randf_range(0.9, 1.05), -2.0)
 	var hit_dir := signf(global_position.x - last_attacker_position.x)
 	if hit_dir == 0.0:
-		hit_dir = -facing_direction
+		hit_dir = - facing_direction
 	HitFeedback.trigger_hitstop(0.06, 0.05)
 	HitFeedback.trigger_shake(5.5, 0.16, Vector2(hit_dir, 0.0))
 	if get_tree() and get_tree().current_scene:

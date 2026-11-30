@@ -2,12 +2,12 @@
 class_name EnemyBase
 extends CharacterBody2D
 
-enum State { 
+enum State {
 	IDLE, CHASE, ATTACK, HIT, DEAD, SPECIAL,
 	APPROACH, RETREAT, COMBO, PUNISHABLE,
-	TELEPORT_OUT, TELEPORT_IN, JUMP_ATTACK, 
-	DASH_WINDUP, DASH_ATTACK, PROJECTILE_ATTACK, 
-	DESPERATION, HURT 
+	TELEPORT_OUT, TELEPORT_IN, JUMP_ATTACK,
+	DASH_WINDUP, DASH_ATTACK, PROJECTILE_ATTACK,
+	DESPERATION, HURT
 }
 var current_state = State.IDLE
 
@@ -90,8 +90,8 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 	
 	# Si el ataque es un launcher hacia arriba (desde el suelo)
 	if knockback.y < 0:
-		global_position.y -= 4.0        # Lo sacamos a la fuerza del suelo
-		air_grace_period = 0.15         # Le damos inmunidad temporal al is_on_floor()
+		global_position.y -= 4.0 # Lo sacamos a la fuerza del suelo
+		air_grace_period = 0.15 # Le damos inmunidad temporal al is_on_floor()
 	
 	# Manejo del temporizador de flotación aérea
 	if gravity_mult < 1.0:
@@ -108,7 +108,7 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 			if anim and anim.sprite_frames and anim.sprite_frames.has_animation("hit"):
 				anim.play("hit")
 			var tw := create_tween()
-			tw.tween_property(self, "modulate:a", 0.0, 0.35)
+			tw.tween_property(self, "modulate:a", 0.0, 0.55)
 			tw.tween_callback(queue_free)
 	else:
 		current_state = State.HIT

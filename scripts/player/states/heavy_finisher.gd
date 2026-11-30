@@ -23,6 +23,7 @@ func on_enter():
 	# Duplicamos y escalamos el daño en base al combo actual
 	if attack_data:
 		active_attack_data = attack_data.duplicate()
+		active_attack_data.is_finisher = true
 		
 		var current_combo = 0
 		if character and "combo_count" in character:

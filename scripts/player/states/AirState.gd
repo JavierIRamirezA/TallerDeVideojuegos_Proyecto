@@ -22,7 +22,7 @@ func state_input(event: InputEvent):
 	if (event.is_action_pressed("jump") && !has_double_jumped):
 		double_jump()
 		playback.travel("jump_double")
-	if(event.is_action_pressed("light_attack")):
+	if(event.is_action_pressed("light_attack")) and air_light_attack1 and not character.get("air_light_combo_used"):
 		next_state = air_light_attack1
 	if event.is_action_pressed("heavy_attack"):
 		next_state = air_heavy_finisher

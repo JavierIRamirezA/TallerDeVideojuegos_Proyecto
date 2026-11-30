@@ -105,7 +105,7 @@ func state_input(event: InputEvent):
 		playback.travel("jump_double")
 		
 	# Ataques aéreos
-	if event.is_action_pressed("light_attack") and air_light_attack1:
+	if event.is_action_pressed("light_attack") and air_light_attack1 and not character.get("air_light_combo_used"):
 		next_state = air_light_attack1
 	elif event.is_action_pressed("heavy_attack") and air_heavy_finisher:
 		next_state = air_heavy_finisher

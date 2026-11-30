@@ -100,7 +100,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("6_uycue")
 theme_override_font_sizes/font_size = 40
 text = "¡Misión Cumplida! 
-SANTUARIO LIBERADO "
+SANTUARIO LIBERADO..."
 horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer" unique_id=1844807454]
@@ -128,7 +128,7 @@ size_flags_vertical = 6
 offset_transform_enabled = true
 theme_override_fonts/font = ExtResource("6_uycue")
 theme_override_font_sizes/font_size = 24
-text = "Superaste a todos los enemigos dominando la movilidad y derrotaste al jefe final con su teletransporte y desesperación."
+text = "Superaste a todos los enemigos dominando la movilidad y derrotaste al jefe final con su teletransporte y ataques desesperados."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
