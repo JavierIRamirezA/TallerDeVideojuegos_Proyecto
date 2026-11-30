@@ -213,10 +213,10 @@ layout_mode = 2
 texture = ExtResource("19_kq85f")
 stretch_mode = 5
 
-[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=136586947]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=839902138]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-texture = ExtResource("9_s56is")
+texture = ExtResource("16_xedx3")
 stretch_mode = 5
 
 [node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer" unique_id=924732760]
@@ -258,10 +258,10 @@ layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=839902138]
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=136586947]
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-texture = ExtResource("16_xedx3")
+texture = ExtResource("9_s56is")
 stretch_mode = 5
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="CanvasLayer/VBoxContainer/BoxContainer/HBoxContainer/VBoxContainer5" unique_id=1957455379]
