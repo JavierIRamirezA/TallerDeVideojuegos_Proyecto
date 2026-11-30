@@ -3,6 +3,14 @@ extends CharacterBody2D
 
 @export var speed: float = 130.0
 
+@export_group("Audio Daño y Muerte")
+@export_file("*.wav", "*.mp3", "*.ogg") var sfx_dano_ruta: String = "res://SFX/impactPlate_medium_000.ogg"
+@export_range(0.0, 5.0, 0.01, "suffix:s") var dano_sfx_inicio: float = 0.0
+@export_range(0.0, 5.0, 0.01, "suffix:s") var dano_sfx_fin: float = 0.0
+@export_file("*.wav", "*.mp3", "*.ogg") var sfx_muerte_ruta: String = "res://SFX/universfield-male-scream-121085-muerte.mp3"
+@export_range(0.0, 5.0, 0.01, "suffix:s") var muerte_sfx_inicio: float = 0.0
+@export_range(0.0, 5.0, 0.01, "suffix:s") var muerte_sfx_fin: float = 0.0
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_tree: AnimationTree = $AnimationTree
 @onready var state_machine: CharacterStateMachine = $CharacterStateMachine
@@ -71,6 +79,26 @@ func play_swing_sfx(ruta: String, pitch: float = 1.0, vol_db: float = -3.5) -> v
 func cancel_swing_sfx() -> void:
 	if _swing_sfx_player and is_instance_valid(_swing_sfx_player) and _swing_sfx_player.playing:
 		_swing_sfx_player.stop()
+
+func play_sfx_recortado(ruta: String, inicio_seg: float, fin_seg: float, pitch: float = 1.0, vol_db: float = -2.0) -> void:
+	if not ResourceLoader.exists(ruta):
+		return
+	AudioSettings.asegurar_buses()
+	var sfx := AudioStreamPlayer.new()
+	sfx.process_mode = Node.PROCESS_MODE_ALWAYS
+	sfx.bus = &"SFX"
+	sfx.stream = load(ruta)
+	sfx.pitch_scale = pitch
+	sfx.volume_db = vol_db
+	add_child(sfx)
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play(maxf(inicio_seg, 0.0))
+	if fin_seg > inicio_seg:
+		get_tree().create_timer(fin_seg - maxf(inicio_seg, 0.0), true, false, true).timeout.connect(func():
+			if is_instance_valid(sfx):
+				sfx.stop()
+				sfx.queue_free()
+		)
 
 func es_estado_finisher() -> bool:
 	return state_machine != null and (state_machine.current_state is HeavyFinisher or state_machine.current_state is AirHeavyFinisher)
@@ -305,7 +333,7 @@ func _on_damage_accepted() -> void:
 	if attack_hitbox:
 		attack_hitbox.monitoring = false
 		
-	play_sfx("res://SFX/impactPlate_medium_000.ogg", randf_range(0.9, 1.05), -2.0)
+	play_sfx_recortado(sfx_dano_ruta, dano_sfx_inicio, dano_sfx_fin, randf_range(0.95, 1.05), -2.0)
 	var hit_dir := signf(global_position.x - last_attacker_position.x)
 	if hit_dir == 0.0:
 		hit_dir = - facing_direction
@@ -332,6 +360,7 @@ func take_damage(amount: float) -> void:
 		health.damage(int(amount))
 
 func _on_player_died() -> void:
+	play_sfx_recortado(sfx_muerte_ruta, muerte_sfx_inicio, muerte_sfx_fin, 1.0, -1.5)
 	if state_machine:
 		state_machine.force_interrupt("Dead")
 	lock_movement = true

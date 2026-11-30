@@ -1383,6 +1383,8 @@ image = SubResource("Image_tgsyb")
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1513030454]
 collision_layer = 4
 script = ExtResource("1_o1453")
+dash_sfx_inicio = 0.3
+proj_sfx_inicio = 0.1
 slash_scene = ExtResource("2_so3jl")
 screen_cut_scene = ExtResource("3_3b2hj")
 

@@ -6,6 +6,18 @@ extends EnemyBase
 @export var teleport_contact_damage: int = 25
 @export var boss_max_health: int = 750 # Vida específica del jefe
 
+@export_group("Audio Teletransporte")
+@export_range(0.0, 3.0, 0.01, "suffix:s") var tp_sfx_inicio_salida: float = 0.0
+@export_range(0.0, 3.0, 0.01, "suffix:s") var tp_sfx_fin_salida: float = 0.0
+@export_range(0.0, 3.0, 0.01, "suffix:s") var tp_sfx_inicio_entrada: float = 0.0
+@export_range(0.0, 3.0, 0.01, "suffix:s") var tp_sfx_fin_entrada: float = 0.0
+
+@export_group("Audio Ataques")
+@export_range(0.0, 3.0, 0.01, "suffix:s") var dash_sfx_inicio: float = 0.0
+@export_range(0.0, 3.0, 0.01, "suffix:s") var dash_sfx_fin: float = 0.0
+@export_range(0.0, 3.0, 0.01, "suffix:s") var proj_sfx_inicio: float = 0.0
+@export_range(0.0, 3.0, 0.01, "suffix:s") var proj_sfx_fin: float = 0.0
+
 # Límites de la arena del jefe
 @export var arena_center_x: float = 3328.0
 @export var arena_min_x: float = 3104.0
@@ -569,7 +581,7 @@ func _disparar_proyectil() -> void:
 	if projectile_spawned:
 		return
 	projectile_spawned = true
-	play_enemy_sfx("res://SFX/Blade Swing Noise Slice 02.wav", 1.05, -2.5)
+	_reproducir_sfx_recortado("res://SFX/wind-slash-sfx_A-Jesse Nicasio Sample Focus projectile attack.wav", proj_sfx_inicio, proj_sfx_fin, 1.0, -2.0)
 	
 	if slash_scene:
 		var slash = slash_scene.instantiate()
@@ -588,7 +600,7 @@ func start_teleport(type: String, mid_combo: bool = false):
 		anim_tree.active = true
 	playback.start("teleport1", true)
 	anim_tree.advance(0.0)
-	play_enemy_sfx("res://SFX/15_human_dash_1.wav", 0.72, -3.5)
+	_reproducir_sfx_recortado("res://SFX/dragon-studio-whoosh-effect-405447-teleport.mp3", tp_sfx_inicio_salida, tp_sfx_fin_salida, 0.95, -3.5)
 	
 	teleport_target_pos = global_position
 	if player_ref:
@@ -864,7 +876,7 @@ func animation_event_finished():
 		hitbox_col.disabled = true
 		playback.start("teleport2", true)
 		anim_tree.advance(0.0)
-		play_enemy_sfx("res://SFX/15_human_dash_1.wav", 1.35, -5.5)
+		_reproducir_sfx_recortado("res://SFX/dragon-studio-whoosh-effect-405447-teleport.mp3", tp_sfx_inicio_entrada, tp_sfx_fin_entrada, 1.15, -4.0)
 		_verificar_dano_contacto_teleport()
 	elif current_state == State.TELEPORT_IN:
 		_orientar_hacia_jugador()
@@ -909,7 +921,7 @@ func _iniciar_dash_attack() -> void:
 		anim.frame = 3
 		anim.offset = Vector2(23.6, -3.415)
 	hitbox_col.disabled = false
-	play_enemy_sfx("res://SFX/MOVEActv_Medium_HA_WHOOSH_17.wav", 0.68, -1.0)
+	_reproducir_sfx_recortado("res://SFX/WHSH_Rasterloom_SlowHeavy_01-dash-attack.wav", dash_sfx_inicio, dash_sfx_fin, 0.95, -1.5)
 
 func _orientar_hacia_jugador() -> void:
 	if player_ref:
@@ -928,6 +940,25 @@ func _verificar_dano_contacto_teleport() -> void:
 		if "last_attacker_position" in player_ref:
 			player_ref.last_attacker_position = global_position
 		player_ref.take_damage(teleport_contact_damage)
+
+func _reproducir_sfx_recortado(ruta: String, inicio_seg: float, fin_seg: float, pitch: float = 1.0, vol_db: float = -3.5) -> void:
+	if not ResourceLoader.exists(ruta):
+		return
+	AudioSettings.asegurar_buses()
+	var sfx := AudioStreamPlayer2D.new()
+	sfx.bus = &"SFX"
+	sfx.stream = load(ruta)
+	sfx.pitch_scale = pitch
+	sfx.volume_db = vol_db
+	add_child(sfx)
+	sfx.finished.connect(sfx.queue_free)
+	sfx.play(maxf(inicio_seg, 0.0))
+	if fin_seg > inicio_seg:
+		get_tree().create_timer(fin_seg - maxf(inicio_seg, 0.0)).timeout.connect(func():
+			if is_instance_valid(sfx):
+				sfx.stop()
+				sfx.queue_free()
+		)
 
 func _on_player_detector_body_exited(body):
 	if body.is_in_group("player") and not activo:

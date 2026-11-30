@@ -1825,6 +1825,8 @@ collision_mask = 5
 floor_snap_length = 8.0
 script = ExtResource("1_pf23h")
 speed = 140.0
+sfx_dano_ruta = "uid://cfgsd2wnkncos"
+muerte_sfx_fin = 5.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1383368533]
 position = Vector2(-1, 31)
@@ -2024,6 +2026,7 @@ can_move = false
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
 
 [node name="StateDebugLabel" type="Label" parent="." unique_id=1058970897 node_paths=PackedStringArray("state_machine")]
+visible = false
 offset_left = -80.0
 offset_top = -43.0
 offset_right = 73.0

@@ -296,8 +296,8 @@ radius = 100.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j5c2p"]
 size = Vector2(49, 29)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rul56"]
-size = Vector2(20, 31)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_tqhar"]
+points = PackedVector2Array(3, 9.5, 8, 0.5, 8, -11.5, -1, -11.5, -1, 0.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b0xbo"]
 size = Vector2(34, 41)
@@ -315,6 +315,7 @@ frame = 6
 frame_progress = 1.0
 
 [node name="PlayerDetector" parent="." index="1" unique_id=477951783]
+visible = false
 collision_mask = 2
 
 [node name="CollisionShape2D" parent="PlayerDetector" index="0" unique_id=116937761]
@@ -323,6 +324,7 @@ scale = Vector2(2, 2)
 shape = SubResource("CircleShape2D_vhle0")
 
 [node name="AttackHitbox" type="Area2D" parent="." index="2" unique_id=847680297 groups=["hitbox"]]
+visible = false
 collision_layer = 32
 collision_mask = 16
 
@@ -333,9 +335,10 @@ disabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." index="3" unique_id=691375075]
 position = Vector2(-3, -0.5)
-shape = SubResource("RectangleShape2D_rul56")
+shape = SubResource("ConvexPolygonShape2D_tqhar")
 
 [node name="Hurtbox" type="Area2D" parent="." index="4" unique_id=1962086051 node_paths=PackedStringArray("enemy")]
+visible = false
 collision_layer = 64
 collision_mask = 8
 script = ExtResource("7_vhle0")

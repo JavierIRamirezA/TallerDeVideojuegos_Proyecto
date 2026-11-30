@@ -35,7 +35,17 @@ static func obtener_texto_creditos() -> String:
 		"- Fantasy / RPG Combat SFX (Espada, dash e impacto) -\n" +
 		"Leohpaz (itch.io)\n" +
 		"- Blade, Katana & Melee Combat SFX -\n" +
-		"Cortes de katana, teletransporte, golpes y whoosh\n\n" +
+		"Cortes de katana, golpes y whoosh\n" +
+		"- Dash Attack (WHSH_Rasterloom_SlowHeavy_01) -\n" +
+		"Rasterloom\n" +
+		"- Projectile Wind Slash (wind-slash-sfx_A) -\n" +
+		"Jesse Nicasio (Sample Focus)\n" +
+		"- Teleport Whoosh (whoosh-effect-405447) -\n" +
+		"Dragon Studio\n" +
+		"- Player Death Scream (male-scream-121085) -\n" +
+		"Universfield (Freesound)\n" +
+		"- Player Damage (male_hurt7-48124) -\n" +
+		"micahlg (Freesound)\n\n" +
 		"INTERFAZ DE USUARIO (UI) Y TIPOGRAFÍA\n" +
 		"- Input Prompts Pixel (1.0) -\n" +
 		"Kenney (www.kenney.nl - Licencia CC0)\n" +
