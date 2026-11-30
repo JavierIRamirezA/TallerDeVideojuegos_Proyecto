@@ -17,7 +17,10 @@ var windup_track_timer: float = 0.0
 func on_enter():
 	character.direction_locked = true
 	character.lock_movement = true
-	playback.start("attack_finisher")
+	playback.start("attack_finisher", true)
+	var anim_tree := character.get_node_or_null("AnimationTree") as AnimationTree
+	if anim_tree:
+		anim_tree.advance(0.0)
 	character.velocity.y = 10
 	character.gravity_mult = modifier
 	safety_timer = 0.85
@@ -39,6 +42,8 @@ func on_enter():
 	begin_attack_hitbox(active_attack_data)
 
 func state_process(delta: float):
+	if safety_timer > 0.60 and playback.get_current_node() != "attack_finisher":
+		playback.start("attack_finisher", true)
 	if windup_track_timer > 0.0:
 		windup_track_timer -= delta
 		var desired: Vector2 = character.compute_air_tracking_velocity(character.facing_direction, 0.0, 0.0, 22.0, 165.0, 115.0)
@@ -58,6 +63,8 @@ func state_process(delta: float):
 	
 func _on_animation_tree_animation_finished(anim_name: StringName):
 	if(anim_name == "attack_finisher"):
+		if safety_timer > 0.70:
+			return
 		character.gravity_mult = 1
 		next_state = return_state
 		playback.travel(return_animation_node)

@@ -17,7 +17,10 @@ func on_enter():
 	character.lock_movement = true
 	var dir: float = character.facing_direction
 	character.velocity.x = character.compute_tracking_velocity_x(dir, 24.0, 50.0, 75.0, 200.0, 105.0, 64.0)
-	playback.start("attack_finisher")
+	playback.start("attack_finisher", true)
+	var anim_tree := character.get_node_or_null("AnimationTree") as AnimationTree
+	if anim_tree:
+		anim_tree.advance(0.0)
 	safety_timer = 0.9
 	
 	# Duplicamos y escalamos el daño en base al combo actual
@@ -37,6 +40,8 @@ func on_enter():
 	begin_attack_hitbox(active_attack_data)
 
 func state_process(delta: float):
+	if safety_timer > 0.65 and playback.get_current_node() != "attack_finisher":
+		playback.start("attack_finisher", true)
 	character.apply_attack_braking(delta, 720.0, 22.0)
 	safety_timer -= delta
 	if safety_timer <= 0.0:
@@ -45,6 +50,8 @@ func state_process(delta: float):
 	
 func _on_animation_tree_animation_finished(anim_name: StringName):
 	if(anim_name == "attack_finisher"):
+		if safety_timer > 0.75:
+			return
 		next_state = return_state
 		playback.travel(return_animation_node)
 		
