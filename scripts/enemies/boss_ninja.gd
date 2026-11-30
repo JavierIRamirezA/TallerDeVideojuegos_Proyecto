@@ -84,7 +84,6 @@ func _ready():
 	if health_bar:
 		health_bar.max_value = max_health
 		health_bar.value = current_health
-		_actualizar_texto_vida_boss()
 		_configurar_estilo_barra_vida()
 	if boss_hud:
 		boss_hud.visible = activo
@@ -694,7 +693,6 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 	# Actualizar Barra de Vida en pantalla
 	if health_bar:
 		health_bar.value = current_health
-		_actualizar_texto_vida_boss()
 	
 	# Acumular daño y golpes seguidos para el sistema anti-stunlock
 	combo_hits_received += 1
@@ -831,7 +829,6 @@ func activar_boss(p_ref: Node2D = null, x_min: float = -1.0, x_max: float = -1.0
 	if health_bar:
 		health_bar.max_value = max_health
 		health_bar.value = current_health
-		_actualizar_texto_vida_boss()
 
 	if p_ref:
 		player_ref = p_ref
@@ -933,20 +930,3 @@ func _on_player_detector_body_exited(body):
 		player_ref = null
 		if current_state in [State.APPROACH, State.IDLE]:
 			end_action()
-
-func _actualizar_texto_vida_boss() -> void:
-	if not health_bar:
-		return
-	var lbl := health_bar.get_node_or_null("BossHPText") as Label
-	if not lbl:
-		lbl = Label.new()
-		lbl.name = "BossHPText"
-		lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		lbl.add_theme_font_size_override("font_size", 11)
-		lbl.add_theme_color_override("font_color", Color.WHITE)
-		lbl.add_theme_color_override("font_outline_color", Color.BLACK)
-		lbl.add_theme_constant_override("outline_size", 3)
-		health_bar.add_child(lbl)
-	lbl.text = "%d / %d" % [current_health, max_health]
