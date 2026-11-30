@@ -294,7 +294,7 @@ animations = [{
 radius = 100.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j5c2p"]
-size = Vector2(52, 29)
+size = Vector2(49, 29)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rul56"]
 size = Vector2(20, 31)
@@ -327,7 +327,7 @@ collision_layer = 32
 collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox" index="0" unique_id=894387986]
-position = Vector2(13, 1)
+position = Vector2(14.5, 1)
 shape = SubResource("RectangleShape2D_j5c2p")
 disabled = true
 
