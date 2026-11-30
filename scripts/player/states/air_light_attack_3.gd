@@ -23,7 +23,7 @@ func on_enter():
 	_en_recuperacion = false
 	_recovery_timer = 0.0
 	character.direction_locked = true
-	playback.travel("attack_air_light3")
+	playback.start("attack_air_light3", true)
 	character.lock_movement = true
 	safety_timer = 0.7 + recuperacion_extra_sin_finisher
 	begin_attack_hitbox(attack_data)
