@@ -49,9 +49,20 @@ func receive_attack(attack: AttackData, hitbox: Area2D) -> void:
 		attack.knockback_force_y
 	)
 	var gravity_mult := attack.enemy_gravity_multiplier
-	if attack.is_launcher and _es_enemigo_aereo():
-		knockback_vector = Vector2(25.0 * facing_dir, -20.0)
-		gravity_mult = 0.0
+	if attack.is_launcher:
+		var attacker := hitbox.owner as CharacterBody2D if hitbox and hitbox.owner is CharacterBody2D else null
+		if attacker:
+			var dy := enemy.global_position.y - attacker.global_position.y
+			if dy < -60.0 and not enemy.is_on_floor():
+				knockback_vector = Vector2(15.0 * facing_dir, 0.0)
+				gravity_mult = 0.0
+			else:
+				var factor := clampf((-attacker.velocity.y - 80.0) / 190.0, 0.0, 1.0)
+				var kb_y := lerpf(0.0, attack.knockback_force_y, factor)
+				var kb_x := lerpf(15.0, attack.knockback_force_x, factor) * facing_dir
+				knockback_vector = Vector2(kb_x, kb_y)
+				if factor <= 0.25:
+					gravity_mult = 0.0
 	
 	var hit_aplicado: Variant = enemy.take_damage(
 		attack.damage, 
@@ -92,6 +103,17 @@ func _resolver_sprite_enemigo() -> CanvasItem:
 		if nodo is CanvasItem:
 			return nodo as CanvasItem
 	return null
+
+func _altura_sobre_suelo() -> float:
+	if not is_instance_valid(enemy) or enemy.is_on_floor():
+		return 0.0
+	var space_state := get_world_2d().direct_space_state if get_world_2d() else null
+	if space_state:
+		var query := PhysicsRayQueryParameters2D.create(enemy.global_position, enemy.global_position + Vector2(0.0, 130.0), 1)
+		var floor_hit := space_state.intersect_ray(query)
+		if not floor_hit.is_empty():
+			return maxf(floor_hit["position"].y - enemy.global_position.y, 0.0)
+	return 130.0
 
 func _es_enemigo_aereo() -> bool:
 	if not is_instance_valid(enemy):
