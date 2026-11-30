@@ -2,7 +2,7 @@ extends Area2D
 
 @export var warning_duration: float = 0.65
 @export var active_duration: float = 0.30
-@export var damage: int = 22
+@export var damage: int = 30
 @export var cut_length: float = 115.0
 @export var sprite_scale: Vector2 = Vector2(2.4, 2.4)
 

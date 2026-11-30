@@ -6,8 +6,8 @@ class_name HeavyFinisher
 @export var return_animation_node: String = "move"
 
 @export var attack_data: AttackData
-@export var base_damage: float = 10.0      # Daño base
-@export var damage_per_combo: float = 5.0  # Daño extra por cada golpe previo
+@export var base_damage: float = 22.0      # Daño base
+@export var damage_per_combo: float = 7.0  # Daño extra por cada golpe previo
 
 var active_attack_data: AttackData
 var safety_timer: float = 0.0
@@ -17,7 +17,7 @@ func on_enter():
 	character.lock_movement = true
 	var dir: float = character.facing_direction
 	character.velocity.x = character.compute_tracking_velocity_x(dir, 24.0, 50.0, 75.0, 200.0, 105.0, 64.0)
-	playback.travel("attack_finisher")
+	playback.start("attack_finisher")
 	safety_timer = 0.9
 	
 	# Duplicamos y escalamos el daño en base al combo actual

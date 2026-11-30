@@ -49,12 +49,17 @@ func state_process(delta: float):
 		_iniciar_caida_pesada()
 		return
 	
+	if try_air_jump_cancel(null, return_state):
+		return
+
 	if can_combo_cancel:
 		if InputBuffer.has_action("heavy_attack"):
 			next_state = air_heavy_finisher
-			
+
 func _on_animation_tree_animation_finished(anim_name: StringName):
 	if(anim_name == "attack_air_light3"):
+		if next_state != null:
+			return
 		if next_state != air_heavy_finisher:
 			_iniciar_caida_pesada()
 

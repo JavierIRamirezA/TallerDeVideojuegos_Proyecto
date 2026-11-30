@@ -51,6 +51,44 @@ func resolve_heavy_ground_branch(heavy_launcher: State, heavy_gapcloser: State, 
 		return heavy_gapcloser
 	return heavy_finisher
 
+func try_ground_jump_cancel(jump_state: State = null) -> bool:
+	if not (can_jump_cancel or can_combo_cancel):
+		return false
+	if not (Input.is_action_just_pressed("jump") or InputBuffer.has_action("jump")):
+		return false
+	var target_jump: State = jump_state
+	if not target_jump and character and character.state_machine:
+		target_jump = character.state_machine.get_node_or_null("Jump") as State
+	if target_jump:
+		next_state = target_jump
+		return true
+	return false
+
+func try_air_jump_cancel(jump_state: State = null, fall_state: State = null) -> bool:
+	if not (can_jump_cancel or can_combo_cancel):
+		return false
+	if not (Input.is_action_just_pressed("jump") or InputBuffer.has_action("jump")):
+		return false
+	var target_jump: State = jump_state
+	if not target_jump and character and character.state_machine:
+		target_jump = character.state_machine.get_node_or_null("Jump") as State
+	if not target_jump:
+		return false
+	if "has_double_jumped" in target_jump and target_jump.has_double_jumped:
+		return false
+	if fall_state and "has_double_jumped" in fall_state and fall_state.has_double_jumped:
+		return false
+	character.gravity_mult = 1.0
+	character.lock_movement = false
+	if "air_light_combo_used" in character:
+		character.air_light_combo_used = false
+	if fall_state and "has_double_jumped" in fall_state:
+		fall_state.has_double_jumped = true
+	if "entering_from_jump_cancel" in target_jump:
+		target_jump.entering_from_jump_cancel = true
+	next_state = target_jump
+	return true
+
 	
 func set_cancel_window(type: String, status: bool) -> void:
 	match type:

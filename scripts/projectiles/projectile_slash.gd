@@ -1,7 +1,7 @@
 extends Area2D
 
 @export var speed: float = 375.0
-@export var damage: int = 18
+@export var damage: int = 25
 @export var lifetime: float = 1.6
 @export var altura_proyectil: float = 104.0
 @export var desplazamiento_vertical: float = -38.0

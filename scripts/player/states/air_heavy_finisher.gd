@@ -7,8 +7,8 @@ class_name AirHeavyFinisher
 @export var modifier: float
 
 @export var attack_data: AttackData
-@export var base_damage: float = 12.0
-@export var damage_per_combo: float = 6.0
+@export var base_damage: float = 25.0
+@export var damage_per_combo: float = 8.0
 
 var active_attack_data: AttackData
 var safety_timer: float = 0.0
@@ -17,7 +17,7 @@ var windup_track_timer: float = 0.0
 func on_enter():
 	character.direction_locked = true
 	character.lock_movement = true
-	playback.travel("attack_finisher")
+	playback.start("attack_finisher")
 	character.velocity.y = 10
 	character.gravity_mult = modifier
 	safety_timer = 0.85

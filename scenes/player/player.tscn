@@ -540,7 +540,7 @@ load_path = "res://.godot/imported/Enchanced_impact_2.png-f11352e5a759b4f2483260
 
 [sub_resource type="Animation" id="Animation_l71n6"]
 resource_name = "attack_launcher"
-length = 0.73333335
+length = 0.8333333
 step = 0.016666668
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -597,7 +597,7 @@ tracks/4/path = NodePath("../CharacterStateMachine/HeavyLauncher")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0.23333333, 0.33333334),
+"times": PackedFloat32Array(0.23333333, 0.7),
 "transitions": PackedFloat32Array(1, 1),
 "values": [{
 "args": [],
@@ -1646,6 +1646,18 @@ advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_air3_move"]
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l1_jump"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l2_jump"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_l3_jump"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_al1_djump"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_al2_djump"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_al3_djump"]
+
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_mwghr"]
 states/End/position = Vector2(1223, 251)
 states/attack_air_light1/node = SubResource("AnimationNodeAnimation_wqfne")
@@ -1684,7 +1696,7 @@ states/wall_jump/node = SubResource("AnimationNodeAnimation_gl8cc")
 states/wall_jump/position = Vector2(350, -20.45195)
 states/wall_slide/node = SubResource("AnimationNodeAnimation_dt7fs")
 states/wall_slide/position = Vector2(350, -106)
-transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_fulsm"), "move", "jump", SubResource("AnimationNodeStateMachineTransition_4ni07"), "jump", "jump_double", SubResource("AnimationNodeStateMachineTransition_l71n6"), "move", "attack_light1", SubResource("AnimationNodeStateMachineTransition_pf23h"), "attack_light1", "attack_light2", SubResource("AnimationNodeStateMachineTransition_dt7fs"), "attack_light2", "attack_light3", SubResource("AnimationNodeStateMachineTransition_wqfne"), "attack_light2", "move", SubResource("AnimationNodeStateMachineTransition_wnwbv"), "attack_light3", "move", SubResource("AnimationNodeStateMachineTransition_gl8cc"), "attack_light1", "move", SubResource("AnimationNodeStateMachineTransition_487ah"), "move", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_60mlk"), "attack_light1", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_i4ail"), "attack_light2", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_a38lo"), "attack_light3", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "move", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_ujl30"), "attack_light1", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_31cv2"), "attack_light2", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_md1ol"), "attack_light3", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_bj30b"), "attack_finisher", "move", SubResource("AnimationNodeStateMachineTransition_jc3p3"), "move", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_2dvfe"), "attack_light1", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_giy8y"), "attack_light2", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_fdfoy"), "attack_light3", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_hhpqf"), "heavy_gapcloser", "move", SubResource("AnimationNodeStateMachineTransition_g5jhy"), "jump", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_holxr"), "jump_double", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_mx1m4"), "attack_air_light1", "attack_air_light2", SubResource("AnimationNodeStateMachineTransition_4gjji"), "attack_air_light1", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_6e8lb"), "attack_air_light2", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_2gdjj"), "attack_air_light2", "attack_air_light3", SubResource("AnimationNodeStateMachineTransition_u2ulf"), "attack_air_light3", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_sc3ue"), "dash", "move", SubResource("AnimationNodeStateMachineTransition_lxlsd"), "jump", "fall", SubResource("AnimationNodeStateMachineTransition_hax0n"), "jump_double", "fall", SubResource("AnimationNodeStateMachineTransition_t4otl"), "fall", "move", SubResource("AnimationNodeStateMachineTransition_j2b1d"), "jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_cs1tg"), "jump_double", "wall_slide", SubResource("AnimationNodeStateMachineTransition_ha2mi"), "fall", "wall_slide", SubResource("AnimationNodeStateMachineTransition_apa73"), "wall_slide", "wall_jump", SubResource("AnimationNodeStateMachineTransition_74r1k"), "wall_jump", "fall", SubResource("AnimationNodeStateMachineTransition_8svfe"), "attack_finisher", "fall", SubResource("AnimationNodeStateMachineTransition_2a3c5"), "attack_air_light2", "fall", SubResource("AnimationNodeStateMachineTransition_42b1b"), "attack_air_light3", "fall", SubResource("AnimationNodeStateMachineTransition_h7ic4"), "attack_air_light1", "fall", SubResource("AnimationNodeStateMachineTransition_au7lq"), "attack_launcher", "fall", SubResource("AnimationNodeStateMachineTransition_nubpm"), "attack_launcher", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_launch_air1"), "attack_launcher", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_launch_fin"), "fall", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_fall_air1"), "fall", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_fall_fin"), "jump", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_jump_fin"), "jump_double", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_djump_fin"), "attack_air_light1", "move", SubResource("AnimationNodeStateMachineTransition_air1_move"), "attack_air_light2", "move", SubResource("AnimationNodeStateMachineTransition_air2_move"), "attack_air_light3", "move", SubResource("AnimationNodeStateMachineTransition_air3_move")]
+transitions = ["Start", "move", SubResource("AnimationNodeStateMachineTransition_fulsm"), "move", "jump", SubResource("AnimationNodeStateMachineTransition_4ni07"), "jump", "jump_double", SubResource("AnimationNodeStateMachineTransition_l71n6"), "move", "attack_light1", SubResource("AnimationNodeStateMachineTransition_pf23h"), "attack_light1", "attack_light2", SubResource("AnimationNodeStateMachineTransition_dt7fs"), "attack_light2", "attack_light3", SubResource("AnimationNodeStateMachineTransition_wqfne"), "attack_light2", "move", SubResource("AnimationNodeStateMachineTransition_wnwbv"), "attack_light3", "move", SubResource("AnimationNodeStateMachineTransition_gl8cc"), "attack_light1", "move", SubResource("AnimationNodeStateMachineTransition_487ah"), "move", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_60mlk"), "attack_light1", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_i4ail"), "attack_light2", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_a38lo"), "attack_light3", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_ke2ow"), "move", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_ujl30"), "attack_light1", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_31cv2"), "attack_light2", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_md1ol"), "attack_light3", "attack_launcher", SubResource("AnimationNodeStateMachineTransition_bj30b"), "attack_finisher", "move", SubResource("AnimationNodeStateMachineTransition_jc3p3"), "move", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_2dvfe"), "attack_light1", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_giy8y"), "attack_light2", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_fdfoy"), "attack_light3", "heavy_gapcloser", SubResource("AnimationNodeStateMachineTransition_hhpqf"), "heavy_gapcloser", "move", SubResource("AnimationNodeStateMachineTransition_g5jhy"), "jump", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_holxr"), "jump_double", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_mx1m4"), "attack_air_light1", "attack_air_light2", SubResource("AnimationNodeStateMachineTransition_4gjji"), "attack_air_light1", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_6e8lb"), "attack_air_light2", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_2gdjj"), "attack_air_light2", "attack_air_light3", SubResource("AnimationNodeStateMachineTransition_u2ulf"), "attack_air_light3", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_sc3ue"), "dash", "move", SubResource("AnimationNodeStateMachineTransition_lxlsd"), "jump", "fall", SubResource("AnimationNodeStateMachineTransition_hax0n"), "jump_double", "fall", SubResource("AnimationNodeStateMachineTransition_t4otl"), "fall", "move", SubResource("AnimationNodeStateMachineTransition_j2b1d"), "jump", "wall_slide", SubResource("AnimationNodeStateMachineTransition_cs1tg"), "jump_double", "wall_slide", SubResource("AnimationNodeStateMachineTransition_ha2mi"), "fall", "wall_slide", SubResource("AnimationNodeStateMachineTransition_apa73"), "wall_slide", "wall_jump", SubResource("AnimationNodeStateMachineTransition_74r1k"), "wall_jump", "fall", SubResource("AnimationNodeStateMachineTransition_8svfe"), "attack_finisher", "fall", SubResource("AnimationNodeStateMachineTransition_2a3c5"), "attack_air_light2", "fall", SubResource("AnimationNodeStateMachineTransition_42b1b"), "attack_air_light3", "fall", SubResource("AnimationNodeStateMachineTransition_h7ic4"), "attack_air_light1", "fall", SubResource("AnimationNodeStateMachineTransition_au7lq"), "attack_launcher", "fall", SubResource("AnimationNodeStateMachineTransition_nubpm"), "attack_launcher", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_launch_air1"), "attack_launcher", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_launch_fin"), "fall", "attack_air_light1", SubResource("AnimationNodeStateMachineTransition_fall_air1"), "fall", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_fall_fin"), "jump", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_jump_fin"), "jump_double", "attack_finisher", SubResource("AnimationNodeStateMachineTransition_djump_fin"), "attack_air_light1", "move", SubResource("AnimationNodeStateMachineTransition_air1_move"), "attack_air_light2", "move", SubResource("AnimationNodeStateMachineTransition_air2_move"), "attack_air_light3", "move", SubResource("AnimationNodeStateMachineTransition_air3_move"), "attack_light1", "jump", SubResource("AnimationNodeStateMachineTransition_l1_jump"), "attack_light2", "jump", SubResource("AnimationNodeStateMachineTransition_l2_jump"), "attack_light3", "jump", SubResource("AnimationNodeStateMachineTransition_l3_jump"), "attack_air_light1", "jump_double", SubResource("AnimationNodeStateMachineTransition_al1_djump"), "attack_air_light2", "jump_double", SubResource("AnimationNodeStateMachineTransition_al2_djump"), "attack_air_light3", "jump_double", SubResource("AnimationNodeStateMachineTransition_al3_djump")]
 graph_offset = Vector2(101.52366, -452.63736)
 
 [sub_resource type="Resource" id="Resource_4n1va"]
@@ -1698,6 +1710,7 @@ metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_wnwbv"]
 script = ExtResource("30_wqfne")
+damage = 5.0
 knockback_force_x = 100.0
 knockback_force_y = 0.0
 hitstop_duration = 0.035
@@ -1707,6 +1720,7 @@ metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_gl8cc"]
 script = ExtResource("30_wqfne")
+damage = 6.0
 knockback_force_x = 50.0
 hitstop_duration = 0.05
 shake_intensity = 3.5
@@ -1714,6 +1728,7 @@ metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_487ah"]
 script = ExtResource("30_wqfne")
+damage = 22.0
 knockback_force_x = 150.0
 knockback_force_y = -50.0
 hitstop_duration = 0.1
@@ -1723,6 +1738,7 @@ metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_wqfne"]
 script = ExtResource("30_wqfne")
+damage = 7.0
 knockback_force_x = 45.0
 knockback_force_y = -325.0
 hitstun_duration = 0.35
@@ -1735,7 +1751,7 @@ metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_jc3p3"]
 script = ExtResource("30_wqfne")
-damage = 14.0
+damage = 8.0
 knockback_force_x = 260.0
 knockback_force_y = -45.0
 hitstop_duration = 0.07
@@ -1745,6 +1761,7 @@ metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_hax0n"]
 script = ExtResource("30_wqfne")
+damage = 4.0
 knockback_force_x = 95.0
 knockback_force_y = -25.0
 enemy_gravity_multiplier = 0.0
@@ -1755,6 +1772,7 @@ metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_t4otl"]
 script = ExtResource("30_wqfne")
+damage = 5.0
 knockback_force_x = 110.0
 knockback_force_y = -30.0
 enemy_gravity_multiplier = 0.0
@@ -1765,6 +1783,7 @@ metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_j2b1d"]
 script = ExtResource("30_wqfne")
+damage = 6.0
 knockback_force_x = 105.0
 knockback_force_y = -35.0
 enemy_gravity_multiplier = 0.0
@@ -1774,6 +1793,7 @@ metadata/_custom_type_script = "uid://g62pub36gyw4"
 
 [sub_resource type="Resource" id="Resource_cs1tg"]
 script = ExtResource("30_wqfne")
+damage = 25.0
 knockback_force_x = 280.0
 knockback_force_y = -35.0
 hitstop_duration = 0.1
@@ -1858,8 +1878,8 @@ script = ExtResource("10_ke2ow")
 fall_state = NodePath("../Fall")
 ground_state = NodePath("../Ground")
 wall_slide_state = NodePath("../WallSlide")
-jump_velocity = -330.0
-double_jump_velocity = -270.0
+jump_velocity = -350.0
+double_jump_velocity = -275.0
 air_light_attack1 = NodePath("../AirLightAttack1")
 air_heavy_finisher = NodePath("../AirHeavyFinisher")
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
@@ -1878,6 +1898,7 @@ ground_state = NodePath("../Ground")
 air_state = NodePath("../Fall")
 jump_state = NodePath("../Jump")
 dash_speed = 350.0
+dash_duration = 0.3
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
 
 [node name="WallSlide" type="Node" parent="CharacterStateMachine" unique_id=1687976161 node_paths=PackedStringArray("jump_state", "fall_state", "ground_state")]
@@ -2003,7 +2024,6 @@ can_move = false
 metadata/_custom_type_script = "uid://ctixbtdqifutm"
 
 [node name="StateDebugLabel" type="Label" parent="." unique_id=1058970897 node_paths=PackedStringArray("state_machine")]
-visible = false
 offset_left = -80.0
 offset_top = -43.0
 offset_right = 73.0

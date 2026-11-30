@@ -2,8 +2,8 @@ extends EnemyBase
 
 # --- CONFIGURACIÓN ---
 @export var dash_speed: float = 1000.0
-@export var dash_windup_duration: float = 0.40
-@export var teleport_contact_damage: int = 15
+@export var dash_windup_duration: float = 0.50
+@export var teleport_contact_damage: int = 25
 @export var boss_max_health: int = 750 # Vida específica del jefe
 
 # Límites de la arena del jefe
@@ -19,8 +19,8 @@ var arena_floor_y: float = 250.0
 
 # --- SISTEMA ANTI-COMBO E INVULNERABILIDAD ---
 @export_group("Anti-Combo")
-@export var max_hits_before_invuln: int = 12 # Golpes seguidos antes de activar escudo/escape
-@export var max_damage_before_invuln: float = 85.0 # Daño seguido antes de activar invulnerabilidad
+@export var max_hits_before_invuln: int = 15 # Golpes seguidos antes de activar escudo/escape
+@export var max_damage_before_invuln: float = 100.0 # Daño seguido antes de activar invulnerabilidad
 @export var invuln_duration: float = 4.0 # Segundos de invulnerabilidad
 @export var combo_reset_delay: float = 2.2 # Tiempo sin recibir golpes para reiniciar contador
 
@@ -31,6 +31,8 @@ var teleport_target_pos: Vector2 = Vector2.ZERO
 var combo_step: int = 0
 var next_state_after_teleport = State.IDLE
 var dash_attack_timer: float = 0.0
+var dash_ghost_timer: float = 0.0
+var projectile_windup_timer: float = 0.0
 var dash_windup_timer: float = 0.0
 var projectile_spawned: bool = false
 var _teleport_contact_hit: bool = false
@@ -82,6 +84,7 @@ func _ready():
 	if health_bar:
 		health_bar.max_value = max_health
 		health_bar.value = current_health
+		_actualizar_texto_vida_boss()
 		_configurar_estilo_barra_vida()
 	if boss_hud:
 		boss_hud.visible = activo
@@ -197,31 +200,36 @@ func _physics_process(delta):
 
 		State.TELEPORT_IN:
 			_verificar_dano_contacto_teleport()
-			dash_windup_timer -= delta
+			if anim_tree:
+				anim_tree.advance(delta * 1.2)
+			dash_windup_timer -= delta * 2.5
 			if dash_windup_timer <= 0.0:
 				_iniciar_dash_attack()
 			
 		State.DASH_ATTACK:
 			velocity.x = facing_direction * dash_speed
 			dash_attack_timer -= delta
+			dash_ghost_timer -= delta
 			if anim:
 				anim.animation = &"attack1"
 				anim.frame = 3
 				anim.offset = Vector2(23.6, -3.415)
+			if dash_ghost_timer <= 0.0:
+				_spawn_dash_ghost()
+				dash_ghost_timer = 0.04
 			if (is_on_wall() and dash_attack_timer < 0.45) or dash_attack_timer <= 0.0:
 				end_action()
 
 		State.PROJECTILE_ATTACK:
 			velocity.x = move_toward(velocity.x, 0, speed)
-			if not projectile_spawned and anim and anim.animation == &"attack2" and anim.frame >= 3:
+			if projectile_windup_timer > 0.0:
+				projectile_windup_timer -= delta
+				if anim:
+					anim.frame = 1
+			elif not projectile_spawned and anim and anim.animation == &"attack2" and anim.frame >= 3:
 				_disparar_proyectil()
 		
 		State.JUMP_ATTACK:
-			if velocity.y < 0:
-				playback.travel("jumping")
-			else:
-				playback.travel("falling")
-				
 			if is_on_floor() and velocity.y >= 0:
 				end_action()
 
@@ -251,7 +259,7 @@ func _actualizar_sincronizacion_hitbox() -> void:
 		return
 	var debe_estar_activa := false
 	if activo:
-		if current_state == State.DASH_ATTACK:
+		if current_state in [State.DASH_ATTACK, State.JUMP_ATTACK]:
 			debe_estar_activa = true
 		elif current_state == State.COMBO and anim:
 			if anim.animation in [&"attack1", &"attack2", &"attack3"] and anim.frame in [3, 4]:
@@ -492,17 +500,37 @@ func end_action():
 # --- ATAQUES ESPECIALES ---
 func start_jump_attack():
 	current_state = State.JUMP_ATTACK
-	hitbox_col.disabled = true
+	if hitbox_col:
+		hitbox_col.disabled = false
 	velocity.y = -500.0
 	if anim_tree and not anim_tree.active:
 		anim_tree.active = true
-	playback.travel("jumping")
-	play_enemy_sfx("res://SFX/MOVEActv_Medium_HA_WHOOSH_17.wav", 1.15, -3.5)
+	playback.start("attack2", true)
+	anim_tree.advance(0.0)
+	play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", 1.08, -2.5)
 	if player_ref:
 		facing_direction = sign(player_ref.global_position.x - global_position.x)
 		if facing_direction == 0:
 			facing_direction = 1
 		velocity.x = facing_direction * (speed * 1.5)
+
+func _spawn_dash_ghost() -> void:
+	if not anim or not anim.sprite_frames or not get_tree().current_scene:
+		return
+	var tex: Texture2D = anim.sprite_frames.get_frame_texture(anim.animation, anim.frame)
+	if not tex:
+		return
+	var ghost := Sprite2D.new()
+	ghost.texture = tex
+	ghost.offset = anim.offset
+	ghost.flip_h = anim.flip_h
+	ghost.global_position = anim.global_position
+	ghost.global_scale = anim.global_scale
+	ghost.modulate = Color(0.65, 0.2, 1.0, 0.65)
+	get_tree().current_scene.add_child(ghost)
+	var tween := ghost.create_tween()
+	tween.tween_property(ghost, "modulate:a", 0.0, 0.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_callback(ghost.queue_free)
 
 func start_dash_attack():
 	current_state = State.DASH_WINDUP
@@ -523,6 +551,7 @@ func start_projectile_attack():
 	current_state = State.PROJECTILE_ATTACK
 	velocity.x = 0
 	projectile_spawned = false
+	projectile_windup_timer = 0.75
 	hitbox_col.disabled = true
 	if player_ref:
 		facing_direction = sign(player_ref.global_position.x - global_position.x)
@@ -606,20 +635,23 @@ func trigger_desperation():
 	playback.start("defend", true)
 	anim_tree.advance(0.0)
 	
-	desperation_timer.start(6.0)
-	spawn_screen_cuts()
+	desperation_timer.start(6.65)
+	await get_tree().create_timer(0.65).timeout
+	if current_state == State.DESPERATION:
+		spawn_screen_cuts()
 
 func spawn_screen_cuts():
 	if current_state != State.DESPERATION:
 		return
 	
 	if screen_cut_scene and player_ref:
-		var cut = screen_cut_scene.instantiate()
-		var target_x = clamp(player_ref.global_position.x + randf_range(-50.0, 50.0), arena_min_x + 24.0, arena_max_x - 24.0)
-		var target_y = player_ref.global_position.y + randf_range(-35.0, 20.0)
-		cut.global_position = Vector2(target_x, target_y)
-		cut.add_to_group("cortes_desperation")
-		get_tree().current_scene.add_child(cut)
+		for _i in range(2):
+			var cut = screen_cut_scene.instantiate()
+			var target_x = clamp(player_ref.global_position.x + randf_range(-160.0, 160.0), arena_min_x + 24.0, arena_max_x - 24.0)
+			var target_y = clamp(player_ref.global_position.y + randf_range(-65.0, 25.0), arena_top_y + 40.0, arena_floor_y - 10.0)
+			cut.global_position = Vector2(target_x, target_y)
+			cut.add_to_group("cortes_desperation")
+			get_tree().current_scene.add_child(cut)
 		play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", randf_range(0.95, 1.2), -4.0)
 	
 	await get_tree().create_timer(0.42).timeout
@@ -662,6 +694,7 @@ func take_damage(amount: float, knockback: Vector2 = Vector2.ZERO, gravity_mult:
 	# Actualizar Barra de Vida en pantalla
 	if health_bar:
 		health_bar.value = current_health
+		_actualizar_texto_vida_boss()
 	
 	# Acumular daño y golpes seguidos para el sistema anti-stunlock
 	combo_hits_received += 1
@@ -798,6 +831,7 @@ func activar_boss(p_ref: Node2D = null, x_min: float = -1.0, x_max: float = -1.0
 	if health_bar:
 		health_bar.max_value = max_health
 		health_bar.value = current_health
+		_actualizar_texto_vida_boss()
 
 	if p_ref:
 		player_ref = p_ref
@@ -832,14 +866,18 @@ func animation_event_finished():
 		play_enemy_sfx("res://SFX/15_human_dash_1.wav", 1.35, -5.5)
 		_verificar_dano_contacto_teleport()
 	elif current_state == State.TELEPORT_IN:
-		if next_state_after_teleport == State.COMBO:
-			_orientar_hacia_jugador()
-			current_state = State.COMBO
-			combo_step = 1
-			hitbox_col.disabled = true
-			playback.start("attack1", true)
-			anim_tree.advance(0.0)
-			play_enemy_sfx("res://SFX/Blade Slash Short 01.wav", 0.95, -2.5)
+		_orientar_hacia_jugador()
+		if player_ref:
+			var dist_x := absf(player_ref.global_position.x - global_position.x)
+			var height_diff := global_position.y - player_ref.global_position.y
+			if height_diff > 45.0 and dist_x < 120.0:
+				start_jump_attack()
+			elif dist_x <= 50.0:
+				start_combo()
+			elif dist_x <= 150.0:
+				start_dash_attack()
+			else:
+				start_projectile_attack()
 		else:
 			end_action()
 	elif current_state == State.DASH_WINDUP:
@@ -895,3 +933,20 @@ func _on_player_detector_body_exited(body):
 		player_ref = null
 		if current_state in [State.APPROACH, State.IDLE]:
 			end_action()
+
+func _actualizar_texto_vida_boss() -> void:
+	if not health_bar:
+		return
+	var lbl := health_bar.get_node_or_null("BossHPText") as Label
+	if not lbl:
+		lbl = Label.new()
+		lbl.name = "BossHPText"
+		lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
+		lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		lbl.add_theme_font_size_override("font_size", 11)
+		lbl.add_theme_color_override("font_color", Color.WHITE)
+		lbl.add_theme_color_override("font_outline_color", Color.BLACK)
+		lbl.add_theme_constant_override("outline_size", 3)
+		health_bar.add_child(lbl)
+	lbl.text = "%d / %d" % [current_health, max_health]

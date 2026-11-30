@@ -21,7 +21,7 @@ var last_attacker_position: Vector2 = Vector2.ZERO
 
 # --- CONTADOR DE COMBO Y TEMPORIZADOR ---
 var combo_count: int = 0
-@export var combo_timeout: float = 0.9
+@export var combo_timeout: float = 1
 var combo_timer: float = 0.0
 var is_finisher_state: bool = false
 var ultimo_input_heavy: bool = false

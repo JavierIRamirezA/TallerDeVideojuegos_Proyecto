@@ -21,6 +21,7 @@ var dash_jump_direction: float = 0.0
 var dash_jump_speed: float = 0.0
 var ghost_timer: float = 0.0
 var has_double_jumped: bool = false
+var entering_from_jump_cancel: bool = false
 
 # Control de seguridad para el doble salto
 var double_jump_lock_timer: float = 0.0
@@ -32,6 +33,13 @@ func setup_dash_jump(dir: float, spd: float):
 	dash_jump_speed = spd * 1.15
 
 func on_enter():
+	if entering_from_jump_cancel:
+		entering_from_jump_cancel = false
+		playback.travel("jump_double")
+		double_jump()
+		double_jump_lock_timer = DOUBLE_JUMP_DELAY
+		return
+
 	playback.travel("jump")
 	
 	# Si no venimos de un wall slide con velocidad ya asignada, aplicamos salto normal

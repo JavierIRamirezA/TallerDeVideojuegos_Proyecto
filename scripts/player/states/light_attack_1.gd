@@ -36,8 +36,13 @@ func state_process(delta: float):
 	# Seguridad por si la señal de animación falla
 	safety_timer -= delta
 	if safety_timer <= 0:
+		if next_state != null:
+			return
 		next_state = return_state
 		playback.travel(return_animation_node)
+		return
+
+	if try_ground_jump_cancel():
 		return
 
 	if can_combo_cancel:
@@ -48,6 +53,8 @@ func state_process(delta: float):
 
 func _on_animation_tree_animation_finished(anim_name: StringName):
 	if(anim_name == "attack_light1"):
+		if next_state != null:
+			return
 		next_state = return_state
 		playback.travel(return_animation_node)
 		
