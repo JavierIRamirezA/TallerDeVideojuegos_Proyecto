@@ -15,8 +15,10 @@ var safety_timer: float = 0.0
 var windup_track_timer: float = 0.0
 
 func on_enter():
+	next_state = null
 	character.direction_locked = true
 	character.lock_movement = true
+	playback.stop()
 	playback.start("attack_finisher", true)
 	var anim_tree := character.get_node_or_null("AnimationTree") as AnimationTree
 	if anim_tree:
